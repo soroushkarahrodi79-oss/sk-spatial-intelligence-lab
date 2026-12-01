@@ -6,7 +6,7 @@
 // tests do, and (3) forwards registered shapes to `registry.query`. Lens's
 // result is returned verbatim, so nulls and abstentions are preserved.
 //
-// Only the files listed in lens-pin.json are ever read. No client input is used
+// Only the files listed in lens-pin-v0.5.json are ever read. No client input is used
 // to build a path, a query string or code.
 //
 // Verified code is what runs: the pinned bytes are hashed once, written to a
@@ -23,9 +23,9 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-export const PIN = JSON.parse(readFileSync(path.join(HERE, "lens-pin.json"), "utf8"));
-// Additive pin for licences_in_lens (v0.3). Kept in its own file so lens-pin.json, and with it the
-// sealed v0.1 benchmark, is unchanged.
+// v0.5: one pin file for everything the server reads. lens-pin.json (v0.1) and lens-pin-licences.json
+// (v0.3) stay byte-identical as the historical pins of the sealed evaluations and are not read here.
+export const PIN = JSON.parse(readFileSync(path.join(HERE, "lens-pin-v0.5.json"), "utf8"));
 // Register composition (v0.4): which licence `tipo` names occur under each family in the pinned
 // artifact. Metadata over all located records, deliberately not a function of the circle or the window. The
 // artifact holds only the located records, so the types of the unlocated rows are not included.
@@ -49,8 +49,6 @@ function buildRegisterComposition(artifact) {
     typesByFamily,
   };
 }
-
-export const LICENCE_PIN = JSON.parse(readFileSync(path.join(HERE, "lens-pin-licences.json"), "utf8"));
 
 const sha256 = (buffer) => createHash("sha256").update(buffer).digest("hex");
 
@@ -88,17 +86,7 @@ export async function loadLens(lensRoot) {
     }
     files.set(entry.path, { path: entry.path, role: entry.role, sha256: actual, bytes: bytes.length, content: bytes });
   }
-  // The additive licence pin is verified after the main pin, the same way, and only for the same commit.
-  if (LICENCE_PIN.commit !== PIN.commit) throw new Error("lens-pin-licences.json names a different Lens commit than lens-pin.json");
-  for (const entry of LICENCE_PIN.files) {
-    const bytes = readFileSync(path.join(root, ...entry.path.split("/")));
-    const actual = sha256(bytes);
-    if (actual !== entry.sha256) {
-      throw new Error(`${entry.path} does not match the pinned Lens commit ${PIN.commit} (sha256 ${actual})`);
-    }
-    files.set(entry.path, { path: entry.path, role: entry.role, sha256: actual, bytes: bytes.length, content: bytes });
-  }
-  const ALL_PINNED = [...PIN.files, ...LICENCE_PIN.files];
+  const ALL_PINNED = PIN.files;
   // Data is parsed from the very bytes that were hashed above.
   const json = (rel) => JSON.parse(files.get(rel).content.toString("utf8"));
 
@@ -158,6 +146,9 @@ export async function loadLens(lensRoot) {
     ambitoEditionDiff: (code) =>
       change.buildAmbitoComparison({ previous: edition(cd.previous), current: edition(cd.current), exactCode: code }),
     ambitoEditionCodeKnown: (code) => comparisonAdapter.ambitoEditionContainsCode(code, stateArtifact),
+    // v0.5: Lens's committed Gate A1 co-location artifact, parsed from the verified bytes. Lens's
+    // AMBITO_BUILDING_LICENCES resolver reads it; nothing is computed from it here.
+    ambitoBuildingLicences: json("data/planning/madrid_ambito_building_licences.json"),
   });
 
   const REGISTRY = "data/source_registry.json";
@@ -172,6 +163,7 @@ export async function loadLens(lensRoot) {
     AMBITO_PHASES: [STATE, GEOMETRY, REGISTRY, ...RESOLVER, ...PLANNING],
     AMBITO_EDITION_DIFF: [STATE, REGISTRY, ...RESOLVER, "js/ambito-change.js", "js/ambito-comparison-adapter.js"],
     LICENCES_IN_LENS: ["data/planning/madrid_urban_licences.json", REGISTRY, ...RESOLVER, "js/urban-licences.js"],
+    AMBITO_BUILDING_LICENCES: ["data/planning/madrid_ambito_building_licences.json", STATE, GEOMETRY, REGISTRY, ...RESOLVER, ...PLANNING],
   };
   // Every pinned file, in pin order, with the SHA-256 verified at startup. This is
   // the same list for every call: it says what the server loaded, not what a given
@@ -186,7 +178,7 @@ export async function loadLens(lensRoot) {
     lensCommit: PIN.commit,
     commitVerifiedByGit,
     verifiedAtStartup: {
-      note: `All ${verifiedAtStartup.length} files the server ever reads, hashed and matched against lens-pin.json before startup (the server does not start otherwise). The same list for every call; not every file backs every result.`,
+      note: `All ${verifiedAtStartup.length} files the server ever reads, hashed and matched against lens-pin-v0.5.json before startup (the server does not start otherwise). The same list for every call; not every file backs every result.`,
       files: verifiedAtStartup,
     },
     // For each Lens result returned, the verified files its resolver consults, with
@@ -194,7 +186,7 @@ export async function loadLens(lensRoot) {
     // loaded but not consulted for that result.
     supports: Object.fromEntries(shapes.map((s) => [s, supportFor(s)])),
     sha256Note:
-      "SHA-256 computed by SK Lab over the bytes it read from the Lens checkout and matched against lens-pin.json before use. Data was parsed from those bytes; code was loaded from a private copy of them and re-hashed after loading. This shows the code and data match the pinned files; it does not show the Lens results are correct. Lens's source_registry.json declares a sha256 for only some sources, so these are not registry-declared hashes.",
+      "SHA-256 computed by SK Lab over the bytes it read from the Lens checkout and matched against lens-pin-v0.5.json before use. Data was parsed from those bytes; code was loaded from a private copy of them and re-hashed after loading. This shows the code and data match the pinned files; it does not show the Lens results are correct. Lens's source_registry.json declares a sha256 for only some sources, so these are not registry-declared hashes.",
   });
 
   return {
@@ -220,6 +212,16 @@ export async function loadLens(lensRoot) {
         presentationNote:
           "Individual licence records are not returned by this tool. `result` is Lens's evidence object with only `value.records` removed; `perFamily`, `window`, `coverage`, `ceiling`, `scope` and `applied` are Lens's own. Counts are per family and are never summed. Not a count by ámbito or barrio.",
         reading: reading(["LICENCES_IN_LENS"]),
+      };
+    },
+    // AMBITO_BUILDING_LICENCES (v0.5), forwarded to the Lens registry unchanged. Lens decides
+    // COUNTED, ZERO_MATCHES or an abstention; this adapter adds no count, list or sum.
+    ambitoBuildingLicences({ code }) {
+      return {
+        shape: "AMBITO_BUILDING_LICENCES",
+        input: { code },
+        result: registry.query("AMBITO_BUILDING_LICENCES", { code }),
+        reading: reading(["AMBITO_BUILDING_LICENCES"]),
       };
     },
     ambitoAtPoint({ lon, lat }) {

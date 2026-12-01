@@ -22,8 +22,8 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 
 const LENS_ROOT = process.env.MADRID_LENS_ROOT;
 const SERVER = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "mcp", "madrid-evidence", "server.mjs");
-const PIN = JSON.parse(readFileSync(new URL("../mcp/madrid-evidence/lens-pin.json", import.meta.url), "utf8"));
-const LICENCE_PIN = JSON.parse(readFileSync(new URL("../mcp/madrid-evidence/lens-pin-licences.json", import.meta.url), "utf8"));
+// v0.5: the server reads one pin. lens-pin.json and lens-pin-licences.json are historical (sealed evaluations).
+const PIN = JSON.parse(readFileSync(new URL("../mcp/madrid-evidence/lens-pin-v0.5.json", import.meta.url), "utf8"));
 
 const startServer = (lensRoot) =>
   spawnSync(process.execPath, [SERVER], {
@@ -60,7 +60,7 @@ test("server refuses to start when a verified file is modified", { skip: !LENS_R
 });
 
 test("MADRID_LENS_ROOT is set to the pinned Lens checkout", () => {
-  assert.ok(LENS_ROOT, "MADRID_LENS_ROOT is not set: the Madrid Evidence MCP integration test needs a Lens checkout at the commit in mcp/madrid-evidence/lens-pin.json");
+  assert.ok(LENS_ROOT, "MADRID_LENS_ROOT is not set: the Madrid Evidence MCP integration test needs a Lens checkout at the commit in mcp/madrid-evidence/lens-pin-v0.5.json");
 });
 
 test("Madrid Evidence MCP against the pinned Lens registry", { skip: !LENS_ROOT && "no MADRID_LENS_ROOT (failure reported above)" }, async (t) => {
@@ -134,9 +134,9 @@ test("Madrid Evidence MCP against the pinned Lens registry", { skip: !LENS_ROOT 
   const call = (name, args) => client.callTool({ name, arguments: args });
   const sha = (rel) => createHash("sha256").update(readFileSync(lensFile(rel))).digest("hex");
 
-  await t.test("lists exactly the four read-only tools", async () => {
+  await t.test("lists exactly the five read-only tools", async () => {
     const { tools } = await client.listTools();
-    assert.deepEqual(tools.map((tool) => tool.name).sort(), ["ambito_at_point", "ambito_snapshot_at_point", "licences_in_lens", "source_provenance"]);
+    assert.deepEqual(tools.map((tool) => tool.name).sort(), ["ambito_at_point", "ambito_building_licences", "ambito_snapshot_at_point", "licences_in_lens", "source_provenance"]);
     for (const tool of tools) assert.equal(tool.annotations.readOnlyHint, true);
   });
 
@@ -258,9 +258,8 @@ test("Madrid Evidence MCP against the pinned Lens registry", { skip: !LENS_ROOT 
     const res = await call("ambito_at_point", inside);
     const { reading } = res.structuredContent;
     assert.equal(reading.lensCommit, PIN.commit);
-    // verifiedAtStartup: every pinned file (lens-pin.json, then the additive lens-pin-licences.json),
-    // in pin order, with its real hash (same for every call).
-    const ALL_PINNED = [...PIN.files, ...LICENCE_PIN.files];
+    // verifiedAtStartup: every file of lens-pin-v0.5.json, in pin order, with its real hash (same for every call).
+    const ALL_PINNED = PIN.files;
     assert.deepEqual(
       reading.verifiedAtStartup.files.map((f) => ({ path: f.path, role: f.role, sha256: f.sha256 })),
       ALL_PINNED.map((f) => ({ path: f.path, role: f.role, sha256: sha(f.path) }))

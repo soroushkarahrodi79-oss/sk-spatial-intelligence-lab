@@ -31,7 +31,7 @@ jobs:
       - run: npm run test:copilot
       - name: Read pinned Lens commit
         id: lens-pin
-        run: echo "commit=$(node -p "require('./mcp/madrid-evidence/lens-pin.json').commit")" >> "$GITHUB_OUTPUT"
+        run: echo "commit=$(node -p "require('./mcp/madrid-evidence/lens-pin-v0.5.json').commit")" >> "$GITHUB_OUTPUT"
       - name: Check out pinned Lens
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -47,13 +47,37 @@ jobs:
         run: npm run test:madrid-licences
         env:
           MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
+      - name: Madrid Evidence MCP ambito_building_licences test (v0.5)
+        run: npm run test:madrid-ambito-licences
+        env:
+          MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
       - name: Madrid Evidence MCP evaluation seal (offline)
         run: node mcp/madrid-evidence/eval/eval.mjs verify
       - name: Madrid Evidence MCP transcript verifier (offline)
         run: npm run test:madrid-verifier
       - name: Madrid Evidence MCP v0.3 evaluation scorer (offline)
         run: npm run test:madrid-eval-v03
-      - run: node --test tests/madrid-evidence-eval-v04cmp.test.mjs
+      # The v0.4cmp and Stage 2 locks compare server.mjs and lens-adapter.mjs with the tree they are
+      # checked in. Since v0.5 changes both, those checks run, unmodified, in a worktree of the last
+      # commit that serves the locked v0.4 server; the locks themselves are never regenerated. The
+      # next step proves that every historical evaluation file is still byte-identical in this tree.
+      - name: Historical evaluation locks (v0.4cmp, Stage 2) at their locked commit
+        env:
+          HISTORICAL_LOCK_COMMIT: 760b2f683be0e78fe364ba0548c793f74da8f4a6
+        run: |
+          git fetch --no-tags --depth=1 origin "$HISTORICAL_LOCK_COMMIT"
+          git worktree add --detach "$RUNNER_TEMP/historical-locks" "$HISTORICAL_LOCK_COMMIT"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/historical-locks/node_modules"
+          cd "$RUNNER_TEMP/historical-locks"
+          node --test tests/madrid-evidence-eval-v04cmp.test.mjs
+          node mcp/madrid-evidence/eval/eval-stage2.mjs check
+      - name: Historical evaluation files unchanged since the locked commit
+        env:
+          HISTORICAL_LOCK_COMMIT: 760b2f683be0e78fe364ba0548c793f74da8f4a6
+        run: |
+          git diff --exit-code --stat "$HISTORICAL_LOCK_COMMIT" -- \
+            mcp/madrid-evidence/eval mcp/madrid-evidence/lens-pin.json \
+            mcp/madrid-evidence/lens-pin-licences.json package-lock.json
       - name: Spatial Investigation Studio tests (real MCP)
         run: npm run test:studio
         env:
