@@ -1,0 +1,69 @@
+{
+  "repository": "https://github.com/soroushkarahrodi79-oss/madrid-tourism-intelligence-lens",
+  "commit": "7dd641361ff4a13634c01cee30fc30b0422837a2",
+  "commitSubject": "Evidence Registry: AMBITO_BUILDING_LICENCES shape over the Gate A1 artifact (#267) (#268)",
+  "commitDate": "2026-12-01T23:53:08+01:00",
+  "note": "Single pin for server v0.5 (P2.1, issue #27). The server refuses to start unless every listed file under the Lens checkout has exactly this SHA-256; hashes were computed by SK Lab from the files at the commit above. lens-pin.json and lens-pin-licences.json are kept byte-identical as the historical pins of the sealed v0.1, v0.3, v0.4cmp and Stage 2 evaluations; the v0.5 server does not read them.",
+  "files": [
+    {
+      "path": "js/evidence-registry.js",
+      "role": "code",
+      "sha256": "52a679a72e442ef0dabb841b9d1787e4cada1eb3b07e1e24217ff5f4d0dc7ec4"
+    },
+    {
+      "path": "js/evidence-scope.js",
+      "role": "code",
+      "sha256": "74a33fd72aa53126cb7b62b5a669edf29444c54c7111844a31d083a856a8d2d0"
+    },
+    {
+      "path": "js/planning-ambito.js",
+      "role": "code",
+      "sha256": "5f4fa88841fd3f2d7fcff359ae15cd10629c576a89fe180af50f755191394682"
+    },
+    {
+      "path": "js/geography.js",
+      "role": "code",
+      "sha256": "ac99a82ef1bf20f0c74b39dbab51312d02f20e82fad768f51cd643a65d74bdee"
+    },
+    {
+      "path": "data/source_registry.json",
+      "role": "data",
+      "sha256": "bdbb3ddb583be8fb25b28f397143ac51864d9c657ce167aec7fe1fcd0604d5a0"
+    },
+    {
+      "path": "data/planning/madrid_ambitos.geojson",
+      "role": "data",
+      "sha256": "0233062c15193d042c8570a495000abf4c38519c11faa41bafeb1b6f79b6efc8"
+    },
+    {
+      "path": "js/ambito-change.js",
+      "role": "code",
+      "sha256": "51c81cd622cba57b142f2e6f5e955f8095de05a3644797f48c5ef5bb7176b3ef"
+    },
+    {
+      "path": "js/ambito-comparison-adapter.js",
+      "role": "code",
+      "sha256": "2f80d0c4745988c9efa627e445e7fee80f4f8cd6ecaa6a3ee07adf9fc2b38fd8"
+    },
+    {
+      "path": "data/planning/madrid_ambito_state.json",
+      "role": "data",
+      "sha256": "bb85d12db9f0fe2cf8248fa0519cc21f3cc294d534d488dc286fa929ebe97657"
+    },
+    {
+      "path": "js/urban-licences.js",
+      "role": "code",
+      "sha256": "0d4784d0f8eb6947993fd9111a4ca0334defcd2fc8816337fc6e7f0f0c9180ac"
+    },
+    {
+      "path": "data/planning/madrid_urban_licences.json",
+      "role": "data",
+      "sha256": "0c1498472e09b5e64daf554380679067f79813bb9c7268c438af749faba18d97"
+    },
+    {
+      "path": "data/planning/madrid_ambito_building_licences.json",
+      "role": "data",
+      "sha256": "2e8b6b0e59954a5732f6ddb728f82b7f77d0659fb1d227cb2deab8beabedcfe6"
+    }
+  ]
+}
