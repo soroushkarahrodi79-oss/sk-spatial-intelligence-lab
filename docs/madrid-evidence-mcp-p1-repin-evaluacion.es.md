@@ -1,6 +1,6 @@
 # Madrid Evidence MCP · Gate P1: evaluación del repin a Lens actual
 
-**Estado: IN_PROGRESS · propuesta de dictamen: HOLD del repin (pendiente de decisión del propietario).**
+**Estado: READY_FOR_REVIEW · dictamen del propietario (2026-12-01): HOLD del repin y fijar el runtime del servidor.**
 Fecha: 2026-12-01. Roadmap: [#27](https://github.com/soroushkarahrodi79-oss/sk-spatial-intelligence-lab/issues/27), etapa P1.
 
 Este documento cubre la primera casilla de P1 («Identificar HEAD y diff de contratos, módulos, datos, licencias y shapes desde el pin; inventario de incompatibilidades») y aporta una comparación de paridad exploratoria para la tercera. **No cambia el pin**, no modifica código, artefactos sellados ni Lens. No es validación científica: los hashes y la paridad muestran identidad o diferencia de bytes y de salidas, no que los resultados de Lens sean correctos.
@@ -101,21 +101,23 @@ Registrado al cerrar P0: el pin y los hashes cubren Lens, no el servidor. El MCP
 
 | Opción | Qué es | Toca archivos sellados | Coste |
 |---|---|---|---|
-| A. Worktree dedicado | `git worktree add --detach` de SK Lab en un commit concreto, con su propio `npm ci`, y registrar el MCP apuntando a esa carpeta. Actualizar = mover el worktree a otro commit a propósito. | no | bajo; solo documentación y configuración local |
+| A. Copia dedicada | Copia de SK Lab en un commit concreto (detached), con su propio `npm ci`, y registrar el MCP apuntando a esa carpeta. Actualizar = crear otra copia con otro commit a propósito. | no | bajo; solo documentación y configuración local |
 | B. Autodeclaración del commit | El servidor informa en cada respuesta del commit de SK Lab que ejecuta. | sí (`server.mjs`, `lens-adapter.mjs`) | rompe candados v0.4cmp y Stage 2 |
 | C. Paquete (`npm pack`) instalado aparte | Tarball versionado del servidor. | depende | más piezas que mantener |
 
 Recomendación: **A**. Resuelve el riesgo sin tocar código sellado y es reversible (basta volver a registrar la ruta anterior).
 
+**Elegida por el propietario: A.** Se implementa como un clon independiente (no `git worktree`), igual que `lens-pinned`: un worktree comparte `.git` con la copia de trabajo, y borrar o mover esa copia rompería el runtime. Pasos, comprobación y vuelta atrás en el [apartado 4 bis de la guía macOS](madrid-evidence-mcp-macos.es.md#4-bis-runtime-fijado-gate-p1-recomendado). Probado en Linux (Node 22.23.5): clon en `23d165a`, `npm ci --ignore-scripts --omit=dev` (95 paquetes), `status --porcelain` vacío, el servidor arranca contra Lens `f67cd47` y responde a `initialize`. **Pendiente: aplicarlo y probarlo en el Mac del propietario.**
+
 ## 8. Versión anunciada por el servidor
 
 `server.mjs` declara `version: "0.1.0"` en el handshake MCP, igual que `package.json` y `VERSION`, mientras que la documentación llama al servidor v0.4. Un cliente no puede saber qué versión ejecuta. Corregirlo cambia `server.mjs`, que está bajo los candados v0.3, v0.4cmp y Stage 2. Se deja como decisión humana; con la opción A, el commit del worktree identifica la versión sin tocar el código.
 
-## 9. Decisiones que esperan al propietario
+## 9. Decisiones
 
-1. Dictamen del repin: HOLD (recomendado) / MODIFY / GO.
-2. Si se aborda el runtime fijado: opción A (recomendada), B o C.
-3. Si se acepta cambiar la versión anunciada por el servidor, sabiendo que rompe candados.
+1. Dictamen del repin: **HOLD** (decidido por el propietario, 2026-12-01).
+2. Runtime fijado: **opción A** (decidido, 2026-12-01). Falta la prueba en el Mac.
+3. Pendiente: si se acepta cambiar la versión anunciada por el servidor, sabiendo que rompe candados. Recomendación: no cambiarla mientras el commit de la carpeta identifique la versión.
 
 ## 10. Reproducción
 

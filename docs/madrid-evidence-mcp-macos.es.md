@@ -126,9 +126,88 @@ Env:     MADRID_LENS_ROOT=/Users/<usuario>/Workspace/lens-pinned
 
 Después, abre una sesión nueva de Claude Code en VS Code.
 
-El servidor se ejecuta desde el árbol de trabajo de SK Lab: **cambiar de rama cambia el código que se
-sirve** en la siguiente sesión. Antes de registrar evidencia, anota `git rev-parse HEAD` y comprueba
-que `git status --porcelain` no devuelve nada.
+Con este registro, el servidor se ejecuta desde el árbol de trabajo de SK Lab: **cambiar de rama
+cambia el código que se sirve** en la siguiente sesión. Para evitarlo, usa el runtime fijado del
+apartado 4 bis (Gate P1).
+
+## 4 bis. Runtime fijado (Gate P1, recomendado)
+
+Igual que Lens tiene su copia `lens-pinned`, el servidor pasa a tener una copia propia de SK Lab en un
+commit concreto. Tu copia de trabajo queda libre para cambiar de rama sin afectar al MCP.
+
+Disposición:
+
+```text
+/Users/<usuario>/Workspace/
+  SK Lab/sk-spatial-intelligence-lab/   # copia de trabajo: ramas, edición, pruebas
+  runtime/sk-lab-mcp-23d165a/           # copia que sirve el MCP; no editar
+  lens-pinned/
+```
+
+El nombre de la carpeta lleva el commit, así `mcp get` muestra qué versión se sirve sin cambiar el
+código del servidor (que está bajo los candados de las evaluaciones cerradas).
+
+### Crear la copia
+
+```bash
+export PATH="$HOME/Workspace/environments/node/24/bin:$PATH"
+SHA=23d165a2aaf27c37d6e31f8e99b52d8043f3bbb3
+RUNTIME="$HOME/Workspace/runtime/sk-lab-mcp-${SHA:0:7}"
+
+git clone https://github.com/soroushkarahrodi79-oss/sk-spatial-intelligence-lab "$RUNTIME"
+git -C "$RUNTIME" checkout --detach "$SHA"
+(cd "$RUNTIME" && npm ci --ignore-scripts --omit=dev)
+```
+
+Qué hace cada línea: clona una copia independiente (no comparte `.git` con la copia de trabajo, así
+que borrar o reorganizar una no rompe la otra); la deja en el commit exacto sin rama
+(`--detach`), para que un `git pull` accidental no la mueva; instala solo las dependencias de
+ejecución (`--omit=dev`), sin las de pruebas ni navegador. Las pruebas se siguen ejecutando en la
+copia de trabajo.
+
+`23d165a` contiene el mismo código del servidor que `3e4959b`, el commit verificado en P0: entre ambos
+solo cambia este documento.
+
+### Comprobar la copia
+
+```bash
+git -C "$RUNTIME" rev-parse HEAD          # esperado: el SHA de arriba
+git -C "$RUNTIME" status --porcelain      # esperado: sin salida
+MADRID_LENS_ROOT="$HOME/Workspace/lens-pinned" node "$RUNTIME/mcp/madrid-evidence/server.mjs" </dev/null
+# esperado en stderr: "madrid-evidence MCP ready (Lens f67cd47)"
+```
+
+### Registrar el MCP contra la copia fijada
+
+El registro anterior se sustituye (mismo nombre, ámbito usuario):
+
+```bash
+"$CLAUDE_BIN" mcp remove madrid-evidence -s user
+
+"$CLAUDE_BIN" mcp add madrid-evidence --scope user \
+  --env MADRID_LENS_ROOT="$HOME/Workspace/lens-pinned" \
+  -- "$HOME/Workspace/environments/node/24/bin/node" \
+  "$RUNTIME/mcp/madrid-evidence/server.mjs"
+
+"$CLAUDE_BIN" mcp get madrid-evidence     # esperado: Connected; Args con runtime/sk-lab-mcp-23d165a
+```
+
+Abre una sesión nueva de Claude Code y repite al menos una llamada del apartado 5.
+
+### Actualizar a otro commit (a propósito)
+
+Crea una carpeta nueva con el SHA nuevo, ejecuta las pruebas del apartado 3 en la copia de trabajo
+en ese mismo commit, y solo entonces vuelve a registrar el MCP apuntando a la carpeta nueva. Conserva
+la anterior hasta comprobar la nueva: es tu vuelta atrás.
+
+### Límites del runtime fijado
+
+- Fija el código y las dependencias instaladas por `package-lock.json`, no el Node: el Node sigue
+  siendo el de `environments/node/24`, fijado por ruta absoluta.
+- Nada impide editar a mano la copia fijada; la protección es de procedimiento. Antes de registrar
+  evidencia, comprueba `rev-parse` y `status --porcelain` como arriba.
+- El servidor sigue anunciando `version: "0.1.0"` en el protocolo MCP; la versión real la da el commit
+  de la carpeta.
 
 ## 5. Comprobación en la sesión
 
@@ -150,6 +229,9 @@ Pide estas llamadas y confirma el resultado:
 ```bash
 "$CLAUDE_BIN" mcp remove madrid-evidence -s user
 ```
+
+Para volver del runtime fijado al registro original, elimina el registro y repite el `mcp add` del
+apartado 4. La carpeta `runtime/` se puede borrar después; no la usa nada más.
 
 ## Límites
 
