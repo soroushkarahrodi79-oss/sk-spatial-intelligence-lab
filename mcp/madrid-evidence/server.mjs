@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Madrid Evidence MCP — read-only stdio server exposing four tools over five deterministic Lens
+// Madrid Evidence MCP v0.5 — read-only stdio server exposing five tools over six deterministic Lens
 // registry query shapes (AMBITO_AT_POINT, AMBITO_PHASES, AMBITO_EDITION_DIFF,
-// SOURCE_PROVENANCE, LICENCES_IN_LENS). No LLM, no network, no
-// writes. Set MADRID_LENS_ROOT to a checkout of the pinned Lens commit.
+// SOURCE_PROVENANCE, LICENCES_IN_LENS, AMBITO_BUILDING_LICENCES). No LLM, no network, no
+// writes. Set MADRID_LENS_ROOT to a checkout of the Lens commit in lens-pin-v0.5.json.
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -19,7 +19,7 @@ try {
   process.exit(1);
 }
 
-const server = new McpServer({ name: "madrid-evidence", version: "0.1.0" });
+const server = new McpServer({ name: "madrid-evidence", version: "0.5.0" });
 
 const respond = (payload) => ({
   content: [{ type: "text", text: JSON.stringify(payload, null, 2) }],
@@ -117,6 +117,28 @@ server.registerTool(
     annotations: READ_ONLY,
   },
   async (args) => respond(lens.licencesInLens(args))
+);
+
+// Exact official code, as Lens publishes it (e.g. APE.02.20, UZPp.03.01-RP). Shape only: whether the
+// code exists, is published, or has licences is decided by Lens, never here.
+const AMBITO_CODE = z
+  .string()
+  .min(1)
+  .max(64)
+  .regex(/^[A-Za-z0-9._\/-]+$/, "an ámbito code may only contain letters, digits, '.', '_', '/', '-'");
+
+server.registerTool(
+  "ambito_building_licences",
+  {
+    title: "Granted building licences co-located with one planning ámbito",
+    description:
+      "Lens shape AMBITO_BUILDING_LICENCES. Given ONE exact official planning ámbito code (use ambito_at_point or ambito_snapshot_at_point to obtain it), returns Lens's own reading of its committed Gate A1 artifact: how many GRANTED building-family licences have their official callejero address point inside that ámbito (`result.value.building_licences`), and how many of those lie within 10 m of the ámbito's own boundary (`within_10m_of_boundary`). The 10 m figure is a proximity flag, not a positional error bound, a confidence interval or a minimum or maximum count; it only looks inward and cannot tell how many licences just outside the ámbito would fall in. `result.value.outcome` is COUNTED or ZERO_MATCHES. A zero is given only for an ámbito with a PUBLISHED state in the artifact's planning edition, and it means none among the LOCATED licences: `unresolved_geolocation_municipal` licences of the register could not be located anywhere and are not zeros. Lens abstains instead of answering for an unknown or non-exact code (OUTSIDE_SOURCE_UNIVERSE), for an ámbito without a published state (NO_EVIDENCE_FOR_SCOPE: its licences exist but are not broken down, and this is never a zero), and for an incompatible planning edition (OUTSIDE_TEMPORAL_COVERAGE). One planning edition only (`edition_identity`, January 2026) is applied to licences granted over the whole register (`licence_period`); it is not the state at any grant date. Administrative co-location only: not evidence that works started or finished, not a dwelling count, and the address point is not the parcel of the action. Do not divide by area or by anything else, rank or order ámbitos, sum ámbitos, or combine this count with licences_in_lens (a different scope and a different, 12-month default window). Individual licence records are never returned. `result.value.interpretation_ceiling` is Lens's own text, verbatim. Not a legal or planning determination.",
+    inputSchema: z.strictObject({
+      code: AMBITO_CODE.describe("Exact official planning ámbito code, as returned by ambito_at_point (case-sensitive, never normalised)"),
+    }),
+    annotations: READ_ONLY,
+  },
+  async ({ code }) => respond(lens.ambitoBuildingLicences({ code }))
 );
 
 await server.connect(new StdioServerTransport());
