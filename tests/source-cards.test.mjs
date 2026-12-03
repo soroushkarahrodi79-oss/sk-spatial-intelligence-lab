@@ -8,6 +8,7 @@ import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync }
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { checkCards, checkOnline, checkedUrls, compileValidator, describeSchemaErrors, hostAllowed, isRealDate, isRealMonth, loadCards, loadEvidenceIds, loadSchema, wordingProblems } from "../scripts/source-cards.mjs";
 import { checkedCard, consulted, FIXTURE_HOST, text } from "./fixtures/source-card.mjs";
 
@@ -16,7 +17,7 @@ const evidenceIds = await loadEvidenceIds();
 const TODAY = "2026-11-22";
 const run = (cards, options = {}) => checkCards(cards.map((card) => ({ file: `${card.id}.json`, card })), { validate, evidenceIds, today: TODAY, ...options });
 const problemsOf = (card, options) => run([card], options).problems;
-const SCRIPT = path.join(path.dirname(new URL(import.meta.url).pathname), "..", "scripts", "source-cards.mjs");
+const SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "scripts", "source-cards.mjs");
 const cli = (...args) => spawnSync(process.execPath, [SCRIPT, ...args], { encoding: "utf8", timeout: 30000 });
 
 test("the shipped cards pass the default check and report what is pending", async () => {
