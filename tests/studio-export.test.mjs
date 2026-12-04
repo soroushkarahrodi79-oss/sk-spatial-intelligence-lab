@@ -101,7 +101,7 @@ test("export record and compact reading over the real MCP", { skip: !LENS_ROOT &
     }
   });
 
-  await t.test("MCP responses are exported verbatim, equal to a direct call, with a call date", async () => {
+  await t.test("accepted calls keep the MCP structuredContent equal to a direct call, with a call date; the notice says exactly that", async () => {
     const response = responses["chained ámbito licences (counted)"];
     const record = JSON.parse(JSON.stringify(buildExportRecord(response, { exportedAt: FIXED })));
     assert.deepEqual(record.calls, response.calls);
@@ -111,6 +111,18 @@ test("export record and compact reading over the real MCP", { skip: !LENS_ROOT &
     for (const { record: r } of callEntries(record)) assert.match(r.calledAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
     assert.match(record.queriedAt, /^\d{4}-\d{2}-\d{2}T/);
     assert.equal(record.queriedAt, callEntries(record).map((e) => e.record.calledAt).sort()[0]);
+    // What is kept is the structuredContent plus Studio's own envelope, nothing of the protocol message.
+    for (const { record: r } of callEntries(record)) {
+      assert.deepEqual(Object.keys(r).sort(), ["arguments", "calledAt", "error", "status", "structuredContent", "tool"]);
+      assert.equal(r.status, "OK");
+      assert.equal(r.error, null);
+    }
+    const notice = record.notices.join("\n");
+    assert.match(notice, /not the full MCP protocol message/);
+    assert.match(notice, /`structuredContent` is the tool result's structuredContent as parsed by the MCP client/);
+    assert.match(notice, /text content blocks, isError, _meta and the JSON-RPC envelope are not kept/);
+    assert.match(notice, /`structuredContent` is null/);
+    assert.doesNotMatch(notice, /exactly as received/i, "the old, over-broad wording is gone");
   });
 
   await t.test("question, intention, tools, arguments and their origin are in the record", () => {

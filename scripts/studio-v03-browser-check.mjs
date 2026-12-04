@@ -84,7 +84,7 @@ try {
   const meta = await page.$$eval("#insp-meta dt", (dts) => dts.map((d) => [d.textContent, d.nextElementSibling.textContent]));
   const row = (k) => meta.find(([x]) => x.startsWith(k))?.[1];
   assert.match(row("Puntero JSON"), /^\/structuredContent\/result\/value\//);
-  assert.match(row("Puntero en la respuesta MCP original"), /^\/result\/value\//);
+  assert.match(row("Puntero en el structuredContent del MCP"), /^\/result\/value\//);
   assert.match(row("Los punteros de arriba"), /envoltorio/);
   assert.match(await page.textContent(".insp-note"), /structuredContent/);
   await shot(page, "2-desktop-inspector-pointers.png");

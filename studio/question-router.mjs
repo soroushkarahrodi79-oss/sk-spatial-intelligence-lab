@@ -167,7 +167,7 @@ const routed = (via, question, intent, sourceId, recognized, notes = []) => ({
 const NOTES = {
   [INTENT.AMBITO_AT_POINT]: ["Se identifica el ámbito urbanístico que contiene el punto de los controles (consulta de la capa publicada de ámbitos)."],
   [INTENT.LICENCES_IN_CIRCLE]: ["El MCP devuelve las tres familias de licencias por separado; no se filtra por familia ni se suman.", "El recuento corresponde al círculo de consulta, no a un ámbito, barrio ni distrito."],
-  [INTENT.EDITION_CHANGE]: ["Se muestra la identidad del ámbito del punto y la diferencia entre ediciones. La misma llamada devuelve también las fases publicadas: no se muestran como sección y están en la respuesta original (Ver origen → Respuesta MCP original)."],
+  [INTENT.EDITION_CHANGE]: ["Se muestra la identidad del ámbito del punto y la diferencia entre ediciones. La misma llamada devuelve también las fases publicadas: no se muestran como sección y están en el structuredContent original (Ver origen → registro de la llamada → structuredContent)."],
   [INTENT.SOURCE_PROVENANCE]: ["Se consulta solo la procedencia y los límites de la fuente indicada; no se usa el punto de los controles."],
   [INTENT.LICENCES_IN_AMBITO]: [
     "Dos llamadas encadenadas: primero se identifica el ámbito del punto; después se consulta el recuento de licencias de edificación concedidas dentro de ese ámbito con el código exacto que devuelve el MCP (no procede de los controles ni del texto).",

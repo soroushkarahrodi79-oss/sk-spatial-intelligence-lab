@@ -353,8 +353,8 @@ function openInspector(item, section, response) {
   row("Puntero JSON", item.source.path);
   row("Valor en ese puntero", JSON.stringify(getPointer(record, item.source.path)));
   const mp = mcpPointer(item.source.path);
-  row("Puntero en la respuesta MCP original", mp === null ? "— (no apunta a la respuesta MCP: es un dato del registro de la llamada de Studio)" : mp === "" ? "(la respuesta completa)" : mp);
-  row("Los punteros de arriba se refieren a", "el registro de la llamada de Studio (envoltorio), no a la respuesta cruda");
+  row("Puntero en el structuredContent del MCP", mp === null ? "— (no apunta al structuredContent del MCP: es un dato del registro de la llamada de Studio)" : mp === "" ? "(el structuredContent completo)" : mp);
+  row("Los punteros de arriba se refieren a", "el registro de la llamada de Studio (envoltorio), no al structuredContent ni al mensaje completo del protocolo MCP");
   row("Alcance", section.scope);
   row("Commit de Lens declarado", String(getPointer(record, "/structuredContent/reading/lensCommit") ?? "—"));
   const sup = $("insp-supports");

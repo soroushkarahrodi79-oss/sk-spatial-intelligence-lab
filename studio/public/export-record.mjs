@@ -2,7 +2,10 @@
 //
 // One JSON document per executed response (a routed question, a full investigation, or a routing abstention that
 // executed nothing). It separates three layers and says so inside the file:
-//   calls          the MCP call records exactly as Studio received them (no edit, no rounding, nulls kept);
+//   calls          Studio's call records. For accepted calls (status OK) `structuredContent` is the MCP tool result's
+//                  structuredContent as parsed by the MCP client (no edit, no rounding, nulls kept). The rest of the
+//                  protocol message (content[] text, isError, _meta, JSON-RPC envelope) is NOT kept; `tool`, `arguments`,
+//                  `status`, `calledAt` and `error` are written by Studio;
 //   displayed      which items Studio showed, with the pointer to the value in `calls`;
 //   studioReading  Studio's own interpretive layer (abstention gloss, grouping). It is NOT observation.
 // Nothing is computed from the data. Dates are the machine's clock.
@@ -13,12 +16,13 @@ export const RECORD_SCHEMA = "sk-studio-record/1";
 
 export const POINTER_BASE = Object.freeze({
   pointer: "RFC 6901 pointer relative to the CALL RECORD that Studio keeps per tool call: { tool, arguments, status, calledAt, structuredContent, error }. It resolves on the matching entry of `calls`.",
-  mcpPointer: "The same location relative to the original MCP response (the record's `structuredContent` member); null when the pointer does not point into that response.",
+  mcpPointer: "The same location relative to the structuredContent of the MCP tool result (the record's `structuredContent` member, not the full protocol message); null when the pointer does not point into that response.",
 });
 
 export const NOTICES = Object.freeze([
   "Local engineering prototype. Not scientifically validated; not a legal or planning determination.",
-  "`calls` holds the MCP responses exactly as received. `displayed` and `studioReading` are Studio interface layers, not observations.",
+  "`calls` holds Studio's call records, not the full MCP protocol message. For calls with status OK, `structuredContent` is the tool result's structuredContent as parsed by the MCP client; the text content blocks, isError, _meta and the JSON-RPC envelope are not kept. `tool`, `arguments`, `status`, `calledAt` and `error` are written by Studio. When a call did not end OK (NOT_RUN, TOOL_ERROR, VERIFICATION_ERROR, TRANSPORT_ERROR), `structuredContent` is null and nothing the server answered is kept except, for TOOL_ERROR, its error text.",
+  "`displayed` and `studioReading` are Studio interface layers, not observations.",
   "`exportedAt` and each `calledAt` use the clock of the machine running Studio. Data correspond to the pinned Lens commit; later editions were not checked.",
 ]);
 

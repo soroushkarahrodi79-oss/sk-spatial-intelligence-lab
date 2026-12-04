@@ -125,11 +125,11 @@
       <h2 id="insp-title">Origen de la afirmación</h2>
       <button class="close" aria-label="Cerrar">×</button>
     </form>
-    <p class="insp-note">Studio guarda cada llamada como un registro <code>{tool, arguments, status, calledAt, structuredContent, error}</code>. El <strong>puntero del registro</strong> se resuelve sobre ese envoltorio; el <strong>puntero en la respuesta MCP original</strong> es el mismo lugar dentro de <code>structuredContent</code>, que es lo que devuelve el servidor.</p>
+    <p class="insp-note">Studio guarda cada llamada como un registro <code>{tool, arguments, status, calledAt, structuredContent, error}</code>. El <strong>puntero del registro</strong> se resuelve sobre ese envoltorio; el <strong>puntero en el structuredContent del MCP</strong> es el mismo lugar dentro de <code>structuredContent</code>, el resultado estructurado de la herramienta. Studio no conserva el mensaje completo del protocolo (bloques de texto, <code>isError</code>, envoltorio JSON-RPC).</p>
     <dl id="insp-meta" class="insp-meta"></dl>
     <h3>Archivos verificados que respaldan este resultado</h3>
     <ul id="insp-supports" class="insp-supports"></ul>
-    <h3>Registro de la llamada (la respuesta MCP original es su campo structuredContent)</h3>
+    <h3>Registro de la llamada (el resultado del MCP es su campo structuredContent)</h3>
     <pre id="insp-raw" class="raw" tabindex="0"></pre>
   </dialog>
 
