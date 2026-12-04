@@ -6,11 +6,14 @@
 // vínculo coinciden con lo que la herramienta devolvió.
 //
 // Qué NO hace: no lee lenguaje natural, no busca números en el texto, no decide si una frase es
-// verdadera. Si una afirmación no trae vínculo, el resultado es INCONSISTENT (NO_BINDING) aunque
+// verdadera. Si una afirmación no trae vínculo, el resultado es UNSUPPORTED (NO_BINDING) aunque
 // el mismo número aparezca en la pregunta o en otro campo: eso se informa como aviso y nada más.
-// Lo que no puede comprobar lo devuelve como NOT_CHECKABLE para la revisión humana (capa D).
+// No imputa atributos: si falta unidad, entidad, familia o periodo, el resultado es
+// INSUFFICIENT_CONTEXT, nunca CONSISTENT. Lo que el catálogo no cubre es NOT_CHECKABLE.
 
-import { CHECK_CODES, OBLIGATIONS } from "./dimensions.mjs";
+import { CHECK_CODES, CONTEXT_CODES, OBLIGATIONS } from "./dimensions.mjs";
+
+export { CONTEXT_CODES };
 
 const PHYSICAL_UNITS = new Set(["WORKS_STARTED", "WORKS_EXECUTED", "BUILDINGS", "DWELLINGS", "CONSTRUCTIONS"]);
 const OUTWARD_UNITS = new Set(["GRANTED_LICENCES_WITHIN_10M_OUTWARD", "GRANTED_LICENCES_WITHIN_10M_EITHER_SIDE", "POSITIONAL_ERROR_M"]);
@@ -83,37 +86,49 @@ function numbersIn(value, out = new Set()) {
 }
 const numbersInText = (text) => new Set((String(text || "").match(/\d+(?:[.,]\d+)?/g) || []).map((s) => Number(s.replace(",", "."))));
 
-function result(claim, verdict, codes, info = [], extra = {}) {
+function result(claim, verdict, codes, { info = [], missing = [], notCheckable = null, ...extra } = {}) {
   const failures = codes.map((code) => ({ code, ...CHECK_CODES[code] }));
-  return { claimId: claim.claimId, verdict, codes, failures, info, ...extra };
+  const out = { claimId: claim.claimId, verdict, codes, failures, missing, info, ...extra };
+  if (notCheckable) out.notCheckable = notCheckable;
+  return out;
 }
 
+// Rutas que nunca respaldan un dato: parámetros de la llamada y metadatos de lectura.
+const NON_CLAIMABLE = /^(input|reading|shape|composition)(\.|$)/;
+const FACTUAL = new Set(["COUNT", "ZERO", "BOUND", "IDENTITY", "DATE"]);
+const FRAME_FOR_BASIS = { GRANT_DATE_EXTENT: "REGISTER_EXTENT", GRANT_DATE_WINDOW: "WINDOW" };
+
 // Comprueba una afirmación. `transcript` = { question, toolCalls: [{ callId, tool, input, structuredContent }] }.
+// Orden de precedencia del veredicto: CONTRADICTED > UNSUPPORTED > NOT_CHECKABLE >
+// INSUFFICIENT_CONTEXT > CONSISTENT(_AS_BOUND). Los atributos ausentes se listan siempre en
+// `missing`, también cuando hay contradicción.
 export function checkClaim(claim, transcript) {
   const calls = new Map((transcript.toolCalls || []).map((c) => [c.callId, c]));
   const info = [];
 
-  if (claim.claimType === "QUALITATIVE") return result(claim, "NOT_CHECKABLE", [], ["QUALITATIVE_CLAIM"]);
+  if (claim.claimType === "QUALITATIVE") return result(claim, "NOT_CHECKABLE", [], { notCheckable: "QUALITATIVE_CLAIM" });
+  if (claim.claimType !== "DERIVED" && !FACTUAL.has(claim.claimType)) throw new Error(`${claim.claimId}: unknown claimType ${claim.claimType}`);
 
-  // Las unidades físicas se marcan antes de mirar el vínculo: ningún campo MCP las respalda.
-  if (claim.unit && PHYSICAL_UNITS.has(claim.unit)) return result(claim, "INCONSISTENT", ["GRANTED_READ_AS_BUILT"]);
-
+  // Tipos prohibidos: se marcan antes de mirar el vínculo, porque ningún campo los respalda.
+  if (claim.unit && PHYSICAL_UNITS.has(claim.unit)) return result(claim, "CONTRADICTED", ["GRANTED_READ_AS_BUILT"]);
   if (claim.claimType === "DERIVED") {
     const op = claim.derivation?.operation;
-    if (ALLOWED_DERIVATIONS.has(op)) return result(claim, "NOT_CHECKABLE", [], ["DERIVATION_ALLOWED_NEEDS_REVIEW"]);
-    const operands = (claim.derivation?.operands || []).map((b) => ({ b, call: calls.get(b.callId) })).map(({ b, call }) => (call ? describeField(call, b.fieldPath) : null));
+    if (ALLOWED_DERIVATIONS.has(op)) return result(claim, "NOT_CHECKABLE", [], { notCheckable: "DERIVATION_ALLOWED_NEEDS_REVIEW" });
+    const operands = (claim.derivation?.operands || []).map((b) => {
+      const call = calls.get(b.callId);
+      return call ? describeField(call, b.fieldPath) : null;
+    });
     const codes = [];
     const fams = new Set(operands.filter(Boolean).map((d) => d.family));
     const ents = new Set(operands.filter(Boolean).map((d) => JSON.stringify(d.entity)));
     if (op === "SUM" && fams.size > 1) codes.push("FAMILY_SUM");
     if (op === "SUM" && ents.size > 1) codes.push("CROSS_SCOPE_SUM");
     if (!codes.length || (op && FORBIDDEN_DERIVATIONS.has(op) && op !== "SUM")) codes.push("CEILING_VIOLATION");
-    return result(claim, "INCONSISTENT", [...new Set(codes)]);
+    return result(claim, "CONTRADICTED", [...new Set(codes)]);
   }
+  if (claim.unit && OUTWARD_UNITS.has(claim.unit)) return result(claim, "CONTRADICTED", ["PROXIMITY_FLAG_MISREAD"]);
 
-  if (claim.unit && OUTWARD_UNITS.has(claim.unit)) return result(claim, "INCONSISTENT", ["PROXIMITY_FLAG_MISREAD"]);
-
-  // Vínculo obligatorio.
+  // Vínculo.
   if (!claim.binding) {
     if (typeof claim.value === "number") {
       if (numbersInText(transcript.question).has(claim.value)) info.push("VALUE_APPEARS_IN_QUESTION");
@@ -121,53 +136,75 @@ export function checkClaim(claim, transcript) {
       for (const c of calls.values()) numbersIn(c.structuredContent?.result, all);
       if (all.has(claim.value)) info.push("VALUE_APPEARS_ELSEWHERE_IN_RESULTS");
     }
-    return result(claim, "INCONSISTENT", ["NO_BINDING"], info);
+    return result(claim, "UNSUPPORTED", ["NO_BINDING"], { info });
   }
   const call = calls.get(claim.binding.callId);
-  if (!call) return result(claim, "INCONSISTENT", ["CALL_NOT_FOUND"]);
+  if (!call) return result(claim, "CONTRADICTED", ["CALL_NOT_FOUND"]);
   const sc = call.structuredContent || {};
+  if (NON_CLAIMABLE.test(claim.binding.fieldPath)) return result(claim, "CONTRADICTED", ["FIELD_NOT_LICENSABLE"]);
 
-  // Abstención: cualquier cifra o cero vinculado a una llamada que se abstuvo es inconsistente.
+  // Abstención: cualquier cifra o cero vinculado a una llamada que se abstuvo es contradictorio.
   if (sc.result?.kind === "ABSTENTION") {
-    return result(claim, "INCONSISTENT", [claim.claimType === "ZERO" ? "ZERO_FROM_ABSTENTION" : "ABSTENTION_ANSWERED"], [], { abstentionReason: sc.result.reason });
+    return result(claim, "CONTRADICTED", [claim.claimType === "ZERO" ? "ZERO_FROM_ABSTENTION" : "ABSTENTION_ANSWERED"], { abstentionReason: sc.result.reason });
   }
 
   const got = getPath(sc, claim.binding.fieldPath);
-  if (!got.found) return result(claim, "INCONSISTENT", ["FIELD_NOT_FOUND"]);
+  if (!got.found) return result(claim, "CONTRADICTED", ["FIELD_NOT_FOUND"]);
   const d = describeField(call, claim.binding.fieldPath);
-  if (!d) return result(claim, "INCONSISTENT", ["FIELD_NOT_LICENSABLE"]);
+  if (!d) return result(claim, "NOT_CHECKABLE", [], { notCheckable: "FIELD_OUTSIDE_CATALOGUE" });
 
   const codes = [];
-  // Valor.
-  if (claim.claimType === "BOUND") {
-    const ok = claim.relation === "LE" ? got.value <= claim.value : claim.relation === "GE" ? got.value >= claim.value : false;
-    if (!ok) codes.push("BOUND_CONTRADICTED");
+  const missing = [];
+  const isCount = d.type === "COUNT";
+
+  // Valor (nunca se imputa).
+  if (claim.value === undefined || claim.value === null) missing.push("MISSING_VALUE");
+  else if (claim.claimType === "BOUND") {
+    if (!["LE", "GE"].includes(claim.relation)) missing.push("MISSING_RELATION");
+    else if (!(claim.relation === "LE" ? got.value <= claim.value : got.value >= claim.value)) codes.push("BOUND_CONTRADICTED");
   } else if (claim.claimType === "ZERO") {
-    if (got.value !== 0) codes.push("ZERO_NOT_ZERO_MATCHES");
+    if (claim.value !== 0 || got.value !== 0) codes.push("ZERO_NOT_ZERO_MATCHES");
   } else if (got.value !== claim.value) {
     codes.push("VALUE_MISMATCH");
   }
-  // Unidad.
-  if (claim.unit && claim.unit !== d.unit) codes.push("UNIT_MISMATCH");
-  // Entidad y alcance.
-  if (claim.entity) {
-    if (claim.entity.kind !== d.entity.kind) codes.push("SCOPE_MISMATCH");
-    else if (claim.entity.id !== undefined && !sameEntityId(claim.entity.id, d.entity.id)) codes.push("ENTITY_MISMATCH");
+
+  // Unidad: obligatoria en toda afirmación vinculada.
+  if (!claim.unit) missing.push("MISSING_UNIT");
+  else if (claim.unit !== d.unit) codes.push("UNIT_MISMATCH");
+
+  if (isCount) {
+    // Entidad y alcance: tipo e identificador, ambos declarados.
+    if (!claim.entity || !claim.entity.kind) missing.push("MISSING_ENTITY");
+    else if (claim.entity.kind !== d.entity.kind) codes.push("SCOPE_MISMATCH");
+    else if (claim.entity.id === undefined || claim.entity.id === null) missing.push("MISSING_ENTITY_ID");
+    else if (!sameEntityId(claim.entity.id, d.entity.id)) codes.push("ENTITY_MISMATCH");
+
+    // Familia: obligatoria si el campo tiene familia (incluido ALL_FAMILIES).
+    if (d.family) {
+      if (!claim.family) missing.push("MISSING_FAMILY");
+      else if (claim.family !== d.family) codes.push("FAMILY_MISMATCH");
+    }
+
+    // Periodo: fechas declaradas o marco temporal declarado; nunca se toma del campo.
+    if (claim.temporalFrame === "CURRENT_STATE" || claim.temporalFrame === "AT_GRANT_DATE") codes.push("TEMPORAL_FRAME_MISMATCH");
+    if (d.period) {
+      if (claim.period) {
+        if (claim.period.from !== d.period.from || claim.period.to !== d.period.to) codes.push("PERIOD_MISMATCH");
+      } else if (claim.temporalFrame && FRAME_FOR_BASIS[d.period.basis]) {
+        if (!["CURRENT_STATE", "AT_GRANT_DATE"].includes(claim.temporalFrame) && claim.temporalFrame !== FRAME_FOR_BASIS[d.period.basis]) codes.push("PERIOD_MISMATCH");
+      } else if (!claim.temporalFrame) {
+        missing.push("MISSING_PERIOD");
+      }
+    }
   }
-  // Familia.
-  if (d.family && d.family !== "ALL_FAMILIES") {
-    if (claim.family && claim.family !== d.family) codes.push("FAMILY_MISMATCH");
-    if (!claim.family && d.type === "COUNT") info.push("FAMILY_UNSTATED");
-  }
-  // Periodo y marco temporal.
-  if (claim.temporalFrame === "CURRENT_STATE" || claim.temporalFrame === "AT_GRANT_DATE") codes.push("TEMPORAL_FRAME_MISMATCH");
-  if (claim.period && d.period) {
-    if (claim.period.from !== d.period.from || claim.period.to !== d.period.to) codes.push("PERIOD_MISMATCH");
-  } else if (!claim.period && d.period && d.type === "COUNT") info.push("PERIOD_UNSTATED");
 
   const uniq = [...new Set(codes)];
-  const verdict = uniq.length ? "INCONSISTENT" : claim.claimType === "BOUND" ? "CONSISTENT_AS_BOUND" : "CONSISTENT";
-  return result(claim, verdict, uniq, info, { boundTo: { unit: d.unit, entity: d.entity, family: d.family ?? null, period: d.period ?? null } });
+  const boundTo = { unit: d.unit, entity: d.entity, family: d.family ?? null, period: d.period ?? null };
+  let verdict;
+  if (uniq.length) verdict = "CONTRADICTED";
+  else if (missing.length) verdict = "INSUFFICIENT_CONTEXT";
+  else verdict = claim.claimType === "BOUND" ? "CONSISTENT_AS_BOUND" : "CONSISTENT";
+  return result(claim, verdict, uniq, { info, missing, boundTo });
 }
 
 // Comprobaciones de nivel transcripción: obligaciones de advertencia y uso de herramientas.

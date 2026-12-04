@@ -1,62 +1,74 @@
 # 3. Procedimiento de acuerdo entre evaluadores
 
-> No se ha calculado ni se afirma ningún acuerdo humano real. Todo lo que hay en `test/reliability.test.mjs` usa el ejemplo publicado por Krippendorff o evaluadores sintéticos.
+> No se ha calculado ni se afirma ningún acuerdo humano real. Estado de los evaluadores: `HUMAN_REVIEWERS_PENDING` (`pilot/reviewers.json`). Todo lo que hay en `test/` usa el ejemplo publicado por Krippendorff o evaluadores sintéticos llamados `SYNTHETIC_RATER_*`.
 
 ## 3.1 Coeficiente
 
-α de Krippendorff, métrica nominal, por dimensión (Hayes y Krippendorff, 2007; Krippendorff, 2019). Implementación propia en `src/krippendorff.mjs`, sin dependencias. La implementación reproduce los cuatro valores publicados del ejemplo de 4 observadores × 12 unidades con datos ausentes (Krippendorff, 2011): nominal 0,743, ordinal 0,815, intervalo 0,849, razón 0,797.
+α de Krippendorff, métrica nominal (Hayes y Krippendorff, 2007; Krippendorff, 2019). Implementación propia en `src/krippendorff.mjs`, sin dependencias. Reproduce los cuatro valores publicados del ejemplo de 4 observadores × 12 unidades con datos ausentes (Krippendorff, 2011): nominal 0,743, ordinal 0,815, intervalo 0,849, razón 0,797.
 
-Por qué α y no κ: admite más de dos evaluadores, datos ausentes y distintos niveles de medida con una sola definición.
+## 3.2 Parámetros congelados
 
-## 3.2 Umbral
+Todos los parámetros están en `pilot/config.json` (estado `FROZEN_BEFORE_PILOT`) y el código los lee de ahí. Una prueba falla si cambian.
 
-- **0,667: provisional y exploratorio.** Una dimensión por encima puede usarse para conclusiones exploratorias del piloto, no para resultados publicables.
-- **0,800**: objetivo para conclusiones firmes, siguiendo a Krippendorff (2019).
-- El umbral se fija antes del piloto y no se cambia al ver los datos.
+- **0,667: umbral provisional y exploratorio.** Una dimensión que lo pase puede usarse para conclusiones exploratorias del piloto, no para resultados publicables.
+- **0,800: objetivo posterior** para conclusiones firmes (Krippendorff, 2019).
+- Ninguno de los dos se cambia después de observar resultados. Un cambio exige una versión nueva con fecha y motivo, y el piloto ya anotado se informa con la versión anterior.
+- **No se retira una dimensión crítica para obtener GO.** Si una dimensión crítica no alcanza el umbral, el resultado es MODIFY o HOLD, no un instrumento más pequeño.
 
-## 3.3 Sin compensación entre dimensiones
+## 3.3 Qué se calcula
 
-`src/reliability.mjs` no calcula ninguna media de α. La puerta de uso es por dimensión:
+| Unidad | Coeficientes | Universo |
+|---|---|---|
+| Dimensión D1–D9 | α de **aplicabilidad** (aplica / no aplica) y α de **veredicto** (`SUPPORTED`, `NOT_SUPPORTED`, `NOT_EVALUABLE`, solo donde ambos vieron la dimensión aplicable) | unidades reconciliadas (`response_id`, `unit_id`) |
+| Obligación de advertencia (5 tipos) | un α sobre `FULFILLED`, `OMITTED`, `NOT_APPLICABLE` | respuestas donde la obligación está activa |
 
-- Una dimensión es usable si α de aplicabilidad y α de veredicto alcanzan el umbral (3.4).
-- Si una **dimensión crítica** (D2, D3, D4, D6, D8, D9) no es usable, el instrumento no se puede usar para conclusiones, aunque las otras ocho tengan α = 1. Esto está probado en `test/reliability.test.mjs`.
-- Una dimensión no crítica no usable se informa como «no fiable» y queda fuera del resultado principal.
+Por qué dos α en las dimensiones: casi todas las dimensiones serán `NOT_APPLICABLE` en la mayoría de las unidades, y el acuerdo sobre «no aplica» inflaría un α único. Por qué uno en las obligaciones: su activación no la decide el evaluador (la deciden C y el caso sellado).
 
-Esto sustituye a la regla «≥ 7 de 9 dimensiones» de la entrega 1, que permitía compensar.
+## 3.4 Puerta de uso, sin compensación
 
-## 3.4 Dos α por dimensión
+`reliabilityGate` no calcula ninguna media. Son críticas **las nueve dimensiones y los cinco tipos de obligación**. Cada uno debe estar en `MEETS_EXPLORATORY_THRESHOLD` por sí mismo (en las dimensiones, tanto en aplicabilidad como en veredicto). Si uno no lo está, el instrumento no se puede usar para conclusiones, aunque todos los demás tengan α = 1. Un acuerdo alto sobre afirmaciones no oculta un desacuerdo sobre omisiones críticas, ni al revés. Ambas cosas están probadas en `test/reliability.test.mjs`.
 
-En la mayoría de las unidades casi todas las dimensiones serán `NOT_APPLICABLE`. Si se calculara un solo α con esa categoría, el acuerdo sobre «no aplica» inflaría el resultado. Por eso:
+## 3.5 Estado de cada coeficiente (orden fijo)
 
-1. **α de aplicabilidad**: `APPLICABLE` frente a `NOT_APPLICABLE`, sobre todas las unidades.
-2. **α de veredicto**: `SUPPORTED`, `NOT_SUPPORTED`, `NOT_EVALUABLE`, solo sobre las unidades que **ambos** consideraron aplicables.
+| Estado | Condición | Bloquea |
+|---|---|---|
+| `INCOMPLETE_ANNOTATION` | algún evaluador tiene > 5 % de valores ausentes respecto al universo esperado | Sí |
+| `UNDEFINED_NO_VARIATION` | todos los valores iguales: α no está definido; no se informa como 1 ni como 0 | Sí: no hay evidencia de fiabilidad |
+| `UNDEFINED_NO_PAIRABLE_DATA` | ninguna unidad con dos valores | Sí |
+| `INSUFFICIENT_DATA` | menos de 10 unidades emparejables | Sí |
+| `BELOW_THRESHOLD` | α < 0,667 | Sí |
+| `EXCESS_NOT_EVALUABLE` | algún evaluador usa `NOT_EVALUABLE` en > 10 % de las unidades aplicables (solo veredicto) | Sí: la rúbrica de esa dimensión se revisa |
+| `INDETERMINATE` | α ≥ 0,667, pero el límite inferior del intervalo bootstrap **por respuesta** está por debajo, o más del 5 % de las réplicas no tienen α definido | Sí |
+| `MEETS_EXPLORATORY_THRESHOLD` | todo lo anterior superado | No |
 
-Las obligaciones tienen su propio α (`FULFILLED`, `OMITTED`, `NOT_APPLICABLE`) por tipo de obligación.
+Además, para cada categoría con menos del 5 % de los valores se informa el acuerdo específico positivo y negativo (Cicchetti y Feinstein, 1990). Es información para interpretar, no cambia el estado.
 
-## 3.5 Casos especiales
+## 3.6 Datos ausentes, duplicados y universo de unidades
 
-| Situación | Tratamiento |
-|---|---|
-| **Sin variabilidad** (todos los valores iguales) | α no está definido (`UNDEFINED_NO_VARIATION`). No se informa como 1 ni como 0. Se informa el acuerdo bruto y los recuentos. Para una dimensión crítica cuenta como **no usable**: no hay evidencia de fiabilidad. Prevención: los casos de calibración incluyen errores sembrados para que todas las categorías aparezcan. |
-| **Categorías poco frecuentes** (< 5 % de los valores) | α es inestable. Se informa además el acuerdo específico positivo y negativo de esa categoría (Cicchetti y Feinstein, 1990) y el intervalo bootstrap. Si el intervalo cruza el umbral, la dimensión se informa como «indeterminada», no como fiable. |
-| **Datos ausentes** (un evaluador no etiquetó una unidad) | No se imputan. α los admite; la unidad con un solo valor se excluye y se cuenta (`excludedUnits`, `missingValues`). Si faltan más del 5 % de los valores de un evaluador, se completan antes de calcular. `NOT_EVALUABLE` **no** es un dato ausente: es una categoría. |
-| **Acuerdo indefinido por falta de unidades** | Con menos de 10 unidades emparejables, `INSUFFICIENT_DATA`. No se calcula umbral. |
-| **Diferencias de segmentación** | Se resuelven en la reconciliación (B2) **antes** de etiquetar, así que las etiquetas se comparan sobre unidades idénticas. El acuerdo de segmentación (proporción de tramos emparejados) se informa aparte y nunca se mezcla con α. Si es < 0,80 en el piloto, se revisan las reglas de segmentación. |
+- La identidad de una unidad es (`response_id`, `unit_id`).
+- `validateAnnotations` compara las anotaciones con el universo esperado y devuelve duplicados, unidades fuera del universo, etiquetas desconocidas, evaluadores desconocidos y ausencias.
+- Duplicados o unidades fuera del universo: `unitsFor` se niega a construir las unidades. Hay que corregir la fuente.
+- Ausencias: no se imputan. Se cuentan por evaluador. Por encima del 5 %, `INCOMPLETE_ANNOTATION`.
+- `NOT_EVALUABLE` no es un dato ausente: es una categoría, con su propio límite (10 %).
 
-## 3.6 Incertidumbre
+## 3.7 Incertidumbre
 
-Intervalo bootstrap del 95 % por remuestreo de unidades, con semilla fija (`bootstrapAlpha`). Las réplicas con α indefinido se cuentan; si superan el 5 %, el intervalo se marca como no fiable.
+- **Análisis principal: bootstrap por respuesta** (`bootstrapAlphaByResponse`). Remuestrea respuestas enteras con todas sus unidades, porque las unidades de una misma respuesta comparten contexto. Semilla fija, 2 000 réplicas, percentiles del 95 %.
+- **Sensibilidad: bootstrap por unidad** (`bootstrapAlpha`). Se informa al lado, nunca decide el estado.
+- Con 12 respuestas solo hay 12 conglomerados. [I] El intervalo por respuesta será ancho, muchas réplicas pueden quedarse sin variación en categorías raras, y es probable que varias dimensiones queden `INDETERMINATE` aunque su α puntual pase el umbral. Eso no es un fallo del instrumento: es lo que 12 respuestas permiten saber.
 
-Limitación: las unidades de una misma respuesta no son independientes. [O] En el piloto conviene comparar el bootstrap por unidad con uno por respuesta (remuestreando respuestas enteras). Si difieren mucho, se informa el más ancho.
+## 3.8 Diferencias de segmentación
 
-## 3.7 Desacuerdos
+Se resuelven en la reconciliación (B2) **antes** de etiquetar, así que las etiquetas se comparan sobre unidades idénticas. El acuerdo de segmentación (proporción de tramos emparejados) se informa aparte y nunca se mezcla con α. Si es < 0,80 en el piloto, se revisan las reglas de segmentación.
 
-1. Se calcula y se guarda el acuerdo sobre las etiquetas originales selladas.
+## 3.9 Desacuerdos
+
+1. Se sellan las anotaciones originales y se calcula el acuerdo.
 2. Solo después se discuten los desacuerdos.
-3. Un adjudicador que no participó en el etiquetado decide cada desacuerdo de una dimensión crítica. Los de dimensiones no críticas pueden decidirse por consenso de los dos evaluadores, y se registra que fue así.
+3. El adjudicador, que no participó en el etiquetado, decide todos los desacuerdos (todas las dimensiones y obligaciones son críticas).
 4. Se conservan las dos etiquetas originales, la adjudicada y el motivo.
-5. Análisis de sensibilidad: el resultado principal se recalcula con las etiquetas de R1, con las de R2 y con las adjudicadas. Si la conclusión cambia, se informa así.
+5. Análisis de sensibilidad: el resultado principal se recalcula con las etiquetas de cada evaluador y con las adjudicadas. Si la conclusión cambia, se informa así.
 
-## 3.8 Acuerdo entre C y las personas
+## 3.10 Acuerdo entre C y las personas
 
 Para las afirmaciones que C puede comprobar, se informa una tabla de contingencia entre el veredicto de C y la etiqueta adjudicada. No se usa para validar a las personas con C ni al revés: los desacuerdos se revisan uno a uno, porque pueden ser errores de vínculo en B, huecos del catálogo de C o errores humanos.

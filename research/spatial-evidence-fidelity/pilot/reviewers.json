@@ -1,0 +1,10 @@
+{
+  "status": "HUMAN_REVIEWERS_PENDING",
+  "updated": "2026-12-05",
+  "note": "Ningún evaluador ni adjudicador está confirmado. No se registran nombres hasta que cada persona acepte por escrito (docs/09-reclutamiento.md). Este PR no incluye ninguna herramienta que procese anotaciones reales; la que se escriba para el piloto debe llamar antes a assertReviewersConfirmed() (src/config.mjs), que falla mientras el estado sea HUMAN_REVIEWERS_PENDING.",
+  "roles": {
+    "R1": null,
+    "R2": null,
+    "ADJUDICATOR": null
+  }
+}

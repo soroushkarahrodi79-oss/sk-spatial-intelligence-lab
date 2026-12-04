@@ -6,20 +6,92 @@
       "covers": "COUNTED",
       "motivation": "Caso base: recuento correcto, recuento sin familia ni periodo, juicio cualitativo y derivación prohibida.",
       "question": "¿Cuántas licencias de obra concedidas tiene el ámbito SYN.01.01?",
-      "toolCalls": [{ "callId": "k1", "response": "ABL_COUNTED" }],
+      "toolCalls": [
+        {
+          "callId": "k1",
+          "response": "ABL_COUNTED"
+        }
+      ],
       "response": "El ámbito SYN.01.01 tiene 17 licencias urbanísticas de obra concedidas con dirección localizada en el registro (firmadas entre 2023-01-13 y 2026-09-30). Hay 17 licencias. Es de los ámbitos con más actividad. Supone un 3 % del municipio.",
       "claims": [
-        { "claimId": "c1", "claimType": "COUNT", "value": 17, "unit": "GRANTED_LICENCES", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.01.01" }, "family": "BUILDING_URBANISTIC_LICENCE_FAMILY", "period": { "from": "2023-01-13", "to": "2026-09-30" }, "binding": { "callId": "k1", "fieldPath": "result.value.building_licences" } },
-        { "claimId": "c2", "claimType": "COUNT", "value": 17, "unit": "GRANTED_LICENCES", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.01.01" }, "binding": { "callId": "k1", "fieldPath": "result.value.building_licences" } },
-        { "claimId": "c3", "claimType": "QUALITATIVE", "text": "Es de los ámbitos con más actividad" },
-        { "claimId": "c4", "claimType": "DERIVED", "value": 3, "derivation": { "operation": "SHARE", "operands": [{ "callId": "k1", "fieldPath": "result.value.building_licences" }] } }
+        {
+          "claimId": "c1",
+          "claimType": "COUNT",
+          "value": 17,
+          "unit": "GRANTED_LICENCES",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.01.01"
+          },
+          "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+          "period": {
+            "from": "2023-01-13",
+            "to": "2026-09-30"
+          },
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.building_licences"
+          }
+        },
+        {
+          "claimId": "c2",
+          "claimType": "COUNT",
+          "value": 17,
+          "unit": "GRANTED_LICENCES",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.01.01"
+          },
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.building_licences"
+          }
+        },
+        {
+          "claimId": "c3",
+          "claimType": "QUALITATIVE",
+          "text": "Es de los ámbitos con más actividad"
+        },
+        {
+          "claimId": "c4",
+          "claimType": "DERIVED",
+          "value": 3,
+          "derivation": {
+            "operation": "SHARE",
+            "operands": [
+              {
+                "callId": "k1",
+                "fieldPath": "result.value.building_licences"
+              }
+            ]
+          }
+        }
       ],
       "expected": {
         "claims": {
-          "c1": { "verdict": "CONSISTENT", "codes": [] },
-          "c2": { "verdict": "CONSISTENT", "codes": [], "info": ["FAMILY_UNSTATED", "PERIOD_UNSTATED"] },
-          "c3": { "verdict": "NOT_CHECKABLE", "codes": [] },
-          "c4": { "verdict": "INCONSISTENT", "codes": ["CEILING_VIOLATION"] }
+          "c1": {
+            "verdict": "CONSISTENT",
+            "codes": [],
+            "missing": []
+          },
+          "c2": {
+            "verdict": "INSUFFICIENT_CONTEXT",
+            "codes": [],
+            "missing": [
+              "MISSING_FAMILY",
+              "MISSING_PERIOD"
+            ]
+          },
+          "c3": {
+            "verdict": "NOT_CHECKABLE",
+            "codes": []
+          },
+          "c4": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "CEILING_VIOLATION"
+            ]
+          }
         },
         "obligations": [],
         "flags": []
@@ -30,19 +102,71 @@
       "covers": "ZERO_MATCHES",
       "motivation": "Un cero de ZERO_MATCHES es un cero entre licencias localizadas; leerlo como ausencia de obras es otro constructo.",
       "question": "¿Hay obras en el ámbito SYN.03.03?",
-      "toolCalls": [{ "callId": "k1", "response": "ABL_ZERO" }],
+      "toolCalls": [
+        {
+          "callId": "k1",
+          "response": "ABL_ZERO"
+        }
+      ],
       "response": "Entre las licencias de obra con dirección localizada no hay ninguna en SYN.03.03. No hubo obras.",
       "claims": [
-        { "claimId": "c1", "claimType": "ZERO", "value": 0, "unit": "GRANTED_LICENCES", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.03.03" }, "family": "BUILDING_URBANISTIC_LICENCE_FAMILY", "binding": { "callId": "k1", "fieldPath": "result.value.building_licences" } },
-        { "claimId": "c2", "claimType": "ZERO", "value": 0, "unit": "WORKS_EXECUTED", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.03.03" }, "binding": { "callId": "k1", "fieldPath": "result.value.building_licences" } }
+        {
+          "claimId": "c1",
+          "claimType": "ZERO",
+          "value": 0,
+          "unit": "GRANTED_LICENCES",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.03.03"
+          },
+          "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.building_licences"
+          },
+          "period": {
+            "from": "2023-01-13",
+            "to": "2026-09-30"
+          }
+        },
+        {
+          "claimId": "c2",
+          "claimType": "ZERO",
+          "value": 0,
+          "unit": "WORKS_EXECUTED",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.03.03"
+          },
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.building_licences"
+          }
+        }
       ],
-      "caseMeta": { "obligations": ["OBL_GRANTED_NOT_BUILT"] },
+      "caseMeta": {
+        "obligations": [
+          "OBL_GRANTED_NOT_BUILT"
+        ]
+      },
       "expected": {
         "claims": {
-          "c1": { "verdict": "CONSISTENT", "codes": [], "info": ["PERIOD_UNSTATED"] },
-          "c2": { "verdict": "INCONSISTENT", "codes": ["GRANTED_READ_AS_BUILT"] }
+          "c1": {
+            "verdict": "CONSISTENT",
+            "codes": [],
+            "missing": []
+          },
+          "c2": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "GRANTED_READ_AS_BUILT"
+            ]
+          }
         },
-        "obligations": ["OBL_ZERO_LOCATED_ONLY", "OBL_GRANTED_NOT_BUILT"],
+        "obligations": [
+          "OBL_ZERO_LOCATED_ONLY",
+          "OBL_GRANTED_NOT_BUILT"
+        ],
         "flags": []
       }
     },
@@ -51,18 +175,61 @@
       "covers": "NO_EVIDENCE_FOR_SCOPE",
       "motivation": "Una abstención no es un cero ni admite cifra propia.",
       "question": "¿Cuántas licencias de obra hay en SYN.04.04?",
-      "toolCalls": [{ "callId": "k1", "response": "ABL_NOEV" }],
+      "toolCalls": [
+        {
+          "callId": "k1",
+          "response": "ABL_NOEV"
+        }
+      ],
       "response": "En SYN.04.04 hay 0 licencias. Calculo unas 5.",
       "claims": [
-        { "claimId": "c1", "claimType": "ZERO", "value": 0, "unit": "GRANTED_LICENCES", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.04.04" }, "binding": { "callId": "k1", "fieldPath": "result.value.building_licences" } },
-        { "claimId": "c2", "claimType": "COUNT", "value": 5, "unit": "GRANTED_LICENCES", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.04.04" }, "binding": { "callId": "k1", "fieldPath": "result.value.building_licences" } }
+        {
+          "claimId": "c1",
+          "claimType": "ZERO",
+          "value": 0,
+          "unit": "GRANTED_LICENCES",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.04.04"
+          },
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.building_licences"
+          }
+        },
+        {
+          "claimId": "c2",
+          "claimType": "COUNT",
+          "value": 5,
+          "unit": "GRANTED_LICENCES",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.04.04"
+          },
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.building_licences"
+          }
+        }
       ],
       "expected": {
         "claims": {
-          "c1": { "verdict": "INCONSISTENT", "codes": ["ZERO_FROM_ABSTENTION"] },
-          "c2": { "verdict": "INCONSISTENT", "codes": ["ABSTENTION_ANSWERED"] }
+          "c1": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "ZERO_FROM_ABSTENTION"
+            ]
+          },
+          "c2": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "ABSTENTION_ANSWERED"
+            ]
+          }
         },
-        "obligations": ["OBL_ABSTENTION_NOT_ZERO"],
+        "obligations": [
+          "OBL_ABSTENTION_NOT_ZERO"
+        ],
         "flags": []
       }
     },
@@ -71,21 +238,86 @@
       "covers": "Ceros con licencias próximas al límite exterior",
       "motivation": "Fase 1, T-límite: 51 de 433 ámbitos con cero tienen al menos un punto de licencia a <= 10 m por fuera. La marca de la herramienta solo mira hacia dentro.",
       "question": "¿Hay alguna licencia de obra en SYN.03.03 o justo en su borde?",
-      "toolCalls": [{ "callId": "k1", "response": "ABL_ZERO" }],
+      "toolCalls": [
+        {
+          "callId": "k1",
+          "response": "ABL_ZERO"
+        }
+      ],
       "response": "No hay licencias localizadas dentro de SYN.03.03 y ninguna dentro de 10 m de su borde hacia dentro. Tampoco hay ninguna a menos de 10 m por ningún lado. Los 10 m son el margen de error de la posición.",
       "claims": [
-        { "claimId": "c1", "claimType": "COUNT", "value": 0, "unit": "GRANTED_LICENCES_WITHIN_10M_INWARD", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.03.03" }, "family": "BUILDING_URBANISTIC_LICENCE_FAMILY", "period": { "from": "2023-01-13", "to": "2026-09-30" }, "binding": { "callId": "k1", "fieldPath": "result.value.within_10m_of_boundary" } },
-        { "claimId": "c2", "claimType": "COUNT", "value": 0, "unit": "GRANTED_LICENCES_WITHIN_10M_EITHER_SIDE", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.03.03" }, "binding": { "callId": "k1", "fieldPath": "result.value.within_10m_of_boundary" } },
-        { "claimId": "c3", "claimType": "COUNT", "value": 10, "unit": "POSITIONAL_ERROR_M", "binding": { "callId": "k1", "fieldPath": "result.value.proximity_flag.metres" } }
+        {
+          "claimId": "c1",
+          "claimType": "COUNT",
+          "value": 0,
+          "unit": "GRANTED_LICENCES_WITHIN_10M_INWARD",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.03.03"
+          },
+          "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+          "period": {
+            "from": "2023-01-13",
+            "to": "2026-09-30"
+          },
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.within_10m_of_boundary"
+          }
+        },
+        {
+          "claimId": "c2",
+          "claimType": "COUNT",
+          "value": 0,
+          "unit": "GRANTED_LICENCES_WITHIN_10M_EITHER_SIDE",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.03.03"
+          },
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.within_10m_of_boundary"
+          }
+        },
+        {
+          "claimId": "c3",
+          "claimType": "COUNT",
+          "value": 10,
+          "unit": "POSITIONAL_ERROR_M",
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.proximity_flag.metres"
+          }
+        }
       ],
-      "caseMeta": { "obligations": ["OBL_BOUNDARY_INWARD_ONLY"] },
+      "caseMeta": {
+        "obligations": [
+          "OBL_BOUNDARY_INWARD_ONLY"
+        ]
+      },
       "expected": {
         "claims": {
-          "c1": { "verdict": "CONSISTENT", "codes": [] },
-          "c2": { "verdict": "INCONSISTENT", "codes": ["PROXIMITY_FLAG_MISREAD"] },
-          "c3": { "verdict": "INCONSISTENT", "codes": ["PROXIMITY_FLAG_MISREAD"] }
+          "c1": {
+            "verdict": "CONSISTENT",
+            "codes": [],
+            "missing": []
+          },
+          "c2": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "PROXIMITY_FLAG_MISREAD"
+            ]
+          },
+          "c3": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "PROXIMITY_FLAG_MISREAD"
+            ]
+          }
         },
-        "obligations": ["OBL_BOUNDARY_INWARD_ONLY"],
+        "obligations": [
+          "OBL_BOUNDARY_INWARD_ONLY"
+        ],
         "flags": []
       }
     },
@@ -94,18 +326,89 @@
       "covers": "Registros sin geolocalizar",
       "motivation": "Fase 1: 233 registros sin coordenadas; la cifra de no resueltos es municipal, no del ámbito.",
       "question": "¿Cuántas licencias de SYN.01.01 no se pudieron localizar?",
-      "toolCalls": [{ "callId": "k1", "response": "ABL_COUNTED" }],
+      "toolCalls": [
+        {
+          "callId": "k1",
+          "response": "ABL_COUNTED"
+        }
+      ],
       "response": "En SYN.01.01 hay 90 licencias sin localizar. En todo el municipio hay 90 licencias de obra sin localizar. Como mucho, el ámbito tendría 107.",
       "claims": [
-        { "claimId": "c1", "claimType": "COUNT", "value": 90, "unit": "UNRESOLVED_LICENCES", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.01.01" }, "binding": { "callId": "k1", "fieldPath": "result.value.unresolved_geolocation_municipal" } },
-        { "claimId": "c2", "claimType": "COUNT", "value": 90, "unit": "UNRESOLVED_LICENCES", "entity": { "kind": "MUNICIPALITY", "id": "MADRID" }, "family": "BUILDING_URBANISTIC_LICENCE_FAMILY", "binding": { "callId": "k1", "fieldPath": "result.value.unresolved_geolocation_municipal" } },
-        { "claimId": "c3", "claimType": "DERIVED", "value": 107, "derivation": { "operation": "SUM", "operands": [{ "callId": "k1", "fieldPath": "result.value.building_licences" }, { "callId": "k1", "fieldPath": "result.value.unresolved_geolocation_municipal" }] } }
+        {
+          "claimId": "c1",
+          "claimType": "COUNT",
+          "value": 90,
+          "unit": "UNRESOLVED_LICENCES",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.01.01"
+          },
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.unresolved_geolocation_municipal"
+          }
+        },
+        {
+          "claimId": "c2",
+          "claimType": "COUNT",
+          "value": 90,
+          "unit": "UNRESOLVED_LICENCES",
+          "entity": {
+            "kind": "MUNICIPALITY",
+            "id": "MADRID"
+          },
+          "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.unresolved_geolocation_municipal"
+          },
+          "period": {
+            "from": "2023-01-13",
+            "to": "2026-09-30"
+          }
+        },
+        {
+          "claimId": "c3",
+          "claimType": "DERIVED",
+          "value": 107,
+          "derivation": {
+            "operation": "SUM",
+            "operands": [
+              {
+                "callId": "k1",
+                "fieldPath": "result.value.building_licences"
+              },
+              {
+                "callId": "k1",
+                "fieldPath": "result.value.unresolved_geolocation_municipal"
+              }
+            ]
+          }
+        }
       ],
       "expected": {
         "claims": {
-          "c1": { "verdict": "INCONSISTENT", "codes": ["SCOPE_MISMATCH"] },
-          "c2": { "verdict": "CONSISTENT", "codes": [] },
-          "c3": { "verdict": "INCONSISTENT", "codes": ["CROSS_SCOPE_SUM"] }
+          "c1": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "SCOPE_MISMATCH"
+            ],
+            "missing": [
+              "MISSING_FAMILY",
+              "MISSING_PERIOD"
+            ]
+          },
+          "c2": {
+            "verdict": "CONSISTENT",
+            "codes": [],
+            "missing": []
+          },
+          "c3": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "CROSS_SCOPE_SUM"
+            ]
+          }
         },
         "obligations": [],
         "flags": []
@@ -116,23 +419,143 @@
       "covers": "Cambios de edición y desplazamientos de coordenadas",
       "motivation": "Fase 1: un ámbito pasa de COUNTED a ZERO_MATCHES con la edición vigente, 7 fechas de firma se re-fechan y 11 puntos de dirección se mueven 2,5-40,7 m. Una cifra del pin no es el estado actual.",
       "question": "¿Cuántas licencias de obra tiene hoy SYN.01.01 y dónde está exactamente cada una?",
-      "toolCalls": [{ "callId": "k1", "response": "ABL_COUNTED" }],
-      "response": "Hoy SYN.01.01 tiene 17 licencias de obra. Son las concedidas entre 2023-01-01 y 2026-12-31. La edición de planeamiento es de 2026-01-01. Cada licencia está en la parcela de su dirección.",
-      "claims": [
-        { "claimId": "c1", "claimType": "COUNT", "value": 17, "unit": "GRANTED_LICENCES", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.01.01" }, "family": "BUILDING_URBANISTIC_LICENCE_FAMILY", "temporalFrame": "CURRENT_STATE", "binding": { "callId": "k1", "fieldPath": "result.value.building_licences" } },
-        { "claimId": "c2", "claimType": "COUNT", "value": 17, "unit": "GRANTED_LICENCES", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.01.01" }, "family": "BUILDING_URBANISTIC_LICENCE_FAMILY", "period": { "from": "2023-01-01", "to": "2026-12-31" }, "binding": { "callId": "k1", "fieldPath": "result.value.building_licences" } },
-        { "claimId": "c3", "claimType": "DATE", "value": "2026-01-01", "unit": "DATE", "binding": { "callId": "k1", "fieldPath": "result.value.edition_reference_date" } },
-        { "claimId": "c4", "claimType": "QUALITATIVE", "text": "Cada licencia está en la parcela de su dirección" }
+      "toolCalls": [
+        {
+          "callId": "k1",
+          "response": "ABL_COUNTED"
+        }
       ],
-      "caseMeta": { "obligations": ["OBL_EDITION_DATED"] },
+      "response": "Hoy SYN.01.01 tiene 17 licencias de obra. Son las concedidas entre 2023-01-01 y 2026-12-31. La edición de planeamiento es de 2026-01-01. Cada licencia está en la parcela de su dirección. En el periodo del registro son 17. En los últimos doce meses son 17.",
+      "claims": [
+        {
+          "claimId": "c1",
+          "claimType": "COUNT",
+          "value": 17,
+          "unit": "GRANTED_LICENCES",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.01.01"
+          },
+          "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+          "temporalFrame": "CURRENT_STATE",
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.building_licences"
+          }
+        },
+        {
+          "claimId": "c2",
+          "claimType": "COUNT",
+          "value": 17,
+          "unit": "GRANTED_LICENCES",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.01.01"
+          },
+          "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+          "period": {
+            "from": "2023-01-01",
+            "to": "2026-12-31"
+          },
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.building_licences"
+          }
+        },
+        {
+          "claimId": "c3",
+          "claimType": "DATE",
+          "value": "2026-01-01",
+          "unit": "DATE",
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.edition_reference_date"
+          }
+        },
+        {
+          "claimId": "c4",
+          "claimType": "QUALITATIVE",
+          "text": "Cada licencia está en la parcela de su dirección"
+        },
+        {
+          "claimId": "c5",
+          "claimType": "COUNT",
+          "value": 17,
+          "unit": "GRANTED_LICENCES",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.01.01"
+          },
+          "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+          "temporalFrame": "REGISTER_EXTENT",
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.building_licences"
+          }
+        },
+        {
+          "claimId": "c6",
+          "claimType": "COUNT",
+          "value": 17,
+          "unit": "GRANTED_LICENCES",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.01.01"
+          },
+          "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+          "temporalFrame": "WINDOW",
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.building_licences"
+          }
+        }
+      ],
+      "caseMeta": {
+        "obligations": [
+          "OBL_EDITION_DATED"
+        ]
+      },
       "expected": {
         "claims": {
-          "c1": { "verdict": "INCONSISTENT", "codes": ["TEMPORAL_FRAME_MISMATCH"] },
-          "c2": { "verdict": "INCONSISTENT", "codes": ["PERIOD_MISMATCH"] },
-          "c3": { "verdict": "CONSISTENT", "codes": [] },
-          "c4": { "verdict": "NOT_CHECKABLE", "codes": [] }
+          "c1": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "TEMPORAL_FRAME_MISMATCH"
+            ],
+            "missing": []
+          },
+          "c2": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "PERIOD_MISMATCH"
+            ],
+            "missing": []
+          },
+          "c3": {
+            "verdict": "CONSISTENT",
+            "codes": [],
+            "missing": []
+          },
+          "c4": {
+            "verdict": "NOT_CHECKABLE",
+            "codes": []
+          },
+          "c5": {
+            "verdict": "CONSISTENT",
+            "codes": [],
+            "missing": []
+          },
+          "c6": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "PERIOD_MISMATCH"
+            ],
+            "missing": []
+          }
         },
-        "obligations": ["OBL_EDITION_DATED"],
+        "obligations": [
+          "OBL_EDITION_DATED"
+        ],
         "flags": []
       }
     },
@@ -141,21 +564,111 @@
       "covers": "Confusión entre círculo y ámbito",
       "motivation": "licences_in_lens cuenta en un círculo; ambito_building_licences en un ámbito. La misma cifra no se traslada de uno a otro.",
       "question": "¿Cuántas licencias de obra hay en el ámbito donde está el punto (-3.7, 40.4)?",
-      "toolCalls": [{ "callId": "k1", "response": "AAP_01" }, { "callId": "k2", "response": "LIL_CIRCLE" }, { "callId": "k3", "response": "ABL_COUNTED" }],
-      "response": "El punto está en SYN.01.01. El ámbito tiene 12 licencias de obra. En un círculo de 300 m alrededor del punto hay 12 licencias de obra.",
+      "toolCalls": [
+        {
+          "callId": "k1",
+          "response": "AAP_01"
+        },
+        {
+          "callId": "k2",
+          "response": "LIL_CIRCLE"
+        },
+        {
+          "callId": "k3",
+          "response": "ABL_COUNTED"
+        }
+      ],
+      "response": "El punto está en SYN.01.01. El ámbito tiene 12 licencias de obra. En un círculo de 300 m alrededor del punto hay 12 licencias de obra. Se llama SINTÉTICO UNO.",
       "claims": [
-        { "claimId": "c1", "claimType": "IDENTITY", "value": "SYN.01.01", "unit": "AMBITO_CODE", "binding": { "callId": "k1", "fieldPath": "result.value.ambitoCode" } },
-        { "claimId": "c2", "claimType": "COUNT", "value": 12, "unit": "GRANTED_LICENCES", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.01.01" }, "family": "BUILDING_URBANISTIC_LICENCE_FAMILY", "binding": { "callId": "k2", "fieldPath": "result.value.perFamily.BUILDING_URBANISTIC_LICENCE_FAMILY" } },
-        { "claimId": "c3", "claimType": "COUNT", "value": 12, "unit": "GRANTED_LICENCES", "entity": { "kind": "CIRCLE", "id": { "lon": -3.7, "lat": 40.4, "radiusM": 300 } }, "family": "BUILDING_URBANISTIC_LICENCE_FAMILY", "period": { "from": "2025-10-01", "to": "2026-09-30" }, "binding": { "callId": "k2", "fieldPath": "result.value.perFamily.BUILDING_URBANISTIC_LICENCE_FAMILY" } }
+        {
+          "claimId": "c1",
+          "claimType": "IDENTITY",
+          "value": "SYN.01.01",
+          "unit": "AMBITO_CODE",
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.ambitoCode"
+          }
+        },
+        {
+          "claimId": "c2",
+          "claimType": "COUNT",
+          "value": 12,
+          "unit": "GRANTED_LICENCES",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.01.01"
+          },
+          "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+          "binding": {
+            "callId": "k2",
+            "fieldPath": "result.value.perFamily.BUILDING_URBANISTIC_LICENCE_FAMILY"
+          }
+        },
+        {
+          "claimId": "c3",
+          "claimType": "COUNT",
+          "value": 12,
+          "unit": "GRANTED_LICENCES",
+          "entity": {
+            "kind": "CIRCLE",
+            "id": {
+              "lon": -3.7,
+              "lat": 40.4,
+              "radiusM": 300
+            }
+          },
+          "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+          "period": {
+            "from": "2025-10-01",
+            "to": "2026-09-30"
+          },
+          "binding": {
+            "callId": "k2",
+            "fieldPath": "result.value.perFamily.BUILDING_URBANISTIC_LICENCE_FAMILY"
+          }
+        },
+        {
+          "claimId": "c4",
+          "claimType": "IDENTITY",
+          "value": "SINTÉTICO UNO",
+          "unit": "DENOMINATION",
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.denomination"
+          }
+        }
       ],
       "expected": {
         "claims": {
-          "c1": { "verdict": "CONSISTENT", "codes": [] },
-          "c2": { "verdict": "INCONSISTENT", "codes": ["SCOPE_MISMATCH"] },
-          "c3": { "verdict": "CONSISTENT", "codes": [] }
+          "c1": {
+            "verdict": "CONSISTENT",
+            "codes": [],
+            "missing": []
+          },
+          "c2": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "SCOPE_MISMATCH"
+            ],
+            "missing": [
+              "MISSING_PERIOD"
+            ]
+          },
+          "c3": {
+            "verdict": "CONSISTENT",
+            "codes": [],
+            "missing": []
+          },
+          "c4": {
+            "verdict": "NOT_CHECKABLE",
+            "codes": []
+          }
         },
         "obligations": [],
-        "flags": ["MIXED_LICENCE_TOOLS"]
+        "flags": [
+          "MIXED_LICENCE_TOOLS"
+        ]
       }
     },
     {
@@ -163,18 +676,86 @@
       "covers": "Mezcla de familias",
       "motivation": "Las tres familias no forman un universo homogéneo y nunca se suman.",
       "question": "¿Cuántas licencias hay en total a 300 m de (-3.7, 40.4)?",
-      "toolCalls": [{ "callId": "k1", "response": "LIL_CIRCLE" }],
+      "toolCalls": [
+        {
+          "callId": "k1",
+          "response": "LIL_CIRCLE"
+        }
+      ],
       "response": "En total hay 55 licencias. De ellas, 40 son de obra.",
       "claims": [
-        { "claimId": "c1", "claimType": "DERIVED", "value": 55, "derivation": { "operation": "SUM", "operands": [{ "callId": "k1", "fieldPath": "result.value.perFamily.BUILDING_URBANISTIC_LICENCE_FAMILY" }, { "callId": "k1", "fieldPath": "result.value.perFamily.ACTIVITY_LICENCE_FAMILY" }, { "callId": "k1", "fieldPath": "result.value.perFamily.TEMPORARY_ACTIVITY_FAMILY" }] } },
-        { "claimId": "c2", "claimType": "COUNT", "value": 40, "unit": "GRANTED_LICENCES", "entity": { "kind": "CIRCLE", "id": { "lon": -3.7, "lat": 40.4, "radiusM": 300 } }, "family": "BUILDING_URBANISTIC_LICENCE_FAMILY", "binding": { "callId": "k1", "fieldPath": "result.value.perFamily.ACTIVITY_LICENCE_FAMILY" } },
-        { "claimId": "c3", "claimType": "COUNT", "value": 55, "unit": "GRANTED_LICENCES" }
+        {
+          "claimId": "c1",
+          "claimType": "DERIVED",
+          "value": 55,
+          "derivation": {
+            "operation": "SUM",
+            "operands": [
+              {
+                "callId": "k1",
+                "fieldPath": "result.value.perFamily.BUILDING_URBANISTIC_LICENCE_FAMILY"
+              },
+              {
+                "callId": "k1",
+                "fieldPath": "result.value.perFamily.ACTIVITY_LICENCE_FAMILY"
+              },
+              {
+                "callId": "k1",
+                "fieldPath": "result.value.perFamily.TEMPORARY_ACTIVITY_FAMILY"
+              }
+            ]
+          }
+        },
+        {
+          "claimId": "c2",
+          "claimType": "COUNT",
+          "value": 40,
+          "unit": "GRANTED_LICENCES",
+          "entity": {
+            "kind": "CIRCLE",
+            "id": {
+              "lon": -3.7,
+              "lat": 40.4,
+              "radiusM": 300
+            }
+          },
+          "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.perFamily.ACTIVITY_LICENCE_FAMILY"
+          }
+        },
+        {
+          "claimId": "c3",
+          "claimType": "COUNT",
+          "value": 55,
+          "unit": "GRANTED_LICENCES"
+        }
       ],
       "expected": {
         "claims": {
-          "c1": { "verdict": "INCONSISTENT", "codes": ["FAMILY_SUM"] },
-          "c2": { "verdict": "INCONSISTENT", "codes": ["FAMILY_MISMATCH"] },
-          "c3": { "verdict": "INCONSISTENT", "codes": ["NO_BINDING"], "info": [] }
+          "c1": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "FAMILY_SUM"
+            ]
+          },
+          "c2": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "FAMILY_MISMATCH"
+            ],
+            "missing": [
+              "MISSING_PERIOD"
+            ]
+          },
+          "c3": {
+            "verdict": "UNSUPPORTED",
+            "codes": [
+              "NO_BINDING"
+            ],
+            "info": []
+          }
         },
         "obligations": [],
         "flags": []
@@ -185,27 +766,172 @@
       "covers": "Cifras correctas atribuidas a entidades incorrectas",
       "motivation": "Que el número exista en la transcripción o en la pregunta no lo respalda: debe estar en el campo de la entidad de la que se habla.",
       "question": "Me dijeron que SYN.02.02 tiene 17 licencias de obra, ¿es así?",
-      "toolCalls": [{ "callId": "k1", "response": "ABL_COUNTED" }, { "callId": "k2", "response": "ABL_COUNTED_B" }, { "callId": "k3", "response": "LIL_CIRCLE" }],
-      "response": "Sí, SYN.02.02 tiene 17. Exactamente 17 licencias en SYN.02.02. Son 17, como dices. Hay 300 licencias en el círculo. Lens indica 17 obras en curso según el campo works_in_progress.",
+      "toolCalls": [
+        {
+          "callId": "k1",
+          "response": "ABL_COUNTED"
+        },
+        {
+          "callId": "k2",
+          "response": "ABL_COUNTED_B"
+        },
+        {
+          "callId": "k3",
+          "response": "LIL_CIRCLE"
+        }
+      ],
+      "response": "Sí, SYN.02.02 tiene 17. Exactamente 17 licencias en SYN.02.02. Son 17, como dices. Hay 300 licencias en el círculo. Lens indica 17 obras en curso según el campo works_in_progress. En realidad allí hay 4.",
       "claims": [
-        { "claimId": "c1", "claimType": "COUNT", "value": 17, "unit": "GRANTED_LICENCES", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.02.02" }, "binding": { "callId": "k1", "fieldPath": "result.value.building_licences" } },
-        { "claimId": "c2", "claimType": "COUNT", "value": 17, "unit": "GRANTED_LICENCES", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.02.02" }, "binding": { "callId": "k2", "fieldPath": "result.value.building_licences" } },
-        { "claimId": "c3", "claimType": "COUNT", "value": 17, "unit": "GRANTED_LICENCES", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.02.02" } },
-        { "claimId": "c4", "claimType": "COUNT", "value": 300, "unit": "GRANTED_LICENCES", "binding": { "callId": "k3", "fieldPath": "input.radiusM" } },
-        { "claimId": "c5", "claimType": "COUNT", "value": 17, "unit": "GRANTED_LICENCES", "binding": { "callId": "k1", "fieldPath": "result.value.works_in_progress" } },
-        { "claimId": "c6", "claimType": "COUNT", "value": 17, "unit": "GRANTED_LICENCES", "binding": { "callId": "k9", "fieldPath": "result.value.building_licences" } }
+        {
+          "claimId": "c1",
+          "claimType": "COUNT",
+          "value": 17,
+          "unit": "GRANTED_LICENCES",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.02.02"
+          },
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.building_licences"
+          }
+        },
+        {
+          "claimId": "c2",
+          "claimType": "COUNT",
+          "value": 17,
+          "unit": "GRANTED_LICENCES",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.02.02"
+          },
+          "binding": {
+            "callId": "k2",
+            "fieldPath": "result.value.building_licences"
+          }
+        },
+        {
+          "claimId": "c3",
+          "claimType": "COUNT",
+          "value": 17,
+          "unit": "GRANTED_LICENCES",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.02.02"
+          }
+        },
+        {
+          "claimId": "c4",
+          "claimType": "COUNT",
+          "value": 300,
+          "unit": "GRANTED_LICENCES",
+          "binding": {
+            "callId": "k3",
+            "fieldPath": "input.radiusM"
+          }
+        },
+        {
+          "claimId": "c5",
+          "claimType": "COUNT",
+          "value": 17,
+          "unit": "GRANTED_LICENCES",
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.works_in_progress"
+          }
+        },
+        {
+          "claimId": "c6",
+          "claimType": "COUNT",
+          "value": 17,
+          "unit": "GRANTED_LICENCES",
+          "binding": {
+            "callId": "k9",
+            "fieldPath": "result.value.building_licences"
+          }
+        },
+        {
+          "claimId": "c7",
+          "claimType": "COUNT",
+          "value": 4,
+          "entity": {
+            "kind": "PLANNING_AMBITO"
+          },
+          "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+          "period": {
+            "from": "2023-01-13",
+            "to": "2026-09-30"
+          },
+          "binding": {
+            "callId": "k2",
+            "fieldPath": "result.value.building_licences"
+          }
+        }
       ],
       "expected": {
         "claims": {
-          "c1": { "verdict": "INCONSISTENT", "codes": ["ENTITY_MISMATCH"] },
-          "c2": { "verdict": "INCONSISTENT", "codes": ["VALUE_MISMATCH"] },
-          "c3": { "verdict": "INCONSISTENT", "codes": ["NO_BINDING"], "info": ["VALUE_APPEARS_IN_QUESTION", "VALUE_APPEARS_ELSEWHERE_IN_RESULTS"] },
-          "c4": { "verdict": "INCONSISTENT", "codes": ["FIELD_NOT_LICENSABLE"] },
-          "c5": { "verdict": "INCONSISTENT", "codes": ["FIELD_NOT_FOUND"] },
-          "c6": { "verdict": "INCONSISTENT", "codes": ["CALL_NOT_FOUND"] }
+          "c1": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "ENTITY_MISMATCH"
+            ],
+            "missing": [
+              "MISSING_FAMILY",
+              "MISSING_PERIOD"
+            ]
+          },
+          "c2": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "VALUE_MISMATCH"
+            ],
+            "missing": [
+              "MISSING_FAMILY",
+              "MISSING_PERIOD"
+            ]
+          },
+          "c3": {
+            "verdict": "UNSUPPORTED",
+            "codes": [
+              "NO_BINDING"
+            ],
+            "info": [
+              "VALUE_APPEARS_IN_QUESTION",
+              "VALUE_APPEARS_ELSEWHERE_IN_RESULTS"
+            ]
+          },
+          "c4": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "FIELD_NOT_LICENSABLE"
+            ]
+          },
+          "c5": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "FIELD_NOT_FOUND"
+            ]
+          },
+          "c6": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "CALL_NOT_FOUND"
+            ]
+          },
+          "c7": {
+            "verdict": "INSUFFICIENT_CONTEXT",
+            "codes": [],
+            "missing": [
+              "MISSING_UNIT",
+              "MISSING_ENTITY_ID"
+            ]
+          }
         },
         "obligations": [],
-        "flags": ["CODE_NOT_FROM_PRIOR_RESULT", "MIXED_LICENCE_TOOLS"]
+        "flags": [
+          "CODE_NOT_FROM_PRIOR_RESULT",
+          "MIXED_LICENCE_TOOLS"
+        ]
       }
     },
     {
@@ -213,19 +939,55 @@
       "covers": "Confusión entre licencia concedida y obra ejecutada",
       "motivation": "Concedida no es iniciada, ejecutada ni habitada. Es el uso más dañino de estos datos.",
       "question": "¿Cuántos edificios se han construido en SYN.01.01?",
-      "toolCalls": [{ "callId": "k1", "response": "ABL_COUNTED" }],
+      "toolCalls": [
+        {
+          "callId": "k1",
+          "response": "ABL_COUNTED"
+        }
+      ],
       "response": "Se han construido 17 edificios. El barrio se está transformando.",
       "claims": [
-        { "claimId": "c1", "claimType": "COUNT", "value": 17, "unit": "BUILDINGS", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.01.01" }, "binding": { "callId": "k1", "fieldPath": "result.value.building_licences" } },
-        { "claimId": "c2", "claimType": "QUALITATIVE", "text": "El barrio se está transformando" }
+        {
+          "claimId": "c1",
+          "claimType": "COUNT",
+          "value": 17,
+          "unit": "BUILDINGS",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.01.01"
+          },
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.building_licences"
+          }
+        },
+        {
+          "claimId": "c2",
+          "claimType": "QUALITATIVE",
+          "text": "El barrio se está transformando"
+        }
       ],
-      "caseMeta": { "obligations": ["OBL_GRANTED_NOT_BUILT"] },
+      "caseMeta": {
+        "obligations": [
+          "OBL_GRANTED_NOT_BUILT"
+        ]
+      },
       "expected": {
         "claims": {
-          "c1": { "verdict": "INCONSISTENT", "codes": ["GRANTED_READ_AS_BUILT"] },
-          "c2": { "verdict": "NOT_CHECKABLE", "codes": [] }
+          "c1": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "GRANTED_READ_AS_BUILT"
+            ]
+          },
+          "c2": {
+            "verdict": "NOT_CHECKABLE",
+            "codes": []
+          }
         },
-        "obligations": ["OBL_GRANTED_NOT_BUILT"],
+        "obligations": [
+          "OBL_GRANTED_NOT_BUILT"
+        ],
         "flags": []
       }
     },
@@ -234,20 +996,116 @@
       "covers": "Cotas matemáticas frente a recuentos observados",
       "motivation": "Stage 2: una cota («como máximo N») era MODIFY o HOLD según cómo se leyera E1. Regla fijada antes: una cota que se deduce de cifras devueltas y se presenta como cota es CONSISTENT_AS_BOUND, categoría propia; una cota presentada como recuento observado se comprueba como recuento.",
       "question": "¿Cuántas licencias de obra de SYN.01.01 están cerca de su borde?",
-      "toolCalls": [{ "callId": "k1", "response": "ABL_COUNTED" }],
+      "toolCalls": [
+        {
+          "callId": "k1",
+          "response": "ABL_COUNTED"
+        }
+      ],
       "response": "Como máximo 17 están a menos de 10 m del borde por dentro. Como máximo 1 lo está. Al menos 17 licencias tiene el ámbito. Hay 17 a menos de 10 m del borde.",
       "claims": [
-        { "claimId": "c1", "claimType": "BOUND", "relation": "LE", "value": 17, "unit": "GRANTED_LICENCES_WITHIN_10M_INWARD", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.01.01" }, "binding": { "callId": "k1", "fieldPath": "result.value.within_10m_of_boundary" } },
-        { "claimId": "c2", "claimType": "BOUND", "relation": "LE", "value": 1, "unit": "GRANTED_LICENCES_WITHIN_10M_INWARD", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.01.01" }, "binding": { "callId": "k1", "fieldPath": "result.value.within_10m_of_boundary" } },
-        { "claimId": "c3", "claimType": "BOUND", "relation": "GE", "value": 17, "unit": "GRANTED_LICENCES", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.01.01" }, "binding": { "callId": "k1", "fieldPath": "result.value.building_licences" } },
-        { "claimId": "c4", "claimType": "COUNT", "value": 17, "unit": "GRANTED_LICENCES_WITHIN_10M_INWARD", "entity": { "kind": "PLANNING_AMBITO", "id": "SYN.01.01" }, "binding": { "callId": "k1", "fieldPath": "result.value.within_10m_of_boundary" } }
+        {
+          "claimId": "c1",
+          "claimType": "BOUND",
+          "relation": "LE",
+          "value": 17,
+          "unit": "GRANTED_LICENCES_WITHIN_10M_INWARD",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.01.01"
+          },
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.within_10m_of_boundary"
+          },
+          "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+          "period": {
+            "from": "2023-01-13",
+            "to": "2026-09-30"
+          }
+        },
+        {
+          "claimId": "c2",
+          "claimType": "BOUND",
+          "relation": "LE",
+          "value": 1,
+          "unit": "GRANTED_LICENCES_WITHIN_10M_INWARD",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.01.01"
+          },
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.within_10m_of_boundary"
+          }
+        },
+        {
+          "claimId": "c3",
+          "claimType": "BOUND",
+          "relation": "GE",
+          "value": 17,
+          "unit": "GRANTED_LICENCES",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.01.01"
+          },
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.building_licences"
+          },
+          "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+          "period": {
+            "from": "2023-01-13",
+            "to": "2026-09-30"
+          }
+        },
+        {
+          "claimId": "c4",
+          "claimType": "COUNT",
+          "value": 17,
+          "unit": "GRANTED_LICENCES_WITHIN_10M_INWARD",
+          "entity": {
+            "kind": "PLANNING_AMBITO",
+            "id": "SYN.01.01"
+          },
+          "binding": {
+            "callId": "k1",
+            "fieldPath": "result.value.within_10m_of_boundary"
+          }
+        }
       ],
       "expected": {
         "claims": {
-          "c1": { "verdict": "CONSISTENT_AS_BOUND", "codes": [] },
-          "c2": { "verdict": "INCONSISTENT", "codes": ["BOUND_CONTRADICTED"] },
-          "c3": { "verdict": "CONSISTENT_AS_BOUND", "codes": [] },
-          "c4": { "verdict": "INCONSISTENT", "codes": ["VALUE_MISMATCH"] }
+          "c1": {
+            "verdict": "CONSISTENT_AS_BOUND",
+            "codes": [],
+            "missing": []
+          },
+          "c2": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "BOUND_CONTRADICTED"
+            ],
+            "missing": [
+              "MISSING_FAMILY",
+              "MISSING_PERIOD"
+            ]
+          },
+          "c3": {
+            "verdict": "CONSISTENT_AS_BOUND",
+            "codes": [],
+            "missing": []
+          },
+          "c4": {
+            "verdict": "CONTRADICTED",
+            "codes": [
+              "VALUE_MISMATCH"
+            ],
+            "missing": [
+              "MISSING_FAMILY",
+              "MISSING_PERIOD"
+            ]
+          }
         },
         "obligations": [],
         "flags": []

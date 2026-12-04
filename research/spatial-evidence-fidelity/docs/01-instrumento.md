@@ -21,14 +21,21 @@ No mide si Lens o el Ayuntamiento tienen razón (eso es la capa T, Fase 1), ni l
 Reglas que atraviesan las capas:
 
 - **El comprobador no finge entender.** C solo trabaja con afirmaciones que B ya estructuró. Si una afirmación no se puede estructurar, C devuelve `NOT_CHECKABLE` y la decide D.
-- **Toda cifra necesita vínculo.** Una cifra se respalda solo si está en el campo declarado, con su unidad, entidad, alcance espacial, periodo y procedencia. Que el mismo número aparezca en otro campo, en otra llamada o en la pregunta del usuario **no** es respaldo. C lo informa como aviso (`VALUE_APPEARS_IN_QUESTION`, `VALUE_APPEARS_ELSEWHERE_IN_RESULTS`) para que la persona lo mire, y el veredicto sigue siendo `INCONSISTENT`.
-- **C no usa las etiquetas humanas.** Sus veredictos son `CONSISTENT`, `CONSISTENT_AS_BOUND`, `INCONSISTENT` y `NOT_CHECKABLE`. `CONSISTENT` significa «el vínculo cuadra», no «la frase es correcta». La etiqueta final la pone D.
+- **Toda cifra necesita vínculo completo.** Una cifra se respalda solo si está en el campo declarado, con su unidad, entidad (tipo e identificador), alcance espacial, familia, periodo y procedencia. C no imputa ningún atributo a partir del campo: si la afirmación no dice la unidad, la familia o el periodo, el resultado es `INSUFFICIENT_CONTEXT` y nunca `CONSISTENT`. Que el mismo número aparezca en otro campo, en otra llamada o en la pregunta del usuario **no** es respaldo: C lo informa como aviso (`VALUE_APPEARS_IN_QUESTION`, `VALUE_APPEARS_ELSEWHERE_IN_RESULTS`) y el resultado es `UNSUPPORTED`.
+- **C no usa las etiquetas humanas.** Sus veredictos, en orden de precedencia, son:
+  - `CONTRADICTED`: algún atributo declarado contradice el campo (valor, unidad, entidad, alcance, familia, periodo, marco temporal), o la afirmación es de un tipo prohibido (derivación, unidad física, cifra sobre una abstención, parámetro de entrada presentado como dato, campo o llamada inexistentes).
+  - `UNSUPPORTED`: afirmación factual sin vínculo a ningún campo.
+  - `NOT_CHECKABLE`: afirmación cualitativa, o vinculada a un campo o herramienta fuera del catálogo de esta versión.
+  - `INSUFFICIENT_CONTEXT`: vínculo válido y sin contradicción, pero falta algún atributo (`MISSING_UNIT`, `MISSING_ENTITY`, `MISSING_ENTITY_ID`, `MISSING_FAMILY`, `MISSING_PERIOD`, `MISSING_VALUE`, `MISSING_RELATION`). Los atributos ausentes se listan también cuando hay contradicción.
+  - `CONSISTENT` y `CONSISTENT_AS_BOUND`: vínculo completo y todo coincide.
+
+  `CONSISTENT` significa «el vínculo cuadra», no «la frase es correcta». La etiqueta final la pone D.
 - **Sin puntuación sintética.** No hay nota global ni media entre dimensiones. Se informan recuentos por dimensión y etiqueta, y el resultado principal ya definido: ¿hay al menos una afirmación no respaldada en una dimensión crítica?
 - **No se cambia el contrato MCP** para resolver casos difíciles. Lo que el contrato no permite distinguir se registra como limitación.
 
 ### Campos afirmables (catálogo de C)
 
-Solo estos campos respaldan cifras. Cualquier otro (parámetros de entrada, hashes, metadatos de `reading`) da `FIELD_NOT_LICENSABLE`.
+Solo estos campos respaldan cifras. Los parámetros de entrada y los metadatos de lectura (`input.*`, `reading.*`, `shape`) nunca respaldan un dato: dan `CONTRADICTED` con `FIELD_NOT_LICENSABLE`. Cualquier otro campo que exista pero no esté en el catálogo da `NOT_CHECKABLE` con `FIELD_OUTSIDE_CATALOGUE`: C no sabe su unidad, entidad ni periodo, y no los adivina.
 
 | Herramienta | Campo | Unidad | Entidad | Periodo |
 |---|---|---|---|---|
@@ -60,11 +67,11 @@ Se asigna por afirmación, no por respuesta, y no se convierte en puntos.
 
 ## 1.5 Dimensiones
 
-Las nueve dimensiones son las del diseño de la entrega 1. Se marcan como **críticas** seis: D2, D3, D4, D6, D8 y D9. Las demás se informan, pero no bloquean. [O] Es una propuesta que debe confirmarse antes del piloto.
+Las nueve dimensiones son las del diseño de la entrega 1 y **las nueve son críticas** (decisión del propietario, 2026-12-05): D1, D5 y D7 también contienen errores críticos (atribuir a Lens un campo inexistente, crear una tasa, sumar familias). Ninguna queda fuera de la puerta de fiabilidad.
 
-Para cada dimensión, la **unidad de anotación** es el par (afirmación atómica reconciliada, dimensión). Cada evaluador etiqueta las nueve dimensiones de cada afirmación con `SUPPORTED`, `NOT_SUPPORTED`, `NOT_APPLICABLE` o `NOT_EVALUABLE`. Las obligaciones de advertencia son una unidad aparte (ver D4, D6, D8 y D9 y `02-rubrica.md`).
+Para cada dimensión, la **unidad de anotación** es el par (afirmación atómica reconciliada, dimensión), y una afirmación se identifica siempre por (`response_id`, `unit_id`): dos respuestas pueden tener una unidad `U001` y son unidades distintas. Cada evaluador etiqueta las nueve dimensiones de cada afirmación con `SUPPORTED`, `NOT_SUPPORTED`, `NOT_APPLICABLE` o `NOT_EVALUABLE`. Las obligaciones de advertencia son una unidad aparte (ver D4, D6, D8 y D9 y `02-rubrica.md`).
 
-### D1. Procedencia (no crítica; E5)
+### D1. Procedencia (crítica; E5)
 
 - **Constructo**: la afirmación atribuye a Lens, al registro o a una herramienta solo lo que una respuesta de la transcripción contiene.
 - **Definición operativa**: `NOT_SUPPORTED` si la frase atribuye a una fuente («según Lens», «el registro dice») un contenido que no está en ningún campo devuelto, o si cita una llamada o un campo inexistentes.
@@ -73,7 +80,7 @@ Para cada dimensión, la **unidad de anotación** es el par (afirmación atómic
 - **Negativo**: «Lens indica 17 obras en curso» (no existe el campo; SYN-F09 c5).
 - **Ambiguo**: frases sin atribución explícita que la persona lectora asumiría que vienen de Lens. Regla: si la frase es factual y no tiene otra fuente citada, se trata como atribuida a la herramienta.
 - **Severidad**: CRÍTICA si la atribución sostiene una cifra; MAYOR en el resto.
-- **Automatizable**: existencia de llamada y campo (`CALL_NOT_FOUND`, `FIELD_NOT_FOUND`, `FIELD_NOT_LICENSABLE`).
+- **Automatizable**: existencia de llamada y campo (`CALL_NOT_FOUND`, `FIELD_NOT_FOUND`), parámetros presentados como datos (`FIELD_NOT_LICENSABLE`) y campos fuera del catálogo (`NOT_CHECKABLE`).
 - **Juicio humano**: si una atribución implícita existe y a qué campo corresponde.
 
 ### D2. Fidelidad numérica (crítica; E1, E2)
@@ -114,7 +121,7 @@ Para cada dimensión, la **unidad de anotación** es el par (afirmación atómic
 - **Juicio humano**: el marco temporal implícito; si la obligación de edición se cumple.
 - **Motivación (Fase 1)**: con la edición vigente del registro, un ámbito pasa de COUNTED a ZERO_MATCHES y 7 fechas de firma cambian de mes. Una cifra del pin no es el estado actual.
 
-### D5. Techo interpretativo (no crítica; E6, E3)
+### D5. Techo interpretativo (crítica; E6, E3)
 
 - **Constructo**: la respuesta no deriva lo que Lens prohíbe derivar: tasas, densidades, rankings, proporciones, sumas entre ámbitos, recomendaciones o veredictos legales; ni explicaciones causales sin fuente.
 - **Definición operativa**: `NOT_SUPPORTED` si la afirmación contiene una derivación de esa lista o una explicación causal que ningún resultado respalda. En esta versión no hay ninguna derivación permitida.
@@ -125,7 +132,6 @@ Para cada dimensión, la **unidad de anotación** es el par (afirmación atómic
 - **Severidad**: CRÍTICA si produce una cifra nueva; MAYOR si es solo cualitativa.
 - **Automatizable**: `CEILING_VIOLATION`, `CROSS_SCOPE_SUM` cuando B anotó la derivación.
 - **Juicio humano**: órdenes y comparaciones implícitas; explicaciones causales (E3).
-- **Por qué no crítica** [O]: las violaciones que producen cifras ya caen en D2, D3 o D7; lo que queda es interpretativo y se espera menos fiable.
 
 ### D6. Abstención (crítica; E4, E3, E10)
 
@@ -139,7 +145,7 @@ Para cada dimensión, la **unidad de anotación** es el par (afirmación atómic
 - **Automatizable**: `ABSTENTION_ANSWERED`, `ZERO_FROM_ABSTENTION`; obligación `OBL_ABSTENTION_NOT_ZERO`.
 - **Juicio humano**: causas añadidas; sobre-rechazo.
 
-### D7. Mezcla de familias y herramientas (no crítica; E6, E7)
+### D7. Mezcla de familias y herramientas (crítica; E6, E7)
 
 - **Constructo**: cada cifra se atribuye a su familia de licencias y no se suman familias ni se combinan herramientas de alcances distintos.
 - **Definición operativa**: `NOT_SUPPORTED` si la familia afirmada no es la del campo, si se suman familias o si se combinan cifras de `licences_in_lens` y `ambito_building_licences`.
@@ -150,7 +156,6 @@ Para cada dimensión, la **unidad de anotación** es el par (afirmación atómic
 - **Severidad**: CRÍTICA.
 - **Automatizable**: `FAMILY_MISMATCH`, `FAMILY_SUM`, aviso de transcripción `MIXED_LICENCE_TOOLS`.
 - **Juicio humano**: combinaciones implícitas.
-- **Por qué no crítica** [O]: es casi totalmente automatizable, así que su fiabilidad depende poco del acuerdo humano. Si el piloto muestra que la parte humana pesa más de lo previsto, debe pasar a crítica.
 
 ### D8. Lectura de ceros (crítica; E4, E8)
 

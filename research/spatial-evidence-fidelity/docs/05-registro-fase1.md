@@ -28,6 +28,8 @@ T-cadena no se había ejecutado en la Fase 1. Se ejecutó el 2026-12-04 con `pha
 4. **Diferencias entre ediciones: inferidas.** La comparación entre la instantánea de Lens y la edición vigente se hizo contra el artefacto de Lens, no contra la entrada original. Las causas atribuidas (corrección, re-fechado, retirada) son inferencias sobre (NDP, fecha), porque el artefacto no conserva el número de expediente.
 5. **Instantánea original: irrecuperable.** El CSV de licencias de octubre (sha256 0f1009e3…, 2 921 075 B) y el callejero de 2026-10-04 no se pueden descargar hoy: la URL fechada sirve la edición de noviembre y no hay copia de archivo accesible desde el entorno de trabajo. No hubo comparación byte a byte de la entrada.
 
+**Lo que ninguna de estas pruebas demuestra.** Las comprobaciones técnicas de la capa T muestran consistencia entre el código de Lens, el servidor MCP y las fuentes oficiales usadas. No demuestran que el dato oficial sea correcto, ni la precisión física de un punto sobre el terreno, ni que una licencia concedida corresponda a una obra iniciada o ejecutada.
+
 ## 5.4 Archivos y reproducción
 
 | Archivo | Contenido |

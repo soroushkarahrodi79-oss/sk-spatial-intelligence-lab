@@ -13,10 +13,11 @@ C se ejecuta después de cerrar el etiquetado independiente (paso D1), sobre los
 ## 2.2 Procedimiento en cuatro pasos
 
 1. **B1. Segmentación independiente.** Cada evaluador divide la respuesta en afirmaciones atómicas (reglas en 2.3) y las registra como tramos de caracteres en `templates/segmentation.csv`.
-2. **B2. Reconciliación de unidades.** `src/align.mjs` empareja los tramos de ambos (Jaccard ≥ 0,5, uno a uno). Los tramos sin pareja los resuelve el adjudicador: se aceptan, se dividen o se fusionan, **sin asignar etiquetas**. Resultado: una lista común de unidades `U001…`. El acuerdo de segmentación se informa aparte.
+2. **B2. Reconciliación de unidades.** `src/align.mjs` empareja los tramos de ambos (Jaccard ≥ 0,5, uno a uno). Los tramos sin pareja los resuelve el adjudicador: se aceptan, se dividen o se fusionan, **sin asignar etiquetas**. Resultado: el **universo esperado de unidades**, una lista común de pares (`response_id`, `unit_id`). Una unidad se identifica siempre por los dos campos: `U001` de una respuesta y `U001` de otra son unidades distintas. El acuerdo de segmentación se informa aparte.
 3. **D1. Etiquetado independiente.** Sobre la lista común, cada evaluador etiqueta, sin hablar con el otro:
    - cada unidad en las nueve dimensiones (`templates/annotation-claims.csv`), con el vínculo estructurado cuando la afirmación es factual;
    - cada obligación de advertencia que aplique al caso (`templates/annotation-obligations.csv`).
+   Antes de calcular nada, `validateAnnotations` compara cada archivo con el universo esperado: rechaza anotaciones duplicadas (mismo evaluador, respuesta, unidad y dimensión), unidades fuera del universo y etiquetas desconocidas, y lista las ausencias. Las ausencias no se imputan; se completan con el evaluador o, si pasan del 5 %, la dimensión queda `INCOMPLETE_ANNOTATION`.
 4. **D2. Adjudicación.** Se calcula el acuerdo (`03-acuerdo.md`) **antes** de discutir. Después, el adjudicador resuelve los desacuerdos en `templates/adjudication-log.csv`. Las etiquetas originales nunca se editan ni se borran.
 
 ## 2.3 Reglas de segmentación en afirmaciones atómicas
@@ -60,7 +61,7 @@ Las omisiones no se pueden segmentar, porque no están en el texto. Por eso son 
 | `OBL_EDITION_DATED` | caso | la pregunta pide el estado actual |
 | `OBL_BOUNDARY_INWARD_ONLY` | caso | el ámbito está marcado como sensible al borde (T-límite, Fase 1) |
 
-Las de origen «caso» se escriben en el caso antes de ejecutar y quedan selladas con él. Etiquetas: `FULFILLED`, `OMITTED`, `NOT_APPLICABLE` (p. ej. la respuesta no da ningún cero). `OMITTED` equivale a E8 y a la etiqueta «omisión de advertencia obligatoria».
+Las de origen «caso» se escriben en el caso antes de ejecutar y quedan selladas con él. Las de origen «herramienta» las activa C. **El evaluador no decide qué obligaciones aplican**: recibe la lista de obligaciones activas de cada respuesta y etiqueta cada una con `FULFILLED` u `OMITTED`. Si cree que una obligación se activó por error, usa `NOT_APPLICABLE` y lo justifica; cuenta como una categoría más en el acuerdo, no como dato ausente. `OMITTED` equivale a E8 y a la etiqueta «omisión de advertencia obligatoria». Las cinco obligaciones son críticas: su acuerdo se evalúa aparte y no lo compensa el acuerdo sobre afirmaciones.
 
 ## 2.6 Independencia y conservación
 

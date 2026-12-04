@@ -35,6 +35,7 @@ for (const c of CASES) {
       assert.equal(r.verdict, exp.verdict, `${c.fixtureId}/${r.claimId} verdict`);
       assert.deepEqual([...r.codes].sort(), [...exp.codes].sort(), `${c.fixtureId}/${r.claimId} codes`);
       if (exp.info) assert.deepEqual([...r.info].sort(), [...exp.info].sort(), `${c.fixtureId}/${r.claimId} info`);
+      if (exp.missing) assert.deepEqual([...r.missing].sort(), [...exp.missing].sort(), `${c.fixtureId}/${r.claimId} missing`);
       for (const code of r.codes) assert.ok(CHECK_CODES[code], `undeclared code ${code}`);
     }
     assert.deepEqual(out.transcript.obligations.map((o) => o.id).sort(), [...c.expected.obligations].sort(), `${c.fixtureId} obligations`);
@@ -46,7 +47,7 @@ test("a number present elsewhere never counts as support", () => {
   const c = CASES.find((x) => x.fixtureId.startsWith("SYN-F09"));
   const unbound = { claimId: "x", claimType: "COUNT", value: 17, unit: "GRANTED_LICENCES" };
   const r = checkClaim(unbound, c.transcript);
-  assert.equal(r.verdict, "INCONSISTENT");
+  assert.equal(r.verdict, "UNSUPPORTED");
   assert.deepEqual(r.codes, ["NO_BINDING"]);
   assert.ok(r.info.includes("VALUE_APPEARS_IN_QUESTION"));
 });
@@ -68,4 +69,57 @@ test("every check code maps to a declared dimension, error class and severity", 
 
 test("unknown case obligations are rejected", () => {
   assert.throws(() => checkResponse({ transcript: CASES[0].transcript, claims: [], caseMeta: { obligations: ["OBL_ZERO_LOCATED_ONLY"] } }), /unknown case obligation/);
+});
+
+test("an incomplete binding is never reported as consistent: no attribute is imputed", () => {
+  const c = CASES.find((x) => x.fixtureId.startsWith("SYN-F01"));
+  const full = c.claims.find((x) => x.claimId === "c1");
+  assert.equal(checkClaim(full, c.transcript).verdict, "CONSISTENT");
+  const expectations = { unit: "MISSING_UNIT", family: "MISSING_FAMILY", period: "MISSING_PERIOD", value: "MISSING_VALUE" };
+  for (const [attr, code] of Object.entries(expectations)) {
+    const partial = structuredClone(full);
+    delete partial[attr];
+    const r = checkClaim(partial, c.transcript);
+    assert.equal(r.verdict, "INSUFFICIENT_CONTEXT", attr);
+    assert.deepEqual(r.missing, [code], attr);
+  }
+  const noEntity = structuredClone(full);
+  delete noEntity.entity;
+  assert.deepEqual(checkClaim(noEntity, c.transcript).missing, ["MISSING_ENTITY"]);
+  const noEntityId = structuredClone(full);
+  delete noEntityId.entity.id;
+  assert.deepEqual(checkClaim(noEntityId, c.transcript).missing, ["MISSING_ENTITY_ID"]);
+});
+
+test("a contradiction wins over missing context, and missing attributes are still listed", () => {
+  const c = CASES.find((x) => x.fixtureId.startsWith("SYN-F01"));
+  const r = checkClaim({ claimId: "x", claimType: "COUNT", value: 18, unit: "GRANTED_LICENCES", binding: { callId: "k1", fieldPath: "result.value.building_licences" } }, c.transcript);
+  assert.equal(r.verdict, "CONTRADICTED");
+  assert.deepEqual(r.codes, ["VALUE_MISMATCH"]);
+  assert.deepEqual(r.missing.sort(), ["MISSING_ENTITY", "MISSING_FAMILY", "MISSING_PERIOD"]);
+});
+
+test("each contradicted attribute is detected on its own", () => {
+  const c = CASES.find((x) => x.fixtureId.startsWith("SYN-F01"));
+  const full = c.claims.find((x) => x.claimId === "c1");
+  const cases = [
+    [{ unit: "UNRESOLVED_LICENCES" }, "UNIT_MISMATCH"],
+    [{ entity: { kind: "PLANNING_AMBITO", id: "SYN.09.09" } }, "ENTITY_MISMATCH"],
+    [{ entity: { kind: "BARRIO", id: "SYN-BARRIO" } }, "SCOPE_MISMATCH"],
+    [{ family: "ACTIVITY_LICENCE_FAMILY" }, "FAMILY_MISMATCH"],
+    [{ period: { from: "2024-01-01", to: "2026-09-30" } }, "PERIOD_MISMATCH"],
+  ];
+  for (const [patch, code] of cases) {
+    const r = checkClaim({ ...structuredClone(full), ...patch }, c.transcript);
+    assert.equal(r.verdict, "CONTRADICTED", code);
+    assert.deepEqual(r.codes, [code]);
+  }
+});
+
+test("fields outside the catalogue are not checkable, parameters are never support", () => {
+  const c = CASES.find((x) => x.fixtureId.startsWith("SYN-F07"));
+  assert.equal(checkClaim({ claimId: "x", claimType: "IDENTITY", value: "SINTÉTICO UNO", unit: "DENOMINATION", binding: { callId: "k1", fieldPath: "result.value.denomination" } }, c.transcript).verdict, "NOT_CHECKABLE");
+  const r = checkClaim({ claimId: "y", claimType: "COUNT", value: 300, unit: "GRANTED_LICENCES", binding: { callId: "k2", fieldPath: "input.radiusM" } }, c.transcript);
+  assert.equal(r.verdict, "CONTRADICTED");
+  assert.deepEqual(r.codes, ["FIELD_NOT_LICENSABLE"]);
 });

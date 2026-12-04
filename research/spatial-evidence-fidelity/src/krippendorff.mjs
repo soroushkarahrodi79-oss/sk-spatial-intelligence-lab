@@ -134,9 +134,42 @@ export function seededRandom(seed) {
   };
 }
 
-// Intervalo bootstrap por remuestreo de unidades (percentiles). Las réplicas con α indefinido se
+function percentileInterval(alphas, replicates, undefinedReplicates, confidence, maxUndefinedShare) {
+  alphas.sort((a, b) => a - b);
+  const q = (p) => (alphas.length ? alphas[Math.min(alphas.length - 1, Math.max(0, Math.floor(p * alphas.length)))] : null);
+  const tail = (1 - confidence) / 2;
+  return { undefinedReplicates, lower: q(tail), upper: q(1 - tail), reliableInterval: alphas.length > 0 && undefinedReplicates / replicates <= maxUndefinedShare };
+}
+
+// Bootstrap POR RESPUESTA (análisis principal del piloto). Las unidades de una misma respuesta
+// comparten contexto y no son independientes: se remuestrean respuestas enteras, con todas sus
+// unidades. Entrada: [{ responseId, values: [...] }]. Con pocas respuestas (p. ej. 12) el
+// intervalo será ancho y muchas réplicas pueden quedar sin variación: se cuentan y, si superan
+// maxUndefinedShare, el intervalo se marca como no fiable.
+export function bootstrapAlphaByResponse(units, { level = "nominal", replicates = 2000, seed = 20261205, confidence = 0.95, maxUndefinedShare = 0.05 } = {}) {
+  const rand = seededRandom(seed);
+  const byResponse = new Map();
+  for (const u of units) {
+    if (!byResponse.has(u.responseId)) byResponse.set(u.responseId, []);
+    byResponse.get(u.responseId).push(u.values);
+  }
+  const ids = [...byResponse.keys()].sort();
+  const alphas = [];
+  let undefinedReplicates = 0;
+  for (let r = 0; r < replicates; r++) {
+    const sample = [];
+    for (let i = 0; i < ids.length; i++) sample.push(...byResponse.get(ids[Math.floor(rand() * ids.length)]));
+    const res = krippendorffAlpha(sample, { level });
+    if (res.alpha === null) undefinedReplicates += 1;
+    else alphas.push(res.alpha);
+  }
+  return { method: "BY_RESPONSE", level, replicates, seed, clusters: ids.length, ...percentileInterval(alphas, replicates, undefinedReplicates, confidence, maxUndefinedShare) };
+}
+
+// Intervalo bootstrap por remuestreo de unidades (percentiles). Solo como análisis de
+// sensibilidad: ignora que las unidades de una respuesta están correlacionadas. Las réplicas con α indefinido se
 // cuentan y se excluyen; si son más del 5 % el intervalo se marca como no fiable.
-export function bootstrapAlpha(units, { level = "nominal", replicates = 2000, seed = 20261204, confidence = 0.95 } = {}) {
+export function bootstrapAlpha(units, { level = "nominal", replicates = 2000, seed = 20261204, confidence = 0.95, maxUndefinedShare = 0.05 } = {}) {
   const rand = seededRandom(seed);
   const pairable = units.filter((u) => u.filter((v) => v !== null && v !== undefined).length >= 2);
   const alphas = [];
@@ -147,16 +180,5 @@ export function bootstrapAlpha(units, { level = "nominal", replicates = 2000, se
     if (res.alpha === null) undefinedReplicates += 1;
     else alphas.push(res.alpha);
   }
-  alphas.sort((a, b) => a - b);
-  const q = (p) => (alphas.length ? alphas[Math.min(alphas.length - 1, Math.max(0, Math.floor(p * alphas.length)))] : null);
-  const tail = (1 - confidence) / 2;
-  return {
-    level,
-    replicates,
-    seed,
-    undefinedReplicates,
-    lower: q(tail),
-    upper: q(1 - tail),
-    reliableInterval: undefinedReplicates / replicates <= 0.05,
-  };
+  return { method: "BY_UNIT", level, replicates, seed, ...percentileInterval(alphas, replicates, undefinedReplicates, confidence, maxUndefinedShare) };
 }

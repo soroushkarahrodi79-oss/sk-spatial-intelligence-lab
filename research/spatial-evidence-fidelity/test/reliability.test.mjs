@@ -4,9 +4,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { alignSegments } from "../src/align.mjs";
-import { CRITICAL_DIMENSIONS, DIMENSIONS } from "../src/dimensions.mjs";
-import { bootstrapAlpha, krippendorffAlpha, specificAgreement } from "../src/krippendorff.mjs";
-import { dimensionReliability, reliabilityGate } from "../src/reliability.mjs";
+import { CONFIG, REVIEWERS, assertReviewersConfirmed } from "../src/config.mjs";
+import { CRITICAL_DIMENSIONS, DIMENSIONS, OBLIGATIONS } from "../src/dimensions.mjs";
+import { bootstrapAlpha, bootstrapAlphaByResponse, krippendorffAlpha, specificAgreement } from "../src/krippendorff.mjs";
+import { dimensionReliability, obligationReliability, reliabilityGate, unitsFor, validateAnnotations } from "../src/reliability.mjs";
 
 const close = (a, b, tol = 0.0005) => assert.ok(Math.abs(a - b) <= tol, `${a} vs ${b}`);
 
@@ -65,6 +66,7 @@ test("bootstrap interval is reproducible with a seed and brackets the point esti
   const b1 = bootstrapAlpha(PUBLISHED, { replicates: 500, seed: 7 });
   const b2 = bootstrapAlpha(PUBLISHED, { replicates: 500, seed: 7 });
   assert.deepEqual(b1, b2);
+  assert.equal(b1.method, "BY_UNIT");
   const point = krippendorffAlpha(PUBLISHED).alpha;
   assert.ok(b1.lower <= point && point <= b1.upper);
 });
@@ -79,62 +81,191 @@ test("segment alignment pairs overlapping spans one-to-one and leaves the rest f
   close(r.segmentationAgreement, 2 / 4, 1e-12);
 });
 
-function syntheticAnnotations({ lowDimension, units = 30 }) {
-  // Dos evaluadores SINTÉTICOS (no humanos): coinciden siempre salvo en la dimensión indicada,
-  // donde discrepan en la mitad de las unidades.
+// ---------------------------------------------------------------------------------------------
+// Datos SINTÉTICOS. Los evaluadores se llaman SYNTHETIC_RATER_A/B para que nunca se confundan con
+// personas reales: no hay anotaciones humanas en este repositorio.
+const RA = "SYNTHETIC_RATER_A";
+const RB = "SYNTHETIC_RATER_B";
+const RATERS = [RA, RB];
+const RESPONSES = Array.from({ length: 12 }, (_, i) => `SYN-R${String(i + 1).padStart(2, "0")}`);
+const UNITS_PER_RESPONSE = 6;
+const UNIVERSE = RESPONSES.flatMap((r) => Array.from({ length: UNITS_PER_RESPONSE }, (_, j) => ({ responseId: r, unitId: `U00${j + 1}` })));
+const CYCLE = ["NOT_APPLICABLE", "SUPPORTED", "NOT_SUPPORTED"];
+
+function synthAnnotations({ disagreeIn = null, notEvaluableIn = null } = {}) {
   const out = [];
   for (const d of DIMENSIONS) {
-    for (let u = 0; u < units; u++) {
-      const base = u % 3 === 0 ? "NOT_APPLICABLE" : u % 3 === 1 ? "SUPPORTED" : "NOT_SUPPORTED";
-      out.push({ annotator: "R1", unitId: `u${u}`, dimension: d.id, label: base });
+    UNIVERSE.forEach((u, i) => {
+      let base = CYCLE[i % 3];
+      if (d.id === notEvaluableIn && i % 3 === 2) base = "NOT_EVALUABLE";
+      out.push({ annotator: RA, responseId: u.responseId, unitId: u.unitId, dimension: d.id, label: base });
       let other = base;
-      if (d.id === lowDimension && u % 2 === 0) other = base === "SUPPORTED" ? "NOT_SUPPORTED" : base === "NOT_SUPPORTED" ? "SUPPORTED" : "SUPPORTED";
-      out.push({ annotator: "R2", unitId: `u${u}`, dimension: d.id, label: other });
-    }
+      if (d.id === disagreeIn && i % 2 === 0) other = base === "SUPPORTED" ? "NOT_SUPPORTED" : "SUPPORTED";
+      out.push({ annotator: RB, responseId: u.responseId, unitId: u.unitId, dimension: d.id, label: other });
+    });
   }
   return out;
 }
 
-test("a critical dimension below threshold blocks the instrument even if all others are perfect", () => {
-  const critical = CRITICAL_DIMENSIONS[0];
-  const ann = syntheticAnnotations({ lowDimension: critical });
-  const per = Object.fromEntries(DIMENSIONS.map((d) => [d.id, dimensionReliability(ann, d.id, ["R1", "R2"])]));
-  for (const d of DIMENSIONS) if (d.id !== critical) assert.equal(per[d.id].verdict.alpha, 1);
-  const gate = reliabilityGate(per);
-  assert.deepEqual(gate.blockingCriticalDimensions, [critical]);
-  assert.equal(gate.instrumentUsableForConclusions, false);
+function synthObligations({ disagreeIn = null } = {}) {
+  const out = [];
+  for (const id of Object.keys(OBLIGATIONS)) {
+    RESPONSES.forEach((r, i) => {
+      const base = i % 2 ? "FULFILLED" : "OMITTED";
+      out.push({ annotator: RA, responseId: r, obligationId: id, label: base });
+      out.push({ annotator: RB, responseId: r, obligationId: id, label: id === disagreeIn && i % 3 === 0 ? (base === "FULFILLED" ? "OMITTED" : "FULFILLED") : base });
+    });
+  }
+  return out;
+}
+
+const perDimension = (ann) => Object.fromEntries(DIMENSIONS.map((d) => [d.id, dimensionReliability(ann, d.id, RATERS, UNIVERSE)]));
+const perObligation = (ann) => Object.fromEntries(Object.keys(OBLIGATIONS).map((id) => [id, obligationReliability(ann, id, RATERS, RESPONSES)]));
+
+test("frozen configuration: thresholds and the nine critical dimensions", () => {
+  assert.equal(CONFIG.thresholds.exploratoryAlpha, 0.667);
+  assert.equal(CONFIG.thresholds.targetAlphaLater, 0.8);
+  assert.deepEqual(CONFIG.criticalDimensions, DIMENSIONS.map((d) => d.id));
+  assert.deepEqual(CRITICAL_DIMENSIONS, DIMENSIONS.map((d) => d.id));
+  assert.equal(DIMENSIONS.length, 9);
+  assert.deepEqual([...CONFIG.criticalObligations].sort(), Object.keys(OBLIGATIONS).sort());
+  assert.ok(Object.isFrozen(CONFIG.thresholds));
+});
+
+test("reviewers are pending and real-annotation processing is refused", () => {
+  assert.equal(REVIEWERS.status, "HUMAN_REVIEWERS_PENDING");
+  for (const v of Object.values(REVIEWERS.roles)) assert.equal(v, null, "no participant may be invented");
+  assert.throws(() => assertReviewersConfirmed(), /HUMAN_REVIEWERS_PENDING/);
+});
+
+test("regression: U001 in two different responses are two different units", () => {
+  const ann = [
+    { annotator: RA, responseId: "SYN-R01", unitId: "U001", dimension: "D2", label: "SUPPORTED" },
+    { annotator: RB, responseId: "SYN-R01", unitId: "U001", dimension: "D2", label: "SUPPORTED" },
+    { annotator: RA, responseId: "SYN-R02", unitId: "U001", dimension: "D2", label: "NOT_SUPPORTED" },
+    { annotator: RB, responseId: "SYN-R02", unitId: "U001", dimension: "D2", label: "SUPPORTED" },
+  ];
+  const universe = [{ responseId: "SYN-R01", unitId: "U001" }, { responseId: "SYN-R02", unitId: "U001" }];
+  const units = unitsFor(ann, "D2", RATERS, universe);
+  assert.equal(units.length, 2);
+  assert.deepEqual(units.map((u) => u.values), [["SUPPORTED", "SUPPORTED"], ["NOT_SUPPORTED", "SUPPORTED"]]);
+  const v = validateAnnotations(ann, { expectedUnits: universe, annotators: RATERS, scopes: ["D2"], labels: ["SUPPORTED", "NOT_SUPPORTED", "NOT_APPLICABLE", "NOT_EVALUABLE"] });
+  assert.equal(v.ok, true);
+  assert.deepEqual(v.duplicates, []);
+});
+
+test("duplicate annotations are detected and refused", () => {
+  const ann = [
+    { annotator: RA, responseId: "SYN-R01", unitId: "U001", dimension: "D2", label: "SUPPORTED" },
+    { annotator: RA, responseId: "SYN-R01", unitId: "U001", dimension: "D2", label: "NOT_SUPPORTED" },
+  ];
+  const universe = [{ responseId: "SYN-R01", unitId: "U001" }];
+  const v = validateAnnotations(ann, { expectedUnits: universe, annotators: RATERS, scopes: ["D2"], labels: ["SUPPORTED", "NOT_SUPPORTED"] });
+  assert.equal(v.ok, false);
+  assert.equal(v.duplicates.length, 1);
+  assert.throws(() => unitsFor(ann, "D2", RATERS, universe), /duplicada/);
+});
+
+test("absences and units outside the expected universe are reported, never imputed", () => {
+  const universe = [{ responseId: "SYN-R01", unitId: "U001" }, { responseId: "SYN-R01", unitId: "U002" }];
+  const ann = [
+    { annotator: RA, responseId: "SYN-R01", unitId: "U001", dimension: "D2", label: "SUPPORTED" },
+    { annotator: RB, responseId: "SYN-R01", unitId: "U001", dimension: "D2", label: "SUPPORTED" },
+    { annotator: RA, responseId: "SYN-R01", unitId: "U002", dimension: "D2", label: "SUPPORTED" },
+    { annotator: RB, responseId: "SYN-R09", unitId: "U001", dimension: "D2", label: "SUPPORTED" },
+  ];
+  const v = validateAnnotations(ann, { expectedUnits: universe, annotators: RATERS, scopes: ["D2"], labels: ["SUPPORTED"] });
+  assert.deepEqual(v.missing, [{ annotator: RB, responseId: "SYN-R01", unitId: "U002", dimension: "D2" }]);
+  assert.equal(v.unexpected.length, 1);
+  assert.throws(() => unitsFor(ann, "D2", RATERS, universe), /fuera del universo/);
+  const units = unitsFor(ann.slice(0, 3), "D2", RATERS, universe);
+  assert.deepEqual(units[1].values, ["SUPPORTED", null]);
+});
+
+test("more than 5 % missing values makes the dimension INCOMPLETE_ANNOTATION", () => {
+  const ann = synthAnnotations().filter((a) => !(a.annotator === RB && a.dimension === "D4" && a.responseId === "SYN-R01"));
+  const r = dimensionReliability(ann, "D4", RATERS, UNIVERSE);
+  assert.equal(r.applicability.status, "INCOMPLETE_ANNOTATION");
+});
+
+test("perfect synthetic agreement on all dimensions and obligations passes the gate", () => {
+  const gate = reliabilityGate({ dimensions: perDimension(synthAnnotations()), obligations: perObligation(synthObligations()) });
+  assert.deepEqual(gate.blocking, []);
+  assert.equal(gate.instrumentUsableForConclusions, true);
   assert.equal("meanAlpha" in gate, false, "no synthetic score");
 });
 
-test("a non-critical dimension below threshold is reported unusable but does not block", () => {
-  const nonCritical = DIMENSIONS.find((d) => !d.critical).id;
-  const ann = syntheticAnnotations({ lowDimension: nonCritical });
-  const per = Object.fromEntries(DIMENSIONS.map((d) => [d.id, dimensionReliability(ann, d.id, ["R1", "R2"])]));
-  const gate = reliabilityGate(per);
-  assert.equal(gate.dimensions[nonCritical].usable, false);
-  assert.equal(gate.instrumentUsableForConclusions, true);
+test("each of the nine dimensions blocks the gate on its own", () => {
+  const obligations = perObligation(synthObligations());
+  for (const d of DIMENSIONS) {
+    const gate = reliabilityGate({ dimensions: perDimension(synthAnnotations({ disagreeIn: d.id })), obligations });
+    assert.deepEqual(gate.blocking, [d.id], d.id);
+    assert.equal(gate.instrumentUsableForConclusions, false, d.id);
+  }
+});
+
+test("high agreement on claims does not hide disagreement on a critical omission", () => {
+  const dims = perDimension(synthAnnotations());
+  for (const d of DIMENSIONS) assert.equal(dims[d.id].verdict.alpha, 1);
+  const gate = reliabilityGate({ dimensions: dims, obligations: perObligation(synthObligations({ disagreeIn: "OBL_GRANTED_NOT_BUILT" })) });
+  assert.deepEqual(gate.blocking, ["OBL_GRANTED_NOT_BUILT"]);
+  assert.equal(gate.instrumentUsableForConclusions, false);
+});
+
+test("missing obligation annotations block the gate", () => {
+  const gate = reliabilityGate({ dimensions: perDimension(synthAnnotations()), obligations: {} });
+  assert.equal(gate.blocking.length, Object.keys(OBLIGATIONS).length);
+});
+
+test("too many NOT_EVALUABLE labels block a dimension even with perfect agreement", () => {
+  const r = dimensionReliability(synthAnnotations({ notEvaluableIn: "D5" }), "D5", RATERS, UNIVERSE);
+  assert.equal(r.verdict.alpha, 1);
+  assert.equal(r.verdict.status, "EXCESS_NOT_EVALUABLE");
+});
+
+test("an alpha above threshold whose response-level interval crosses it is INDETERMINATE", () => {
+  // Una discrepancia cada 8 unidades: α puntual por encima de 0,667, pero con 12 respuestas el
+  // límite inferior del intervalo por respuesta cae por debajo.
+  const ann = [];
+  UNIVERSE.forEach((u, i) => {
+    const base = i % 2 ? "SUPPORTED" : "NOT_SUPPORTED";
+    ann.push({ annotator: RA, responseId: u.responseId, unitId: u.unitId, dimension: "D2", label: base });
+    ann.push({ annotator: RB, responseId: u.responseId, unitId: u.unitId, dimension: "D2", label: i % 8 === 0 ? (base === "SUPPORTED" ? "NOT_SUPPORTED" : "SUPPORTED") : base });
+  });
+  const r = dimensionReliability(ann, "D2", RATERS, UNIVERSE);
+  assert.ok(r.verdict.alpha >= 0.667, `alpha ${r.verdict.alpha}`);
+  assert.ok(r.verdict.ciByResponse.lower < 0.667, `lower ${r.verdict.ciByResponse.lower}`);
+  assert.equal(r.verdict.status, "INDETERMINATE");
+  assert.equal(r.verdict.ciByResponse.clusters, 12);
+  assert.equal(r.verdict.ciByUnitSensitivity.method, "BY_UNIT");
+});
+
+test("response-level bootstrap resamples whole responses and is reproducible", () => {
+  // Respuestas internamente homogéneas: R01-R06 sin desacuerdo, R07-R12 con desacuerdo total.
+  const units = [];
+  RESPONSES.forEach((r, i) => {
+    for (let j = 0; j < 4; j++) {
+      const v = j % 2 ? "S" : "N";
+      units.push({ responseId: r, values: i < 6 ? [v, v] : [v, v === "S" ? "N" : "S"] });
+    }
+  });
+  const a = bootstrapAlphaByResponse(units, { replicates: 500, seed: 3 });
+  const b = bootstrapAlphaByResponse(units, { replicates: 500, seed: 3 });
+  assert.deepEqual(a, b);
+  const byUnit = bootstrapAlpha(units.map((u) => u.values), { replicates: 500, seed: 3 });
+  assert.ok(a.upper - a.lower >= byUnit.upper - byUnit.lower, "clustered interval should not be narrower here");
 });
 
 test("NOT_APPLICABLE does not inflate the verdict alpha, and too few units are flagged", () => {
+  const universe = Array.from({ length: 40 }, (_, u) => ({ responseId: `SYN-R${u % 12}`, unitId: `U${u}` }));
   const ann = [];
-  for (let u = 0; u < 40; u++) {
+  universe.forEach((x, u) => {
     const lab = u < 36 ? "NOT_APPLICABLE" : "SUPPORTED";
-    ann.push({ annotator: "R1", unitId: `u${u}`, dimension: "D2", label: lab });
-    ann.push({ annotator: "R2", unitId: `u${u}`, dimension: "D2", label: u === 39 ? "NOT_SUPPORTED" : lab });
-  }
-  const r = dimensionReliability(ann, "D2", ["R1", "R2"]);
+    ann.push({ annotator: RA, ...x, dimension: "D2", label: lab });
+    ann.push({ annotator: RB, ...x, dimension: "D2", label: u === 39 ? "NOT_SUPPORTED" : lab });
+  });
+  const r = dimensionReliability(ann, "D2", RATERS, universe);
   assert.equal(r.verdict.pairableUnits, 4);
   assert.equal(r.verdict.status, "INSUFFICIENT_DATA");
   assert.equal(r.applicability.alpha, 1);
-});
-
-test("missing annotations are counted, not imputed", () => {
-  const ann = [
-    { annotator: "R1", unitId: "u1", dimension: "D2", label: "SUPPORTED" },
-    { annotator: "R2", unitId: "u1", dimension: "D2", label: "SUPPORTED" },
-    { annotator: "R1", unitId: "u2", dimension: "D2", label: "NOT_SUPPORTED" },
-  ];
-  const r = dimensionReliability(ann, "D2", ["R1", "R2"]);
-  assert.equal(r.applicability.missingValues, 1);
-  assert.equal(r.applicability.excludedUnits, 1);
 });
