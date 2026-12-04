@@ -54,6 +54,8 @@ La [nota oficial sobre 2025-07-01, §§1–6, PDF pp. 2–4](https://movilidad-o
 
 [`six_day_probe.py`](six_day_probe.py) compara los seis pares originales/recalculados ya disponibles; [`six_day_pairs.csv`](six_day_pairs.csv) deja recuentos de filas y sumas de `personas` hacia los 21 códigos Madrid. Las fechas son 2024-10-15, 18, 19; 2025-01-13, 19; 2025-02-08. En las seis, los 21 destinos aparecen en ambas versiones. La variación de suma de todos los orígenes es +0,24 % a +0,45 % según día, con distritos que aumentan y otros que disminuyen en **cada** día. Para residencias con código ajeno al prefijo provincial `28`, las sumas también cambian, pero esta subserie es una **clasificación operativa de origen**, no una medición validada de turistas. Las diferencias entre pares son resultados exploratorios de seis días; no se atribuyen causalmente por indicador ni se extrapolan como factor de corrección.
 
+**Resultado exploratorio adicional: filas.** En los seis pares, el archivo recalculado tiene entre un 36,4 % y un 41,2 % menos de filas nacionales que el archivo diario público (−39,8; −38,3; −36,4; −41,2; −38,1; −38,2 %, en el orden de `six_day_pairs.csv`), y menos filas con valor cero. Es un recuento de filas de dos archivos por fecha. **No se atribuye una causa**, no se concluye que haya cambiado necesariamente un mecanismo de supresión y no se cuantifica ningún efecto sobre pernoctaciones. Consecuencia para la ficha: **la comparabilidad de las ausencias de fila entre los dos bloques metodológicos no está establecida**; una fila ausente no puede leerse igual antes y después.
+
 Una prueba de sensibilidad posterior podría comparar los seis pares al mismo nivel de distrito: volumen, proporciones por origen, rangos de distritos y patrones espaciales, con seguimiento explícito de filas, ceros y descartes. Estas fechas no bastan para reconstruir toda la ruptura de 2025-07-01 ni llenar huecos de la serie.
 
 La [metodología v3, registro de revisiones, PDF p. 3](https://cdn.transportes.gob.es/portal-web-transportes/ministerio/bigdata/a3_informe_metodologico_resumen_v3.pdf) también registra que la versión de 2023-07-26 pasó `zona_residencia` de pernoctaciones a distrito censal INE. Es una **fecha de revisión documental**; sin evidencia de la fecha efectiva en los datos no se registra como ruptura de la serie.
@@ -64,7 +66,7 @@ La [página oficial de SIT Madrid, sección «Flujo de visitantes»](https://dat
 
 Las [condiciones de uso de SIT Madrid, §§1, 3–4](https://data.madridcitytourism.com/condiciones-uso-datos) atribuyen a los proveedores la metodología de datos de terceros y sujetan la reutilización a los derechos y condiciones de cada fuente; el acceso o la descarga no ceden automáticamente derechos sobre los datos originales. No se localizó documento público específico del módulo que fije proveedor real, unidad y umbrales de estancia, expansión, serie, zonificación, supresiones, incertidumbre, descarga reproducible o licencia concreta. Por ello la ficha SIT permanece `[X]` donde esos datos son necesarios. No se sortearon controles de acceso del dashboard.
 
-La [solicitud técnica final para Madrid Destino](email-madrid-destino.md) está preparada y no se ha enviado.
+La [solicitud técnica para Madrid Destino](email-madrid-destino.md) fue enviada por el titular el 2026-12-04 a las 13:53 (Europa/Madrid), según informa el titular y comprobó ChatGPT en Gmail; este repositorio conserva el borrador, que puede diferir del texto enviado. Sin respuesta registrada.
 
 ## 5. Formulaciones para aprobación
 
@@ -73,7 +75,7 @@ La [matriz final bilingüe](mitms-formulations.md) separa las afirmaciones del p
 ## 6. Dictamen y bloqueos
 
 - **MITMS estudios básicos: MODIFY.** Base documental y geométrica suficiente para proponer campos al titular, pero hay huecos de archivos, límites distintos de Lens y efecto propio de pernoctaciones no documentado. Falta aprobación expresa de las formulaciones y extractos; hasta entonces permanece `[X]`.
-- **SIT Flujo de visitantes: HOLD.** Se conoce el alcance público general, pero faltan método, proveedor de datos efectivo, unidad, zonas, serie y licencia de reutilización concreta. La petición técnica anterior es el próximo paso dependiente de Madrid Destino y autorización para enviarla.
+- **SIT Flujo de visitantes: HOLD.** Se conoce el alcance público general, pero faltan método, proveedor de datos efectivo, unidad, zonas, serie y licencia de reutilización concreta. La solicitud técnica ya está enviada; el siguiente paso depende de la respuesta de Madrid Destino.
 - **MITMS estudios completos: HOLD complementario.** No seleccionado para v0.1; no se traslada ningún campo de básicos.
 
 Ni el validador ya integrado ni esta auditoría satisfacen la puerta documental `--release --cards sit-madrid-flujo-visitantes,mitms-estudios-basicos`. Tourism Data Guard v0.1 sigue incompleto. No se implementaron los pasos C, D o E.

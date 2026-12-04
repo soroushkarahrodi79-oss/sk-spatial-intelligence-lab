@@ -202,24 +202,42 @@ Estas decisiones responden a §6 y prevalecen sobre el texto anterior.
 
 ## 11. Estado tras la selección confirmada (2026-12-04)
 
-**Estado: v0.1 incompleta.** La puerta de §10.4 sigue sin pasar. Este apartado refleja el estado y no aprueba ningún texto.
+**Estado: `HOLD_EXTERNAL_DEPENDENCY`; v0.1 incompleta.** La puerta de §10.4 sigue sin pasar. Este apartado refleja el estado y las decisiones del titular; no rellena ninguna ficha.
 
-**Qué cambia.** `mitms-estudios-basicos` queda seleccionado. `mitms-estudios-completos` no se rellena ni se hereda de básicos (§10.3). Codex preparó formulaciones y una auditoría propia en [`research/tourism-data-guard/`](../research/tourism-data-guard/README.md). Las formulaciones están **propuestas y sin aprobar**: `data/sources/` no se ha modificado y ninguna ficha tiene campos `checked` a partir de ellas.
+**Qué cambia.** `mitms-estudios-basicos` queda seleccionado. `mitms-estudios-completos` no se rellena ni se hereda de básicos (§10.3). Codex preparó formulaciones y una auditoría propia en [`research/tourism-data-guard/`](../research/tourism-data-guard/README.md). `data/sources/` no se ha modificado: ninguna ficha tiene campos `checked` a partir de ellas.
 
-**Declaración del productor y auditoría propia no son lo mismo.** Lo que una ficha cita con URL y `consultedOn` es lo que el productor declara. Los resultados de la auditoría (correspondencia espacial con los distritos de Lens, inventario de archivos publicados, comparación de seis pares originales/recalculados) son cálculos de este proyecto sobre una instantánea del 2026-12-04. No se atribuyen al productor ni se copian a la ficha como si lo fueran.
+**Declaración del productor y auditoría propia no son lo mismo.** Lo que una ficha cita con URL y `consultedOn` es lo que el productor declara. Los resultados de la auditoría (correspondencia espacial con los distritos de Lens, inventario de archivos publicados, comparación de seis pares originales/recalculados, recuento de filas) son cálculos de este proyecto sobre una instantánea del 2026-12-04. No se atribuyen al productor ni se copian a la ficha como si lo fueran.
 
-**Precondiciones de los pasos pendientes** (§5.1: la puerta es `--release` con las dos fichas de v0.1):
+### 11.1 Decisiones del titular (2026-12-04)
+
+Aprobadas; **implementación pendiente**, en la secuencia de PRs de §11.3.
+
+1. **`overnight-presence`.** Se añade al vocabulario de `unitClass`. En v0.1, ningún `unitClass` `device-*` produce `yes` en el comparador: que dos fuentes usen datos de telefonía móvil no demuestra equivalencia de población, unidad ni constructo.
+2. **`to: "not-declared"`.** Nuevo valor de `coverage.temporal.to`. Significa que el productor no declara fecha final; **no** significa cobertura continua ni serie vigente. El comparador se abstiene (`not-evaluable`) cuando la cobertura del periodo pedido no puede establecerse.
+3. **Revisión documental del 2023-07-26.** Se registra como **fecha documental**, no como ruptura efectiva fechada ese día: la fecha efectiva en los datos es desconocida y la ficha debe distinguirlas. `methodBreaks.review` **no** se cierra artificialmente para superar `--release`.
+4. **Formulaciones.** Aprobadas en bloque las siete limpias (`officialTitle`, `producer.name`, `measures.population`, `measures.unit`, `method`, `coverage.spatial`, `license.name`) y las correcciones propuestas en `doesNotMeasure`, `license.reuseConditions` y `brk-01`, con sus límites y extractos oficiales. El techo se mantiene en `descriptive`.
+5. **Correo a Madrid Destino: enviado.** El 2026-12-04 a las 13:53 (Europa/Madrid), asunto «Solicitud de información metodológica del SIT Madrid — Investigación UCM». Lo informa el titular y lo comprobó ChatGPT en Gmail; ni esta sesión ni las herramientas del repositorio han visto el mensaje. El texto enviado puede diferir del borrador de `research/`. Sin respuesta registrada.
+6. **Filas de los seis pares.** Se registra como resultado exploratorio de la auditoría (ver [README de la auditoría, §3](../research/tourism-data-guard/README.md#3-registro-de-cambios-metodológicos)): el archivo recalculado tiene entre un 36,4 % y un 41,2 % menos de filas nacionales. No se atribuye causa ni se concluye un cambio de mecanismo de supresión. La comparabilidad de las ausencias de fila entre bloques no está establecida.
+7. **Secuencia.** PR mínimo de esquema, validador y tests; después, la ficha `mitms-estudios-basicos` con las formulaciones aprobadas.
+8. **Sin cambios.** SIT permanece en `HOLD_EXTERNAL_DEPENDENCY`. Se conservan las precondiciones de C, D y E. No se tocan Madrid Evidence MCP, Lens ni las evaluaciones selladas.
+
+### 11.2 Precondiciones de los pasos pendientes
+
+La puerta es `--release` con las dos fichas de v0.1 (§5.1, §10.4).
 
 | Paso | Precondición | Cumplida |
 |---|---|---|
 | C, D, E | `--release --cards sit-madrid-flujo-visitantes,mitms-estudios-basicos` en verde | No |
-| Ficha MITMS básicos | aprobación del titular de cada formulación y extracto | No |
-| Ficha SIT | método, unidad, cobertura, rupturas y licencia del módulo desplegado, con extracto oficial | No: documentación pública insuficiente; solicitud técnica preparada y sin enviar |
+| Ficha MITMS básicos | formulaciones aprobadas (§11.1.4); esquema ampliado (§11.1.1–3) | Aprobadas; esquema pendiente |
+| Ficha SIT | método, unidad, cobertura, rupturas y licencia del módulo desplegado, con extracto oficial | No: solicitud enviada; sin respuesta ni documentación pública suficiente |
 
-**Bloqueos reales (no son decisiones nuestras).**
-- `coverage.temporal` de MITMS: el esquema exige `from`, `to` y `resolution` en un único bloque comprobado; el productor declara inicio, pero no fin. El inventario público muestra 1.281 de 1.461 fechas de 2022–2025 y solo 17 de 184 desde 2025-07-01. Un archivo ausente no es cero ni supresión.
-- `methodBreaks`: la nota del 2025-07-01 documenta un efecto para viajes, no para pernoctaciones. La revisión de 2023-07-26 (`zona_residencia`) es fecha de revisión documental, sin fecha efectiva en los datos.
-- `unitClass`: el vocabulario actual no tiene un valor para presencia nocturna; usar `device-presence` agrupa constructos distintos (ver decisión en la respuesta de esta revisión).
-- SIT: sin respuesta de Madrid Destino no hay fuente pública para método, unidad ni licencia del módulo.
+### 11.3 Secuencia y bloqueos reales
+
+Secuencia (una PR por paso; el titular fusiona antes de la siguiente): este PR de documentación → esquema, validador y tests (`overnight-presence`, `to: "not-declared"`, fecha documental de revisión) → ficha `mitms-estudios-basicos`.
+
+Bloqueos que no son decisiones nuestras:
+- **`coverage.temporal` de MITMS.** Con `to: "not-declared"` el bloque puede expresarse sin falsear nada, pero el inventario público sigue mostrando 1.281 de 1.461 fechas de 2022–2025 y solo 17 de 184 desde 2025-07-01. Un archivo ausente no es cero ni supresión.
+- **`methodBreaks.review` de MITMS.** La nota del 2025-07-01 documenta un efecto para viajes, no para pernoctaciones; no hay fecha efectiva de la revisión de 2023-07-26; y no está cerrada una revisión exhaustiva. Se queda `[X]` mientras sea así, y `--release` no puede pasar con ese `[X]`. Es un bloqueo científico real, no un fallo a esquivar.
+- **SIT.** Sin respuesta de Madrid Destino no hay fuente pública para método, unidad ni licencia del módulo.
 
 Nada de lo anterior se resuelve completando campos por inferencia.
