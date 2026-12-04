@@ -192,10 +192,34 @@ Estas decisiones responden a §6 y prevalecen sobre el texto anterior.
 ## 10. Criterio de completitud de v0.1 (precisado 2026-11-22)
 
 1. v0.1 solo se considera completa cuando están rellenadas, **a partir de extractos aportados por el titular**: **(a)** la ficha SIT (`sit-madrid-flujo-visitantes`) y **(b)** **un único producto MITMS, seleccionado de forma explícita por el titular**: `mitms-estudios-basicos` o `mitms-estudios-completos`.
-2. **La selección del producto MITMS no está hecha.** Mientras no la haga el titular, v0.1 no está completa y no se describe como tal.
+2. **Selección del producto MITMS: hecha el 2026-12-04.** El titular confirmó `mitms-estudios-basicos` (pernoctaciones por zona tipo distrito). La selección no se vuelve a solicitar. Seleccionar el producto no rellena su ficha ni completa v0.1: ver §11.
 3. **Sin suposiciones.** Ninguna ficha se rellena por inferencia:
    - la ficha del producto MITMS no seleccionado, las tres de INE y la del PN Sierra de Guadarrama permanecen en `[X]` y se muestran como pendientes;
    - no se copia contenido de una ficha MITMS a la otra ni se infiere de un producto lo que corresponde al otro;
    - la premisa de ruptura en torno al 2025-07-01 sigue siendo `[X]` en ambas fichas MITMS hasta que un extracto oficial diga qué productos afecta.
-4. **Puerta de publicación.** Cuando exista la selección, la comprobación es `node scripts/source-cards.mjs --release --cards sit-madrid-flujo-visitantes,<id-mitms-seleccionado>`. `--release` sin `--cards` exigiría las 7 fichas y no es la puerta de v0.1. Hasta entonces ningún paso de CI ejecuta `--release`.
+4. **Puerta de publicación.** La comprobación es `node scripts/source-cards.mjs --release --cards sit-madrid-flujo-visitantes,mitms-estudios-basicos`. `--release` sin `--cards` exigiría las 7 fichas y no es la puerta de v0.1. Hasta entonces ningún paso de CI ejecuta `--release`.
 5. **Límite.** Pasar esa puerta demuestra que esas dos fichas no tienen `[X]` y que cada afirmación tiene URL de host declarado y fecha de consulta real. No demuestra que lo rellenado coincida con la fuente ni que la fuente sea correcta.
+
+## 11. Estado tras la selección confirmada (2026-12-04)
+
+**Estado: v0.1 incompleta.** La puerta de §10.4 sigue sin pasar. Este apartado refleja el estado y no aprueba ningún texto.
+
+**Qué cambia.** `mitms-estudios-basicos` queda seleccionado. `mitms-estudios-completos` no se rellena ni se hereda de básicos (§10.3). Codex preparó formulaciones y una auditoría propia en [`research/tourism-data-guard/`](../research/tourism-data-guard/README.md). Las formulaciones están **propuestas y sin aprobar**: `data/sources/` no se ha modificado y ninguna ficha tiene campos `checked` a partir de ellas.
+
+**Declaración del productor y auditoría propia no son lo mismo.** Lo que una ficha cita con URL y `consultedOn` es lo que el productor declara. Los resultados de la auditoría (correspondencia espacial con los distritos de Lens, inventario de archivos publicados, comparación de seis pares originales/recalculados) son cálculos de este proyecto sobre una instantánea del 2026-12-04. No se atribuyen al productor ni se copian a la ficha como si lo fueran.
+
+**Precondiciones de los pasos pendientes** (§5.1: la puerta es `--release` con las dos fichas de v0.1):
+
+| Paso | Precondición | Cumplida |
+|---|---|---|
+| C, D, E | `--release --cards sit-madrid-flujo-visitantes,mitms-estudios-basicos` en verde | No |
+| Ficha MITMS básicos | aprobación del titular de cada formulación y extracto | No |
+| Ficha SIT | método, unidad, cobertura, rupturas y licencia del módulo desplegado, con extracto oficial | No: documentación pública insuficiente; solicitud técnica preparada y sin enviar |
+
+**Bloqueos reales (no son decisiones nuestras).**
+- `coverage.temporal` de MITMS: el esquema exige `from`, `to` y `resolution` en un único bloque comprobado; el productor declara inicio, pero no fin. El inventario público muestra 1.281 de 1.461 fechas de 2022–2025 y solo 17 de 184 desde 2025-07-01. Un archivo ausente no es cero ni supresión.
+- `methodBreaks`: la nota del 2025-07-01 documenta un efecto para viajes, no para pernoctaciones. La revisión de 2023-07-26 (`zona_residencia`) es fecha de revisión documental, sin fecha efectiva en los datos.
+- `unitClass`: el vocabulario actual no tiene un valor para presencia nocturna; usar `device-presence` agrupa constructos distintos (ver decisión en la respuesta de esta revisión).
+- SIT: sin respuesta de Madrid Destino no hay fuente pública para método, unidad ni licencia del módulo.
+
+Nada de lo anterior se resuelve completando campos por inferencia.
