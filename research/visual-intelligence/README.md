@@ -1,5 +1,7 @@
 # Madrid Visual Intelligence — paquete de investigación P1 direccional 2D
 
+**Nomenclatura:** en este paquete, «P1» y «P2» son `VI-P1` y `VI-P2`; no son los gates `MCP-P1` y `MCP-P2` de la issue #27.
+
 **Estado:** implementación experimental acotada, versión 0.1.0. **No es un índice validado de walkability.** Step 0 conserva el resultado **MIXED**. Este paquete no usa la capa EMT, no reproduce Step 0, no incluye geometría 3D y no infiere una ruta transitable, accesibilidad, comodidad, percepción ni comportamiento peatonal.
 
 ## Alcance
