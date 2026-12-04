@@ -1,5 +1,7 @@
 # Ficha `mitms-estudios-basicos` — formulaciones para aprobación final
 
+**Estado (2026-12-04):** el titular aprobó en bloque las siete formulaciones limpias y las correcciones de `doesNotMeasure`, `license.reuseConditions` y `brk-01` (ver §11.1 del [diseño](../../docs/tourism-data-guard-v0.1.md)). Donde esta matriz propone `device-presence` para `unitClass`, rige la decisión posterior de usar `overnight-presence`. `coverage.temporal` y `methodBreaks.review` siguen en `[X]`. El texto de abajo se conserva como se preparó.
+
 **Producto elegido por el titular:** pernoctaciones por zona tipo distrito del estudio básico. **Fecha real de consulta:** 2026-12-04 (Europe/Madrid). Los textos siguientes son propuestas exactas en ES/EN; **no se han escrito en `data/sources/mitms-estudios-basicos.json`**. `CHECKED_CANDIDATE` indica respaldo documental suficiente para solicitar aprobación del texto y el extracto, no estado `checked` de la ficha ni validación científica. Las afirmaciones de la auditoría propia se muestran aparte.
 
 ## Extractos oficiales mínimos
