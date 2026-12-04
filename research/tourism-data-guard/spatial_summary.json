@@ -1,0 +1,21 @@
+{
+  "mitms_shp_sha256": "c480cd2a50618570b2650001191581b2280395f998d820e48ca5163266cb3cbb",
+  "lens_geojson_sha256": "f3d53abd3e8638b7f6c2ea12fbd8bd9c8d3d5c4a613f564815df4794bc141acb",
+  "mitms_crs_reported_by_gdal": "EPSG:3042",
+  "lens_input_crs": "EPSG:4326",
+  "area_crs": "EPSG:25830",
+  "mitms_district_count": 21,
+  "lens_district_count": 21,
+  "mitms_valid_after_read": true,
+  "lens_valid": true,
+  "shapefile_winding_warning_count": 1,
+  "mitms_union_km2": 604.4548270096105,
+  "lens_union_km2": 603.9792211694778,
+  "mitms_internal_overlap_km2": -1.1920928955078126e-12,
+  "lens_internal_overlap_km2": 2.384185791015625e-13,
+  "union_intersection_km2": 603.1735045606154,
+  "union_symmetric_difference_km2": 2.0870390578566447,
+  "mitms_only_km2": 1.2813224489943278,
+  "lens_only_km2": 0.8057166088623176,
+  "mitms_in_other_lens_districts_km2": 2.1802170823264997
+}
