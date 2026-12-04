@@ -1,6 +1,7 @@
 // Browser side of Spatial Investigation Studio. Renders the MCP's structuredContent through the
 // shared view model; all data reaches the DOM through textContent.
-import { buildView, callRecord, getPointer, KIND } from "./evidence-view.mjs";
+import { buildReading, buildView, callRecord, getPointer, KIND, mcpPointer } from "./evidence-view.mjs";
+import { buildExportRecord, exportFileName } from "./export-record.mjs";
 
 // Pilot reference point: Renfe station record (2019), lon -3.692207, lat 40.446612. The record labels
 // them "UTM" although they are written as decimal degrees; they are used as WGS84 lon/lat provisionally.
@@ -17,6 +18,11 @@ const el = (tag, cls, text) => {
 };
 
 let lastResponse = null;
+let lastExport = null; // the last executed response, including a routing abstention (which has no calls): what "Exportar" saves
+function setExportable(response) {
+  lastExport = response;
+  $("export").disabled = !response;
+}
 
 // Concise announcement for screen readers; the results container itself is not a live region.
 function announce(text) {
@@ -78,8 +84,9 @@ function showStatus(st) {
   const box = $("mcp-status");
   box.dataset.state = st.state;
   const commit = st.pinnedLensCommit ? st.pinnedLensCommit.slice(0, 7) : "?";
+  const server = st.verification?.serverInfo?.version;
   box.querySelector(".txt").textContent =
-    st.state === "READY" ? `MCP verificado · Lens ${commit}` : `MCP ${st.state}${st.error ? ` — ${st.error}` : ""}`;
+    st.state === "READY" ? `MCP verificado · Lens ${commit}${server ? ` · servidor ${server}` : ""}` : `MCP ${st.state}${st.error ? ` — ${st.error}` : ""}`;
   $("run").disabled = st.state !== "READY";
   $("ask-run").disabled = st.state !== "READY";
 }
@@ -101,12 +108,14 @@ function formatValue(value) {
   return { text: String(value), cls: typeof value === "number" ? "v-num" : String(value).length > 90 ? "v-long" : "v-text" };
 }
 
-function renderItem(item, response, section) {
+function renderItem(item, response, section, opts = {}) {
   const li = el("li", `item k-${item.kind}`);
   const head = el("div", "item-head");
   head.append(el("span", "badge", KIND_LABEL[item.kind]), el("span", "item-label", item.label));
   li.append(head);
   const f = formatValue(item.value);
+  // In the compact reading a null date or state is spelled out; it is still null in the response and in the export.
+  if (opts.spellNull && item.value === null) f.text = "no declarado por la fuente (null en la respuesta)";
   const val = el(f.cls === "v-long" ? "p" : "span", `item-value ${f.cls}`, f.text);
   if (item.unitPath) {
     const unit = getPointer(callRecord(response, item.source.call), item.unitPath);
@@ -156,15 +165,17 @@ function renderSection(section, response) {
     card.append(grid, el("p", "no-sum", "Familias distintas: no se suman ni se ofrece un total conjunto."));
   }
 
+  // Secondary detail (dates, coverage, traces) is grouped in a closed <details>; facts, abstentions, errors, the
+  // critical interpretive limits, out-of-scope context and notes always stay visible.
   const groups = [
-    ["Hechos", [KIND.FACT]],
-    ["Abstenciones y errores", [KIND.ABSTENTION, KIND.ERROR]],
-    ["Limitaciones, cobertura y fechas", [KIND.LIMITATION]],
-    ["Contexto fuera del alcance de la consulta", [KIND.CONTEXT]],
-    ["Notas de interpretación", [KIND.NOTE]],
+    ["Hechos", (i) => i.kind === KIND.FACT],
+    ["Abstenciones y errores", (i) => i.kind === KIND.ABSTENTION || i.kind === KIND.ERROR],
+    ["Límites interpretativos", (i) => i.kind === KIND.LIMITATION && i.critical],
+    ["Contexto fuera del alcance de la consulta", (i) => i.kind === KIND.CONTEXT],
+    ["Notas de interpretación", (i) => i.kind === KIND.NOTE],
   ];
-  for (const [label, kinds] of groups) {
-    const items = section.items.filter((i) => kinds.includes(i.kind));
+  for (const [label, pick] of groups) {
+    const items = section.items.filter(pick);
     if (!items.length) continue;
     const g = el("div", "group");
     g.append(el("h3", null, label));
@@ -173,12 +184,119 @@ function renderSection(section, response) {
     g.append(ul);
     card.append(g);
   }
+  const secondary = section.items.filter((i) => i.kind === KIND.LIMITATION && !i.critical);
+  if (secondary.length) {
+    const d = el("details", "secondary-group");
+    d.append(el("summary", null, `Cobertura, fechas y trazas (${secondary.length})`));
+    const ul = el("ul", "items");
+    secondary.forEach((i) => ul.append(renderItem(i, response, section)));
+    d.append(ul);
+    card.append(d);
+  }
+  return card;
+}
+
+// Dense rendering of an item for the compact reading: "label: value" plus a small origin button (same inspector).
+function renderKv(item, response, section, opts = {}) {
+  const span = el("span", `kv k-${item.kind}`);
+  span.append(el("span", "kv-label", `${item.label}: `));
+  const f = formatValue(item.value);
+  if (opts.spellNull && item.value === null) f.text = "no declarado por la fuente (null)";
+  const val = el("span", `kv-value ${f.cls}`, f.text);
+  if (item.unitPath) {
+    const unit = getPointer(callRecord(response, item.source.call), item.unitPath);
+    if (unit !== undefined) val.append(el("span", "unit", ` ${unit}`));
+  }
+  span.append(val);
+  if (item.source?.call) {
+    const btn = el("button", "trace trace-sm", "origen");
+    btn.type = "button";
+    btn.setAttribute("aria-label", `Ver origen de: ${item.label}`);
+    btn.addEventListener("click", () => openInspector(item, section, response));
+    span.append(" ", btn);
+  }
+  return span;
+}
+
+function renderReading(reading, view, response) {
+  const card = el("article", "card reading");
+  card.id = "reading-card";
+  const head = el("header", "card-head");
+  const t = el("div");
+  t.append(el("h2", null, "Lectura compacta"), el("p", "scope", `Lo esencial de esta respuesta en pocas líneas; cada valor abre su origen. El detalle completo (${reading.detailCount} elementos) sigue debajo, sección por sección.`));
+  head.append(t, el("span", "status s-EVIDENCE", "Interfaz"));
+  card.append(head);
+  const sectionOf = (id) => view.sections.find((s) => s.id === id);
+  const kvs = (items, sectionId, opts) => {
+    const box = el("div", "kvs");
+    items.forEach((i) => box.append(renderKv(i, response, sectionOf(sectionId), opts)));
+    return box;
+  };
+  const block = (label, nodes) => {
+    if (!nodes.length) return;
+    const g = el("div", "group");
+    g.append(el("h3", null, label), ...nodes);
+    card.append(g);
+  };
+  const sub = (title, scope) => {
+    const p = el("p", "sub", title);
+    if (scope) p.append(el("span", "scope", scope));
+    return p;
+  };
+  block("Qué responde", reading.answer.flatMap((g) => [sub(g.title, g.scope), kvs(g.items, g.sectionId)]));
+  block(
+    "Qué no responde: abstenciones, no consultado y errores",
+    reading.notAnswered.map((n) => {
+      const box = el("div", "abstain-entry");
+      box.append(sub(n.title));
+      if (n.status === "ABSTENTION") {
+        box.append(kvs([n.codeItem, n.messageItem, n.prohibitionItem].filter(Boolean), n.sectionId));
+        const g = el("p", "gloss");
+        if (n.gloss) g.append(el("strong", null, "Glosa de Studio (no es texto de Lens): "), n.gloss);
+        else g.append(el("strong", null, "Sin glosa en Studio para este código: "), "lee el código y el mensaje originales.");
+        g.append(" El código y el mensaje de arriba son los originales de Lens, sin traducir.");
+        box.append(g);
+      } else box.append(kvs(n.items.filter((i) => i.source?.call), n.sectionId), ...n.items.filter((i) => !i.source?.call).map((i) => el("p", "gloss", i.value)));
+      return box;
+    })
+  );
+  block("Cobertura temporal y fechas", reading.coverage.flatMap((g) => [sub(g.title), kvs(g.items, g.sectionId, { spellNull: true })]));
+  const seenLimits = new Map();
+  block(
+    "Límites interpretativos (siempre visibles)",
+    reading.limits.flatMap((g) => {
+      const ul = el("ul", "lims");
+      for (const i of g.items) {
+        const li = el("li");
+        // Un mismo techo interpretativo (texto idéntico) se muestra completo una sola vez en la tarjeta compacta;
+        // en el resto se remite a la primera aparición. El detalle por sección y la exportación conservan el texto íntegro.
+        const text = formatValue(i.value).text;
+        const first = seenLimits.get(text);
+        if (first) li.append(el("strong", null, `${i.label}: `), `igual que el límite ya mostrado en «${first}».`);
+        else {
+          seenLimits.set(text, g.title);
+          li.append(el("strong", null, `${i.label}: `), text);
+        }
+        if (i.source?.call) {
+          const btn = el("button", "trace trace-sm", "origen");
+          btn.type = "button";
+          btn.setAttribute("aria-label", `Ver origen de: ${i.label}`);
+          btn.addEventListener("click", () => openInspector(i, sectionOf(g.sectionId), response));
+          li.append(" ", btn);
+        }
+        ul.append(li);
+      }
+      return [sub(g.title), ul];
+    })
+  );
   return card;
 }
 
 function render(response) {
   lastResponse = response;
+  setExportable(response);
   const view = buildView(response, { include: response.routing?.show });
+  $("reading").replaceChildren(renderReading(buildReading(view, response), view, response));
   const r = response.request;
   $("interpretation").replaceChildren(...(response.interpretation ? [renderInterpretation(response.interpretation)] : []));
   $("query-line").textContent = response.routing?.intent === "SOURCE_PROVENANCE" ? `fuente ${response.routing.sourceId} (sin punto)` : `lon ${r.lon} · lat ${r.lat} · radio ${r.radiusM} m${r.window ? ` · ventana ${r.window.from} → ${r.window.to}` : " · ventana por defecto de Lens"}`;
@@ -200,6 +318,8 @@ function render(response) {
 
 function renderFailure(title, message, details) {
   lastResponse = null;
+  setExportable(null);
+  $("reading").replaceChildren();
   $("empty").hidden = true;
   $("results").hidden = false;
   $("query-line").textContent = "—";
@@ -232,6 +352,9 @@ function openInspector(item, section, response) {
   row("Estado de la llamada", record.status);
   row("Puntero JSON", item.source.path);
   row("Valor en ese puntero", JSON.stringify(getPointer(record, item.source.path)));
+  const mp = mcpPointer(item.source.path);
+  row("Puntero en la respuesta MCP original", mp === null ? "— (no apunta a la respuesta MCP: es un dato del registro de la llamada de Studio)" : mp === "" ? "(la respuesta completa)" : mp);
+  row("Los punteros de arriba se refieren a", "el registro de la llamada de Studio (envoltorio), no a la respuesta cruda");
   row("Alcance", section.scope);
   row("Commit de Lens declarado", String(getPointer(record, "/structuredContent/reading/lensCommit") ?? "—"));
   const sup = $("insp-supports");
@@ -311,10 +434,23 @@ function renderInterpretation(i) {
   };
   row("Pregunta", i.question);
   row("Intención", i.intentLabel);
-  row("Herramienta MCP", el("code", null, i.tool));
-  const args = el("code", null, JSON.stringify(i.arguments).replace(/,/g, ", ")); // same JSON, with spaces so it wraps at word boundaries
-  row("Argumentos", args);
-  row("Origen", [...new Set(Object.values(i.argumentOrigin))].join(" · "));
+  if (i.steps?.length > 1) {
+    // Chained question: every call, with where each argument comes from.
+    const ol = el("ol", "steps");
+    i.steps.forEach((st) => {
+      const li = el("li");
+      li.append(el("code", null, st.tool), " con ", el("code", null, JSON.stringify(st.arguments).replace(/,/g, ", ")));
+      li.append(` — origen: ${[...new Set(Object.values(st.argumentOrigin))].join(" · ")}`);
+      if (st.executed === false) li.append(" — no se ejecutó (sin código de ámbito)");
+      ol.append(li);
+    });
+    row("Llamadas MCP encadenadas", ol);
+  } else {
+    row("Herramienta MCP", el("code", null, i.tool));
+    const args = el("code", null, JSON.stringify(i.arguments).replace(/,/g, ", ")); // same JSON, with spaces so it wraps at word boundaries
+    row("Argumentos", args);
+    row("Origen", [...new Set(Object.values(i.argumentOrigin))].join(" · "));
+  }
   card.append(head, dl);
   // Routing detail (how the question was matched) is one click away, not removed.
   const more = el("details", "interp-more");
@@ -335,6 +471,8 @@ function renderInterpretation(i) {
 
 function renderRoutingAbstention(data) {
   lastResponse = null;
+  setExportable(data); // a refused question is also a record: what was asked and why nothing was run
+  $("reading").replaceChildren();
   const r = data.routing;
   $("empty").hidden = true;
   $("results").hidden = false;
@@ -456,8 +594,24 @@ async function loadCatalogue() {
   });
 }
 
+function exportRecord() {
+  if (!lastExport) return;
+  const record = buildExportRecord(lastExport, { studioVersion: lastExport.mcp?.studioVersion });
+  const name = exportFileName(record);
+  const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  announce(`Registro exportado: ${name}`);
+}
+
 initMap();
 setPilot();
+$("export").addEventListener("click", exportRecord);
 $("reset-pilot").addEventListener("click", setPilot);
 $("query").addEventListener("submit", submit);
 $("ask-form").addEventListener("submit", askSubmit);

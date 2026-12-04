@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Spatial Investigation Studio v0.1 — local web interface over the Madrid Evidence MCP.
+// Spatial Investigation Studio v0.3 — local web interface over the Madrid Evidence MCP.
 // Binds to 127.0.0.1 only. No LLM, no database, no new analysis: the browser shows the MCP's own
 // structuredContent through public/evidence-view.mjs.
 //
@@ -18,6 +18,7 @@ const STATIC = {
   "/": [path.join(HERE, "public", "index.html"), "text/html; charset=utf-8"],
   "/app.js": [path.join(HERE, "public", "app.js"), "text/javascript; charset=utf-8"],
   "/evidence-view.mjs": [path.join(HERE, "public", "evidence-view.mjs"), "text/javascript; charset=utf-8"],
+  "/export-record.mjs": [path.join(HERE, "public", "export-record.mjs"), "text/javascript; charset=utf-8"],
   "/style.css": [path.join(HERE, "public", "style.css"), "text/css; charset=utf-8"],
   "/vendor/leaflet/leaflet.js": [path.join(LEAFLET, "leaflet.js"), "text/javascript; charset=utf-8"],
   "/vendor/leaflet/leaflet.css": [path.join(LEAFLET, "leaflet.css"), "text/css; charset=utf-8"],
@@ -97,7 +98,13 @@ export async function createStudio({ lensRoot = process.env.MADRID_LENS_ROOT, se
         if (routing.status !== "ROUTED") return send(res, 200, { routing, interpretation: null, request, mcp: session.status(), calls: null, executed: false });
         if (session.state !== "READY") return send(res, 503, { error: "MCP no disponible", mcp: session.status() });
         const result = await ask(session, routing, request);
-        return send(res, 200, { routing: { ...routing, executed: true }, interpretation: interpretation(routing, request), executed: true, ...result });
+        const interp = interpretation(routing, request);
+        // A chained question: show the arguments the second call really used (taken from the MCP's answer), or that it never ran.
+        if (interp.steps.length > 1) {
+          const done = result.calls.ambitoLicences;
+          interp.steps[1] = done ? { ...interp.steps[1], arguments: done.arguments, executed: true } : { ...interp.steps[1], executed: false };
+        }
+        return send(res, 200, { routing: { ...routing, executed: true }, interpretation: interp, executed: true, ...result });
       }
       const entry = req.method === "GET" && STATIC[url.pathname];
       if (entry) return send(res, 200, await readFile(entry[0]), entry[1]);

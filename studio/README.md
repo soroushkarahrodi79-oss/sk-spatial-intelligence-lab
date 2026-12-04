@@ -1,4 +1,4 @@
-# Spatial Investigation Studio v0.1
+# Spatial Investigation Studio v0.3
 
 Local, read-only web interface over [Madrid Evidence MCP](../mcp/madrid-evidence/README.md). No LLM, no database, no new analysis: it starts the real MCP server over stdio, verifies it, calls `ambito_snapshot_at_point`, `licences_in_lens` and `source_provenance` (only for `sourceId`s cited by an EVIDENCE result), and shows what they return.
 
@@ -24,3 +24,14 @@ A question field, four guided questions and an interpretation card sit above the
 - **API**: `POST /api/ask` `{mode: "guided"|"text", guided?, sourceId?, question?, lon, lat, radiusM, window?}`, `GET /api/questions`.
 - Tests: `npm run test:studio-question`, `npm run test:studio-question-browser`.
 - Archived, not merged: the Claude claim-selector experiment (HOLD) on branch `claude/spatial-investigation-studio-v0.2-4tf7jg`.
+
+## v0.3: compatibility, ámbito licences, export and compact reading
+
+Role and limits: [ADR 0009](../docs/architecture-decisions/0009-spatial-investigation-studio-role.md). Studio is an inspection client of the MCP, not a second Lens.
+
+- **Compatibility guard.** Studio requires server `madrid-evidence` 0.5.x with the five read-only tools; anything else blocks with the found name, version or missing tools. `/api/status` reports `studioVersion`, the server version and the compatibility result.
+- **Fifth tool, chained.** The guided question "licencias de edificación dentro del ámbito del punto" calls `ambito_snapshot_at_point` and then `ambito_building_licences` with the ámbito code exactly as the MCP returned it. It is guided-only: free text still abstains. The circle count and the ámbito count are different scopes and are never summed.
+- **Export.** The "Exportar JSON" button downloads `sk-studio-record/1`: the MCP responses verbatim (`calls`) plus the interface layers (`displayed`, `studioReading`), with pointer bases stated. Not scientific validation.
+- **Compact reading.** A card above the detail: answer, what is not answered (original abstention code and message, with a Studio gloss marked as such), temporal coverage and the critical limits. The secondary detail (provenance, consulted layer) is collapsed.
+- **Not added:** sessions, dossiers, new models, geocoding, backend. No change to the MCP server, the pins, the sealed evaluations or `package-lock.json`.
+- Tests: `npm run test:studio` (includes compat and export), `npm run test:studio-question` (includes ámbito licences), `npm run test:studio-v03-browser`. Review screenshots: `docs/review/studio-v0.3/` (regenerate with `STUDIO_SCREENSHOTS_DIR`).

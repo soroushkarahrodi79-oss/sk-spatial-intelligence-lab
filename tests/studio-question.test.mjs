@@ -21,8 +21,8 @@ const FAMILIES = ["BUILDING_URBANISTIC_LICENCE_FAMILY", "ACTIVITY_LICENCE_FAMILY
 const TOOLS = new Set(Object.values(INTENTS).map((i) => i.tool));
 
 // ---------- router: pure ----------
-test("guided questions: four structured intents, validated, independent of text", () => {
-  assert.deepEqual(GUIDED.map((g) => g.intent), [INTENT.AMBITO_AT_POINT, INTENT.LICENCES_IN_CIRCLE, INTENT.EDITION_CHANGE, INTENT.SOURCE_PROVENANCE]);
+test("guided questions: five structured intents (v0.3 adds the chained ámbito licences), validated, independent of text", () => {
+  assert.deepEqual(GUIDED.map((g) => g.intent), [INTENT.AMBITO_AT_POINT, INTENT.LICENCES_IN_CIRCLE, INTENT.EDITION_CHANGE, INTENT.SOURCE_PROVENANCE, INTENT.LICENCES_IN_AMBITO]);
   for (const g of GUIDED.filter((x) => !x.needsSource)) {
     const r = routeGuided({ guided: g.id });
     assert.equal(r.status, "ROUTED");
@@ -46,7 +46,14 @@ test("guided questions: four structured intents, validated, independent of text"
 });
 
 test("each guided question's own text routes to the same intent through the free-text path", () => {
-  for (const g of GUIDED.filter((x) => !x.needsSource)) assert.equal(routeText(g.text).intent, g.intent, g.text);
+  for (const g of GUIDED.filter((x) => !x.needsSource && !x.guidedOnly)) assert.equal(routeText(g.text).intent, g.intent, g.text);
+  // v0.3: the chained ámbito-licences question is guided only. Its own text stays ambiguous in free text (the tool
+  // counts one family; "licencias" alone does not say which) and offers the guided question as an alternative.
+  for (const g of GUIDED.filter((x) => x.guidedOnly)) {
+    const r = routeText(g.text);
+    assert.deepEqual([r.status, r.reason], ["ABSTAIN", "AMBIGUOUS_INTENT"], g.text);
+    assert.ok(r.alternatives.some((a) => a.guided === g.id), "the guided twin is offered");
+  }
   for (const [sourceId] of Object.entries(SOURCES)) {
     const text = GUIDED[3].text(sourceId);
     const r = routeText(text);
@@ -224,7 +231,7 @@ test("every alternative offered on an abstention is a valid guided question and 
 
 test("the catalogue is serialisable and exposes no routing internals", () => {
   const c = JSON.parse(JSON.stringify(questionCatalogue()));
-  assert.equal(c.guided.length, 4);
+  assert.equal(c.guided.length, 5);
   assert.deepEqual(c.sources.map((s) => s.id), Object.keys(SOURCES));
   assert.ok(!JSON.stringify(c).includes("regex"));
 });
@@ -437,7 +444,7 @@ test("POST /api/ask over the real MCP", { skip: !LENS_ROOT && "no MADRID_LENS_RO
 
   await t.test("catalogue endpoint and static surface", async () => {
     const c = await (await fetch(`${base}/api/questions`)).json();
-    assert.equal(c.guided.length, 4);
+    assert.equal(c.guided.length, 5);
     assert.equal((await fetch(`${base}/question-router.mjs`)).status, 404, "the router is server-side only");
     for (const p of ["/", "/app.js", "/evidence-view.mjs", "/style.css"]) assert.equal((await fetch(base + p)).status, 200, p);
   });

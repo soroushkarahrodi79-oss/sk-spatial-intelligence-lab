@@ -11,7 +11,7 @@
 // interface controls and are attached later by `planCalls`. Abstention always carries a reason, a message and
 // alternatives; nothing is executed on an abstention. Partial answers are only ever OFFERED as an alternative.
 
-export const ROUTER_VERSION = "question-router/1";
+export const ROUTER_VERSION = "question-router/2";
 export const MAX_QUESTION_CHARS = 200;
 
 export const INTENT = Object.freeze({
@@ -19,6 +19,7 @@ export const INTENT = Object.freeze({
   LICENCES_IN_CIRCLE: "LICENCES_IN_CIRCLE",
   EDITION_CHANGE: "EDITION_CHANGE",
   SOURCE_PROVENANCE: "SOURCE_PROVENANCE",
+  LICENCES_IN_AMBITO: "LICENCES_IN_AMBITO",
 });
 
 // Closed table of sources a provenance question may name (ids from Lens's source registry).
@@ -34,6 +35,8 @@ export const INTENTS = Object.freeze({
   LICENCES_IN_CIRCLE: { label: "Consultar las licencias concedidas en el círculo, por familia", tool: "licences_in_lens", show: ["licences", "prov-*"], usesPoint: true, usesRadius: true, usesWindow: true },
   EDITION_CHANGE: { label: "Consultar los cambios entre ediciones del ámbito del punto", tool: "ambito_snapshot_at_point", show: ["ambito", "diff", "layer-*", "prov-*"], usesPoint: true, usesRadius: false, usesWindow: false },
   SOURCE_PROVENANCE: { label: "Consultar la procedencia y las limitaciones de una fuente", tool: "source_provenance", show: ["prov-*"], usesPoint: false, usesRadius: false, usesWindow: false },
+  // v0.3, chained: ambito_snapshot_at_point first (its answer supplies the exact ámbito code), then ambito_building_licences.
+  LICENCES_IN_AMBITO: { label: "Consultar las licencias de edificación concedidas dentro del ámbito del punto", tool: "ambito_building_licences", via: "ambito_snapshot_at_point", show: ["ambito", "ambito-licences", "layer-*", "prov-*"], usesPoint: true, usesRadius: false, usesWindow: false, chained: true },
 });
 
 // The four guided questions. Their text is shown to the user; routing never depends on it.
@@ -42,6 +45,9 @@ export const GUIDED = Object.freeze([
   { id: "licencias", intent: INTENT.LICENCES_IN_CIRCLE, text: "¿Qué licencias se concedieron en el círculo?" },
   { id: "ediciones", intent: INTENT.EDITION_CHANGE, text: "¿Qué cambió entre ediciones en el ámbito del punto?" },
   { id: "procedencia", intent: INTENT.SOURCE_PROVENANCE, needsSource: true, text: (sourceId) => `¿De dónde proceden los datos de ${SOURCES[sourceId].label} y qué límites tienen?` },
+  // Guided only: free text such as "licencias del ámbito" keeps abstaining (AMBIGUOUS_INTENT), because the tool
+  // counts one family (building) and "licencias" alone does not say which.
+  { id: "licencias-ambito", intent: INTENT.LICENCES_IN_AMBITO, guidedOnly: true, text: "¿Cuántas licencias de edificación concedidas hay dentro del ámbito del punto?" },
 ]);
 const guidedById = new Map(GUIDED.map((g) => [g.id, g]));
 const guidedText = (g, sourceId) => (typeof g.text === "function" ? g.text(sourceId) : g.text);
@@ -51,7 +57,7 @@ export function questionCatalogue() {
   return {
     routerVersion: ROUTER_VERSION,
     maxQuestionChars: MAX_QUESTION_CHARS,
-    guided: GUIDED.map((g) => ({ id: g.id, intent: g.intent, needsSource: Boolean(g.needsSource), text: g.needsSource ? null : g.text })),
+    guided: GUIDED.map((g) => ({ id: g.id, intent: g.intent, needsSource: Boolean(g.needsSource), guidedOnly: Boolean(g.guidedOnly), text: g.needsSource ? null : g.text })),
     sources: Object.entries(SOURCES).map(([id, s]) => ({ id, label: s.short, question: GUIDED[3].text(id) })),
   };
 }
@@ -115,7 +121,7 @@ export const REASON_MESSAGE = Object.freeze({
   LEGAL_DETERMINATION: "Los resultados no son una determinación legal ni urbanística.",
   UNINTERPRETED_TERMS: "La pregunta contiene términos que el enrutador no puede asignar a ninguna capacidad del MCP. No se ignoran: se rechaza la pregunta.",
   NO_INTENT: "No se reconoce ninguna de las cuatro preguntas admitidas.",
-  AMBIGUOUS_INTENT: "La pregunta encaja con más de una capacidad del MCP (o mezcla ámbito y licencias, cuyos recuentos son del círculo, no del ámbito). Elige una.",
+  AMBIGUOUS_INTENT: "La pregunta encaja con más de una capacidad del MCP. Si mezcla ámbito y licencias, hay dos consultas distintas: las licencias del círculo (todas las familias) y las licencias de edificación dentro del ámbito. Elige una.",
   SOURCE_NOT_NAMED: "Las preguntas de procedencia exigen nombrar la fuente. Elige una de las fuentes disponibles.",
   AMBIGUOUS_SOURCE: "La pregunta nombra más de una fuente. Elige una.",
   UNKNOWN_SOURCE: "Esa fuente no está entre las admitidas.",
@@ -123,7 +129,7 @@ export const REASON_MESSAGE = Object.freeze({
 
 // Alternatives are suggestions the user must click; they are never executed automatically.
 const alt = (guided, sourceId, why, partial = false) => ({ guided, ...(sourceId ? { sourceId } : {}), text: guidedText(guidedById.get(guided), sourceId), why, answersOnlyPart: partial });
-const ALL_ALTERNATIVES = () => [alt("ambito"), alt("licencias"), alt("ediciones"), ...Object.keys(SOURCES).map((s) => alt("procedencia", s))].map((a) => ({ ...a, why: a.why ?? "Pregunta admitida" }));
+const ALL_ALTERNATIVES = () => [alt("ambito"), alt("licencias"), alt("ediciones"), alt("licencias-ambito"), ...Object.keys(SOURCES).map((s) => alt("procedencia", s))].map((a) => ({ ...a, why: a.why ?? "Pregunta admitida" }));
 const SUGGEST = {
   CROSS_FAMILY_TOTAL: () => [alt("licencias", undefined, "Recuento por familia, sin total", true)],
   RATE_OR_PERCENTAGE: () => [alt("licencias", undefined, "Recuentos de licencias concedidas, sin tasas", true), alt("procedencia", "urban_licences", "Qué contiene el registro")],
@@ -163,6 +169,11 @@ const NOTES = {
   [INTENT.LICENCES_IN_CIRCLE]: ["El MCP devuelve las tres familias de licencias por separado; no se filtra por familia ni se suman.", "El recuento corresponde al círculo de consulta, no a un ámbito, barrio ni distrito."],
   [INTENT.EDITION_CHANGE]: ["Se muestra la identidad del ámbito del punto y la diferencia entre ediciones. La misma llamada devuelve también las fases publicadas: no se muestran como sección y están en la respuesta original (Ver origen → Respuesta MCP original)."],
   [INTENT.SOURCE_PROVENANCE]: ["Se consulta solo la procedencia y los límites de la fuente indicada; no se usa el punto de los controles."],
+  [INTENT.LICENCES_IN_AMBITO]: [
+    "Dos llamadas encadenadas: primero se identifica el ámbito del punto; después se consulta el recuento de licencias de edificación concedidas dentro de ese ámbito con el código exacto que devuelve el MCP (no procede de los controles ni del texto).",
+    "El recuento es del ámbito completo y de la familia de edificación. El radio y la ventana de los controles no intervienen, y no es comparable ni sumable con las licencias del círculo.",
+    "Si el punto no resuelve ámbito, no se hace la segunda llamada y la abstención es la respuesta.",
+  ],
 };
 
 export function routeGuided({ guided, sourceId } = {}) {
@@ -225,6 +236,7 @@ export function planCalls(route, request) {
   switch (route.intent) {
     case INTENT.AMBITO_AT_POINT:
     case INTENT.EDITION_CHANGE:
+    case INTENT.LICENCES_IN_AMBITO: // first step only; the second is built by chainedStep from the MCP's own answer
       return [{ tool: "ambito_snapshot_at_point", arguments: { lon, lat } }];
     case INTENT.LICENCES_IN_CIRCLE:
       return [{ tool: "licences_in_lens", arguments: { lon, lat, radiusM, ...(window ? { window } : {}) } }];
@@ -235,12 +247,27 @@ export function planCalls(route, request) {
   }
 }
 
+// Second step of a chained question. The ONLY place where an argument comes from an MCP answer instead of the
+// controls: the exact ámbito code the snapshot returned (never normalised, never typed by the user). Returns null
+// when the snapshot is not evidence or its two statements of the code disagree.
+export function chainedStep(route, snapshot) {
+  if (route?.status !== "ROUTED" || route.intent !== INTENT.LICENCES_IN_AMBITO) return null;
+  const code = snapshot?.queriedCode;
+  if (typeof code !== "string" || code === "") return null;
+  if (snapshot.ambitoAtPoint?.kind !== "EVIDENCE" || snapshot.ambitoAtPoint.value?.ambitoCode !== code) return null;
+  return { tool: "ambito_building_licences", arguments: { code } };
+}
+
 // What the interpretation card shows: the question, the intent, the tool and the arguments with their origin.
 export function interpretation(route, request) {
   if (route.status !== "ROUTED") return null;
   const spec = INTENTS[route.intent];
-  const args = planCalls(route, request)[0].arguments;
+  const first = planCalls(route, request)[0];
+  const args = first.arguments;
   const origin = {};
   for (const k of Object.keys(args)) origin[k] = k === "sourceId" ? "fuente elegida" : "controles de la interfaz";
-  return { question: route.question, intent: route.intent, intentLabel: spec.label, tool: spec.tool, arguments: args, argumentOrigin: origin, recognized: route.recognized, notes: route.notes, via: route.via, routerVersion: route.routerVersion };
+  // `tool`, `arguments` and `argumentOrigin` describe the first call; `steps` lists every call, with the origin of each argument.
+  const steps = [{ tool: first.tool, arguments: args, argumentOrigin: origin }];
+  if (spec.chained) steps.push({ tool: spec.tool, arguments: { code: "<código exacto devuelto por el paso anterior (queriedCode)>" }, argumentOrigin: { code: "respuesta del MCP en el paso anterior; no procede de los controles ni del texto" } });
+  return { question: route.question, intent: route.intent, intentLabel: spec.label, tool: first.tool, arguments: args, argumentOrigin: origin, steps, recognized: route.recognized, notes: route.notes, via: route.via, routerVersion: route.routerVersion };
 }

@@ -42,10 +42,11 @@
     "test:madrid-ambito-licences": "node --test tests/madrid-evidence-ambito-licences.test.mjs",
     "test:madrid-eval-v03": "node --test tests/madrid-evidence-eval-v03.test.mjs",
     "studio": "node studio/server.mjs",
-    "test:studio": "node --test tests/studio-evidence-view.test.mjs tests/studio-server.test.mjs",
+    "test:studio": "node --test tests/studio-evidence-view.test.mjs tests/studio-server.test.mjs tests/studio-compat.test.mjs tests/studio-export.test.mjs",
     "test:studio-browser": "node scripts/studio-browser-check.mjs",
-    "test:studio-question": "node --test tests/studio-question.test.mjs",
-    "test:studio-question-browser": "node scripts/studio-question-browser-check.mjs"
+    "test:studio-question": "node --test tests/studio-question.test.mjs tests/studio-ambito-licences.test.mjs",
+    "test:studio-question-browser": "node scripts/studio-question-browser-check.mjs",
+    "test:studio-v03-browser": "node scripts/studio-v03-browser-check.mjs"
   },
   "devDependencies": {
     "ajv": "8.20.0",

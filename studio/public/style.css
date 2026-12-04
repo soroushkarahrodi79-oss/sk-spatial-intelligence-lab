@@ -242,3 +242,35 @@ details.window summary { padding: 6px 0; min-height: 32px; box-sizing: border-bo
   .summary:not(:has(li:nth-child(3))) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* ---- v0.3: compact reading, export, secondary details ---- */
+.export-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 14px; }
+.export-row .hint { margin: 0; flex: 1 1 260px; }
+.secondary { font: inherit; font-size: .88rem; padding: 7px 12px; border: 1px solid var(--accent); border-radius: 8px; background: var(--panel); color: var(--accent); cursor: pointer; font-weight: 600; }
+.secondary:disabled { opacity: .45; cursor: not-allowed; border-color: var(--line); color: var(--muted); }
+.reading { border-left-color: var(--accent); }
+.reading .group h3 { margin-top: 2px; }
+.reading .sub { margin: 8px 0 4px; font-size: .88rem; font-weight: 650; }
+.reading .sub .scope { display: block; font-weight: 400; }
+.reading .gloss { margin: 4px 0 6px; font-size: .84rem; padding: 6px 10px; border-radius: 7px; border: 1px dashed var(--line); background: var(--panel); }
+.reading .gloss strong { font-weight: 650; }
+details.secondary-group { margin-top: 12px; }
+details.secondary-group > summary { cursor: pointer; font-size: .78rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+details.secondary-group[open] > summary { margin-bottom: 6px; }
+.interp .steps { margin: 8px 0 0; padding-left: 20px; font-size: .85rem; }
+.interp .steps li { margin-bottom: 4px; }
+.insp-note { margin: 12px 18px 0; font-size: .82rem; color: var(--muted); }
+.insp-note code { font-family: var(--mono); font-size: .78rem; }
+.abstain-entry { margin: 0 0 10px; }
+
+/* compact reading: dense inline "label: value" pairs instead of item boxes */
+.kvs { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 2px 0 6px; }
+.kv { font-size: .82rem; line-height: 1.7; }
+.kv-label { color: var(--muted); }
+.kv-value { font-family: var(--mono); font-size: .8rem; overflow-wrap: anywhere; }
+.kv-value.v-null { color: var(--err); font-weight: 600; }
+.kv-value.v-long, .kv-value.v-text { font-family: inherit; font-size: .82rem; }
+.trace-sm { padding: 0 6px; font-size: .68rem; line-height: 1.5; }
+.lims { margin: 2px 0 8px; padding-left: 18px; font-size: .8rem; color: var(--ink); }
+.lims li { margin-bottom: 4px; overflow-wrap: anywhere; }
+.k-ABSTENTION.kv .kv-value { color: var(--abs); font-weight: 600; }
