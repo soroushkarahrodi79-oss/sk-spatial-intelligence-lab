@@ -31,5 +31,5 @@ Accepted by the owner (Soroush) on 2026-12-04 after CI of commit cb6ef5d passed,
 
 - Studio can be run against v0.5 runtimes only. A v0.6 server needs a deliberate change to `SUPPORTED_SERVER_RANGE`.
 - Studio now has an interface layer (gloss, reading) that is not Lens text. The export keeps it separate so a reader can discard it.
-- Not tested on the owner's Mac with the v0.5 runtime in this PR (Gate A was a read-only check only). Usage with real people is untested; see `docs/studio-v0.3-evaluacion-de-uso.es.md` for a proposal.
+- Tested on the owner's Mac on 2026-12-04 in an isolated clone (MCP 0.5.0 READY, pinned Lens 7dd6413 with 12/12 hashes, automated suites and browser checks passing; details in the PR #37 description). The visual check in the owner's own browser is still the owner's. Usage with real people is untested; see `docs/studio-v0.3-evaluacion-de-uso.es.md` for a proposal.
 - Nothing here validates the evidence itself.
