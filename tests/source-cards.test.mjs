@@ -271,3 +271,34 @@ test("command line: exit codes and output for the shipped cards, --release, --ca
     rmSync(copy, { recursive: true, force: true });
   }
 });
+
+test("a schema failure is never silent: whatever keyword Ajv uses, the card gets a problem and --release counts it", () => {
+  // Regression: duplicate hosts fail Ajv's uniqueItems, which the readable-error whitelist once dropped.
+  // The card then returned no problem, skipped every semantic check and passed --release.
+  const cases = {
+    "duplicate producer.officialHosts": (c) => { c.producer.officialHosts = [FIXTURE_HOST, FIXTURE_HOST]; },
+    "duplicate evidenceLinks": (c) => { c.evidenceLinks = ["EV-LAB-001", "EV-LAB-001"]; },
+  };
+  for (const [label, mutate] of Object.entries(cases)) {
+    const card = checkedCard();
+    mutate(card);
+    const { problems } = run([card], { release: true });
+    assert.ok(problems.length > 0, `${label}: must be reported`);
+    assert.match(problems.join("\n"), /duplicate|unique/i, label);
+  }
+
+  // The hole let an otherwise forbidden card through unnoticed: a pending skeleton with a duplicated host
+  // must fail --release, and a card with a hostile checked statement must not pass because of it.
+  const skeleton = { ...checkedCard(), id: "skeleton" };
+  skeleton.officialTitle = { status: "pending", text: "[X]", pendingReason: "not read at its official source yet" };
+  skeleton.producer.officialHosts = [FIXTURE_HOST, FIXTURE_HOST];
+  assert.ok(run([skeleton], { release: true }).problems.length > 0, "a malformed skeleton cannot pass --release");
+  assert.ok(run([skeleton]).problems.length > 0, "nor the default check");
+
+  // Property: for any error list, describeSchemaErrors returns at least one message, even for a keyword
+  // this code has never heard of.
+  for (const keyword of ["uniqueItems", "minimum", "format", "contains", "someFutureKeyword"]) {
+    const messages = describeSchemaErrors([{ keyword, instancePath: "/x", message: "m", params: {} }]);
+    assert.ok(messages.length > 0, `${keyword} must not be dropped`);
+  }
+});

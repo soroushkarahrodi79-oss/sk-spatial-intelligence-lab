@@ -104,7 +104,11 @@ export function describeSchemaErrors(errors) {
     return `${umbrella.instancePath || "/"}: matches neither the checked form (https url + consultedOn) nor the pending form ([X] + pendingReason). Some reasons: ${inside.slice(0, 4).join("; ")}`;
   });
   const covered = (e) => umbrellas.some((u) => e.instancePath.startsWith(u.instancePath));
-  for (const error of errors) if (error.keyword !== "oneOf" && DETAIL.has(error.keyword) && !covered(error)) messages.push(detail(error));
+  // Fail closed: the keyword whitelist only trims the reasons listed under a oneOf. An error outside any
+  // oneOf is always reported, whatever its keyword (e.g. uniqueItems), so a card that fails the schema can
+  // never come back with no message and slip past the semantic checks and --release.
+  for (const error of errors) if (error.keyword !== "oneOf" && !covered(error)) messages.push(detail(error));
+  if (messages.length === 0 && errors.length > 0) return [...new Set(errors.map(detail))];
   return [...new Set(messages)];
 }
 
