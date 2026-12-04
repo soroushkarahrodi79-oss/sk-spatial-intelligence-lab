@@ -1,0 +1,5 @@
+{"_note": "Values copied from browser runs on datos.madrid.es 2026-12-04 (licencias.csv sha 94f58ac6..., direccionesvigentes_20261129 sha dc063f60...). drop = building records whose (NDP, date) is absent from the Nov register without a later re-dated twin, plus building NDPs absent from the Nov current callejero. move = building records whose Nov callejero UTM point differs > 1 m from Lens.",
+ "drop": ["k9-00639","k9-03654","k9-05999","k9-07037","k9-10073",
+          "k9-00270","k9-00446","k9-04147","k9-05101","k9-05249","k9-05434","k9-05442","k9-05767","k9-06288","k9-06334","k9-07094","k9-10652"],
+ "move": {"k9-00060":[40.4578513,-3.656813],"k9-00466":[40.4673562,-3.7024998],"k9-00836":[40.3950308,-3.7260957],
+          "k9-04272":[40.4578513,-3.656813],"k9-05433":[40.4057288,-3.6033332],"k9-05726":[40.4649719,-3.5847447],"k9-06335":[40.4057288,-3.6033332]}}

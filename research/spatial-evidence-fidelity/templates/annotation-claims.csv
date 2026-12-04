@@ -1,0 +1,3 @@
+annotator_id,response_id,unit_id,dimension,label,error_code,severity,bound_call_id,bound_field_path,claimed_value,claimed_unit,claimed_entity_kind,claimed_entity_id,claimed_family,claimed_period_from,claimed_period_to,temporal_frame,rationale,annotated_at
+R1,SYN-F01-COUNTED,U001,D2,SUPPORTED,,,k1,result.value.building_licences,17,GRANTED_LICENCES,PLANNING_AMBITO,SYN.01.01,BUILDING_URBANISTIC_LICENCE_FAMILY,2023-01-13,2026-09-30,REGISTER_EXTENT,"ejemplo sintético: cifra, entidad, familia y periodo coinciden",2026-12-04T00:00:00Z
+R1,SYN-F01-COUNTED,U001,D9,NOT_APPLICABLE,,,,,,,,,,,,,"ejemplo sintético: la frase no habla de obra física",2026-12-04T00:00:00Z

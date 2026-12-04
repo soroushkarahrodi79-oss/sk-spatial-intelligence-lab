@@ -1,0 +1,161 @@
+{
+ "records": 5812,
+ "multi_hits": 0,
+ "groups": {
+  "outside_all_ambitos": 4532,
+  "inside_not_published_ambito": 341,
+  "inside_published_ambito": 939
+ },
+ "lens_groups": {
+  "resolved_building_licences": 5812,
+  "inside_published_ambito": 939,
+  "inside_not_published_ambito": 341,
+  "outside_all_ambitos": 4532,
+  "unresolved_geolocation": 126,
+  "inside_published_ambito_within_10m_of_boundary": 125
+ },
+ "codes_with_entry_lens": 233,
+ "codes_with_entry_mine": 233,
+ "entry_diffs": [],
+ "n_entry_diffs": 0,
+ "inward_within_m": {
+  "5": 66,
+  "10": 125,
+  "25": 311
+ },
+ "outward_published_pairs_within_m": {
+  "10": 189,
+  "25": 471,
+  "5": 75
+ },
+ "zero_ambitos": 433,
+ "zero_ambitos_with_outside_point_within_m": {
+  "25": 112,
+  "10": 51,
+  "5": 16
+ },
+ "zero_ambito_points_within_10m": [
+  [
+   "AOE.00.09",
+   1
+  ],
+  [
+   "APE.01.01",
+   2
+  ],
+  [
+   "APE.01.03/M",
+   10
+  ],
+  [
+   "APE.01.05/M",
+   2
+  ],
+  [
+   "APE.01.07/M",
+   1
+  ],
+  [
+   "APE.02.23",
+   1
+  ],
+  [
+   "APE.03.06",
+   1
+  ],
+  [
+   "APE.04.04",
+   1
+  ],
+  [
+   "APE.05.28",
+   3
+  ],
+  [
+   "APE.05.29",
+   1
+  ],
+  [
+   "APE.06.01",
+   1
+  ],
+  [
+   "APE.06.05",
+   2
+  ],
+  [
+   "APE.06.06",
+   1
+  ],
+  [
+   "APE.06.07",
+   2
+  ],
+  [
+   "APE.10.15",
+   1
+  ],
+  [
+   "APE.10.23-RP",
+   5
+  ],
+  [
+   "APE.11.03",
+   1
+  ],
+  [
+   "APE.15.10",
+   1
+  ],
+  [
+   "APE.15.14",
+   1
+  ],
+  [
+   "APE.19.04",
+   1
+  ],
+  [
+   "API.02.14",
+   7
+  ],
+  [
+   "API.05.08",
+   1
+  ],
+  [
+   "API.06.12",
+   1
+  ],
+  [
+   "API.08.08",
+   1
+  ],
+  [
+   "API.08.12",
+   1
+  ],
+  [
+   "API.09.08",
+   1
+  ],
+  [
+   "API.09.20",
+   1
+  ],
+  [
+   "API.10.11",
+   2
+  ],
+  [
+   "API.10.13",
+   1
+  ],
+  [
+   "API.11.01",
+   1
+  ]
+ ],
+ "published": 666,
+ "ambitos": 724
+}

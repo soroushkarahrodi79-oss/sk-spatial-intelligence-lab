@@ -1,0 +1,2 @@
+annotator_id,response_id,segment_id,span_start,span_end,span_text,claim_type,notes
+R1,SYN-F01-COUNTED,R1-s1,0,152,"El ámbito SYN.01.01 tiene 17 licencias urbanísticas de obra concedidas con dirección localizada en el registro (firmadas entre 2023-01-13 y 2026-09-30).",COUNT,ejemplo sintético
