@@ -39,8 +39,10 @@ node --test research/visual-intelligence/test/*.test.mjs
 
 Las escenas sintéticas cubren espacio abierto, calle recta, intersección, calle sin salida, plaza, observador junto a fachada, cambio de orientación, rotación, sector que cruza el norte, geometría inválida, cobertura censurada, determinismo y convención de azimut. Una GeoPackage sintética pequeña comprueba el lector incorporado. La prueba de concordancia con los nueve anclajes reales forma parte de `run-diagnostics.mjs` y requiere el GeoPackage original fijado por hash, fuera de este repositorio.
 
+El workflow CI existente del laboratorio ejecuta estas pruebas en cada pull request. Para comparar con un objetivo topografiado usa `lineOfSightToTarget()`; esta calcula una intersección directa al azimut arbitrario entre sus coordenadas y no toma la firma de un grado ni su interpolación como referencia exacta. La cobertura censurada se devuelve como estado no concluyente y métricas nulas.
+
 ## Interpretación
 
 Los nueve anclajes son casos de diagnóstico de una fase exploratoria previa. No son una validación independiente ni una muestra representativa. El barrido de orientaciones es una prueba de sensibilidad controlada, no una dirección corporal observada. Las huellas no incluyen árboles, vehículos aparcados, mobiliario urbano, objetos temporales ni otros bloqueadores visuales. La extensión rectangular declarada no demuestra cobertura completa. Los resultados emiten estos límites mediante estados explícitos.
 
-El protocolo de campo independiente está en [`FIELD_FORM.md`](FIELD_FORM.md); el dictamen de P1 está en [`P1_DECISION.md`](P1_DECISION.md). Las observaciones de campo deben recogerse por separado y nunca inferirse de las salidas del modelo.
+El formulario de campo independiente está en [`FIELD_FORM.md`](FIELD_FORM.md); la propuesta de campaña exploratoria de 12 estaciones y 96 pares está en [`P2_FIELD_CAMPAIGN.md`](P2_FIELD_CAMPAIGN.md); el dictamen de P1 está en [`P1_DECISION.md`](P1_DECISION.md). La propuesta no contiene coordenadas ni observaciones. Cualquier dato de campo debe recogerse por separado y nunca inferirse de las salidas del modelo.

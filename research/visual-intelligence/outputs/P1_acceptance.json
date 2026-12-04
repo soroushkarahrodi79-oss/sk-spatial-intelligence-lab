@@ -6,8 +6,8 @@
   "syntheticAndReaderTests": {
     "command": "node --test research/visual-intelligence/test/*.test.mjs",
     "runtime": "Node.js v26.13.1",
-    "tests": 14,
-    "passed": 14,
+    "tests": 17,
+    "passed": 17,
     "failed": 0,
     "dependencyInstallations": 0,
     "coveredCases": [
@@ -22,6 +22,9 @@
       "sector crossing 0 degrees",
       "aperture normalization",
       "declared-extent censoring and bounds",
+      "direct arbitrary-azimuth target intersection without signature interpolation",
+      "thin obstacle between integer radial bearings",
+      "censored and obstacle-boundary target states remain indeterminate",
       "invalid self-intersecting geometry state",
       "determinism and grid-bearing conventions",
       "read-only 2D EPSG:25830 GeoPackage parser"
@@ -73,6 +76,14 @@
   },
   "independentFieldObservations": 0,
   "fieldProtocol": "FIELD_FORM.md",
+  "fieldCampaignProposal": {
+    "path": "P2_FIELD_CAMPAIGN.md",
+    "stationsProposed": 12,
+    "targetsPerStation": 8,
+    "stationTargetPairs": 96,
+    "observationsCollected": 0,
+    "status": "proposal only; no coordinates or field results are asserted"
+  },
   "decision": {
     "step0": "MIXED (preserved; not rerun)",
     "representedLinks": 106,

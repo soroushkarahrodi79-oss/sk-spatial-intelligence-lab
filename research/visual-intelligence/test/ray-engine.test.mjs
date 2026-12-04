@@ -6,6 +6,8 @@ import {
   extractSector,
   globalMetrics,
   headingFromTo,
+  lineOfSightToTarget,
+  raycastAtAzimuth,
 } from "../src/ray-engine.mjs";
 import { extent, polygon, syntheticScenarios } from "./scenarios.mjs";
 
@@ -98,12 +100,73 @@ test("sector crossing north wraps from 340 to 20 degrees and stays normalized", 
 
 test("declared extent clips rays and prevents a false open-space aperture", () => {
   const result = signature([], { coverageExtent: [-20, -20, 20, 20] });
+  assert.equal(result.status, "PARTIAL");
   assert.equal(result.coverageState, "RANGE_CROSSES_DECLARED_BOUNDARY");
   assert.equal(result.uncertaintyState, "EDGE_CENSORED");
   assert.equal(result.censoredRayCount, 360);
   const sector = extractSector(result, { centerBearingDeg: 0, widthDeg: 90 });
   assert.equal(sector.status, "COVERAGE_CENSORED");
   assert.equal(sector.aperture, null);
+  assert.equal(sector.visibleAreaM2, null);
+  assert.equal(sector.meanDepthM, null);
+  assert.equal(sector.medianDepthM, null);
+  assert.equal(sector.minDepthM, null);
+  assert.equal(sector.maxDepthM, null);
+  const global = globalMetrics(result);
+  assert.equal(global.status, "COVERAGE_CENSORED");
+  assert.equal(global.aperture, null);
+  assert.equal(global.meanDepthM, null);
+  assert.equal(global.meanRayLengthM, null);
+  assert.equal(global.visibleAreaM2, null);
+  const profile = directionalProfile(result, 0, 90);
+  assert.ok(Object.values(profile.sectors).every((item) => item.status === "COVERAGE_CENSORED" && item.aperture === null));
+});
+
+test("direct arbitrary-azimuth ray detects a thin obstacle between integer signature bearings", () => {
+  const azimuthDeg = 45.5;
+  const obstacleRadiusM = 50;
+  const theta = azimuthDeg * Math.PI / 180;
+  const x = obstacleRadiusM * Math.sin(theta);
+  const y = obstacleRadiusM * Math.cos(theta);
+  const obstacle = polygon(x - 0.05, y - 0.05, x + 0.05, y + 0.05);
+  const result = signature([obstacle]);
+
+  assert.equal(result.rayStatus[45], "RANGE_LIMIT");
+  assert.equal(result.rayStatus[46], "RANGE_LIMIT");
+  const interpolatedReference = (result.depthsM[45] + result.depthsM[46]) / 2;
+  assert.equal(interpolatedReference, 100);
+
+  const direct = raycastAtAzimuth({ obstacles: [obstacle], origin, azimuthDeg, rangeM, coverageExtent: extent });
+  assert.equal(direct.status, "OK");
+  assert.equal(direct.rayState, "OBSTACLE_HIT");
+  assert.match(direct.method, /no 360-bin interpolation/);
+  assert.ok(direct.distanceM > 49.8 && direct.distanceM < 50);
+
+  const target = [100 * Math.sin(theta), 100 * Math.cos(theta)];
+  const lineOfSight = lineOfSightToTarget({ obstacles: [obstacle], origin, target, coverageExtent: extent });
+  assert.equal(lineOfSight.status, "BLOCKED_IN_SUPPLIED_GEOMETRY");
+  assert.equal(lineOfSight.modelVisibility, false);
+  almost(lineOfSight.targetBearingDeg, azimuthDeg, 1e-10);
+});
+
+test("target query reports coverage-censored visibility as unknown", () => {
+  const result = lineOfSightToTarget({
+    obstacles: [],
+    origin,
+    target: [0, 40],
+    coverageExtent: [-25, -25, 25, 25],
+  });
+  assert.equal(result.status, "COVERAGE_CENSORED");
+  assert.equal(result.modelVisibility, null);
+  assert.equal(result.ray.rayState, "EDGE_CENSORED");
+  assert.match(result.ray.distanceMeaning, /not a complete visibility depth/);
+});
+
+test("target on a supplied obstacle boundary is indeterminate within tolerance", () => {
+  const facade = polygon(-1, 10, 1, 20);
+  const result = lineOfSightToTarget({ obstacles: [facade], origin, target: [0, 10], coverageExtent: extent });
+  assert.equal(result.status, "TARGET_AT_OBSTACLE_BOUNDARY");
+  assert.equal(result.modelVisibility, null);
 });
 
 test("invalid self-intersecting geometry returns a state instead of fabricated metrics", () => {
@@ -119,6 +182,7 @@ test("invalid self-intersecting geometry returns a state instead of fabricated m
 
 test("origin outside declared extent is explicitly unknown and sector metrics are withheld", () => {
   const result = buildRadialSignature({ obstacles: [], origin: [250, 250], rangeM, coverageExtent: extent });
+  assert.equal(result.status, "PARTIAL");
   assert.equal(result.coverageState, "ORIGIN_OUTSIDE_DECLARED_BOUNDS");
   assert.equal(result.censoredRayCount, 360);
   assert.equal(globalMetrics(result).aperture, null);

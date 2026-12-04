@@ -152,6 +152,61 @@ function rayExitDistance(extent, origin, direction) {
   return Math.max(0, Math.min(...candidates.filter((distance) => distance >= -EPS)));
 }
 
+function prepareGeometry(obstacles, origin, rangeM) {
+  const [ox, oy] = origin;
+  const features = collectFeatures(obstacles);
+  if (!features) throw new TypeError("obstacles must be GeoJSON Polygon, MultiPolygon, Feature, FeatureCollection, or an array of geometries.");
+  const localPolygons = [];
+  const segments = [];
+  const geometryErrors = [];
+  for (let featureIndex = 0; featureIndex < features.length; featureIndex += 1) {
+    const polygons = geometryPolygons(features[featureIndex]);
+    if (!polygons) {
+      geometryErrors.push({ featureIndex, reason: "unsupported_geometry_type" });
+      continue;
+    }
+    const bbox = boundsOf(polygons);
+    if (!bbox || bbox.some((value) => !Number.isFinite(value))) {
+      geometryErrors.push({ featureIndex, reason: "empty_or_non_finite_geometry" });
+      continue;
+    }
+    if (bbox[0] > ox + rangeM + 1 || bbox[2] < ox - rangeM - 1 || bbox[1] > oy + rangeM + 1 || bbox[3] < oy - rangeM - 1) continue;
+    for (const polygon of polygons) {
+      if (!Array.isArray(polygon) || polygon.length === 0) {
+        geometryErrors.push({ featureIndex, reason: "polygon_has_no_rings" });
+        continue;
+      }
+      const localRings = polygon.map((ring) => ring.map(([x, y]) => [x - ox, y - oy]));
+      for (let ringIndex = 0; ringIndex < localRings.length; ringIndex += 1) {
+        const reason = validateRing(localRings[ringIndex]);
+        if (reason) geometryErrors.push({ featureIndex, ringIndex, reason });
+      }
+      localPolygons.push(localRings);
+      for (const ring of localRings) {
+        for (let i = 0; i < ring.length - 1; i += 1) {
+          const a = ring[i];
+          const b = ring[i + 1];
+          if (segmentDistanceFromOrigin(a, b) <= rangeM + 1) segments.push([a, b]);
+        }
+      }
+    }
+  }
+  return {
+    segments,
+    geometryErrors,
+    originBlocked: localPolygons.some((polygon) => pointInPolygon([0, 0], polygon) >= 0),
+  };
+}
+
+function declaredCoverageState(coverageExtent, origin, rangeM) {
+  if (!coverageExtent) return "EXTENT_UNDECLARED";
+  const [minX, minY, maxX, maxY] = coverageExtent;
+  const [x, y] = origin;
+  if (x < minX || x > maxX || y < minY || y > maxY) return "ORIGIN_OUTSIDE_DECLARED_BOUNDS";
+  if (x - rangeM < minX || x + rangeM > maxX || y - rangeM < minY || y + rangeM > maxY) return "RANGE_CROSSES_DECLARED_BOUNDARY";
+  return "WITHIN_DECLARED_BOUNDS";
+}
+
 function sectorSamples(signature, centerBearingDeg, widthDeg) {
   const start = centerBearingDeg - widthDeg / 2;
   const end = centerBearingDeg + widthDeg / 2;
@@ -170,7 +225,7 @@ function sectorSamples(signature, centerBearingDeg, widthDeg) {
 }
 
 export function extractSector(signature, { centerBearingDeg, widthDeg, id = "sector" }) {
-  if (!signature || signature.status !== "OK") {
+  if (!signature || !["OK", "PARTIAL"].includes(signature.status)) {
     return { id, status: "SIGNATURE_UNAVAILABLE", aperture: null, visibleAreaM2: null, meanDepthM: null };
   }
   if (!Number.isFinite(centerBearingDeg) || !Number.isFinite(widthDeg) || widthDeg <= 0 || widthDeg > 360) {
@@ -208,9 +263,9 @@ export function extractSector(signature, { centerBearingDeg, widthDeg, id = "sec
     sampleCount: samples.length,
     censoredIntervals,
     meanDepthM: censored ? null : depthIntegralM / (widthDeg * DEG),
-    medianDepthM,
-    minDepthM: Math.min(...sortedDepths),
-    maxDepthM: Math.max(...sortedDepths),
+    medianDepthM: censored ? null : medianDepthM,
+    minDepthM: censored ? null : Math.min(...sortedDepths),
+    maxDepthM: censored ? null : Math.max(...sortedDepths),
     visibleAreaM2: censored ? null : areaM2,
     aperture,
   };
@@ -261,44 +316,9 @@ export function buildRadialSignature({ obstacles, origin, rangeM, coverageExtent
     || !coverageExtent.every(Number.isFinite) || coverageExtent[0] >= coverageExtent[2] || coverageExtent[1] >= coverageExtent[3])) {
     throw new TypeError("coverageExtent must be [minX, minY, maxX, maxY] or null.");
   }
-  const features = collectFeatures(obstacles);
-  if (!features) throw new TypeError("obstacles must be GeoJSON Polygon, MultiPolygon, Feature, FeatureCollection, or an array of geometries.");
   const [ox, oy] = origin;
-  const localPolygons = [];
-  const segments = [];
-  const geometryErrors = [];
-  for (let featureIndex = 0; featureIndex < features.length; featureIndex += 1) {
-    const polygons = geometryPolygons(features[featureIndex]);
-    if (!polygons) {
-      geometryErrors.push({ featureIndex, reason: "unsupported_geometry_type" });
-      continue;
-    }
-    const bbox = boundsOf(polygons);
-    if (!bbox || bbox.some((value) => !Number.isFinite(value))) {
-      geometryErrors.push({ featureIndex, reason: "empty_or_non_finite_geometry" });
-      continue;
-    }
-    if (bbox[0] > ox + rangeM + 1 || bbox[2] < ox - rangeM - 1 || bbox[1] > oy + rangeM + 1 || bbox[3] < oy - rangeM - 1) continue;
-    for (const polygon of polygons) {
-      if (!Array.isArray(polygon) || polygon.length === 0) {
-        geometryErrors.push({ featureIndex, reason: "polygon_has_no_rings" });
-        continue;
-      }
-      const localRings = polygon.map((ring) => ring.map(([x, y]) => [x - ox, y - oy]));
-      for (let ringIndex = 0; ringIndex < localRings.length; ringIndex += 1) {
-        const reason = validateRing(localRings[ringIndex]);
-        if (reason) geometryErrors.push({ featureIndex, ringIndex, reason });
-      }
-      localPolygons.push(localRings);
-      for (const ring of localRings) {
-        for (let i = 0; i < ring.length - 1; i += 1) {
-          const a = ring[i];
-          const b = ring[i + 1];
-          if (segmentDistanceFromOrigin(a, b) <= rangeM + 1) segments.push([a, b]);
-        }
-      }
-    }
-  }
+  const prepared = prepareGeometry(obstacles, origin, rangeM);
+  const { segments, geometryErrors } = prepared;
   if (geometryErrors.length) {
     return {
       status: "INVALID_GEOMETRY",
@@ -312,7 +332,7 @@ export function buildRadialSignature({ obstacles, origin, rangeM, coverageExtent
       rayStatus: null,
     };
   }
-  if (localPolygons.some((polygon) => pointInPolygon([0, 0], polygon) >= 0)) {
+  if (prepared.originBlocked) {
     return {
       status: "ORIGIN_BLOCKED",
       geometryState: "VALID_LOCAL_RING_STRUCTURE",
@@ -325,13 +345,7 @@ export function buildRadialSignature({ obstacles, origin, rangeM, coverageExtent
     };
   }
 
-  let coverageState = "EXTENT_UNDECLARED";
-  if (coverageExtent) {
-    const [minX, minY, maxX, maxY] = coverageExtent;
-    if (ox < minX || ox > maxX || oy < minY || oy > maxY) coverageState = "ORIGIN_OUTSIDE_DECLARED_BOUNDS";
-    else if (ox - rangeM < minX || ox + rangeM > maxX || oy - rangeM < minY || oy + rangeM > maxY) coverageState = "RANGE_CROSSES_DECLARED_BOUNDARY";
-    else coverageState = "WITHIN_DECLARED_BOUNDS";
-  }
+  const coverageState = declaredCoverageState(coverageExtent, origin, rangeM);
   const depthsM = [];
   const rayStatus = [];
   for (let index = 0; index < DIRECTION_COUNT; index += 1) {
@@ -347,7 +361,7 @@ export function buildRadialSignature({ obstacles, origin, rangeM, coverageExtent
   }
   const censoredRayCount = rayStatus.filter((state) => state === "EDGE_CENSORED").length;
   return {
-    status: "OK",
+    status: censoredRayCount ? "PARTIAL" : "OK",
     engineVersion: ENGINE_VERSION,
     geometryState: "VALID_LOCAL_RING_STRUCTURE",
     coverageState,
@@ -363,9 +377,85 @@ export function buildRadialSignature({ obstacles, origin, rangeM, coverageExtent
   };
 }
 
+export function raycastAtAzimuth({ obstacles, origin, azimuthDeg, rangeM, coverageExtent = null }) {
+  if (!Array.isArray(origin) || origin.length < 2 || !origin.slice(0, 2).every(Number.isFinite)) {
+    throw new TypeError("origin must be [x, y] in EPSG:25830 metres.");
+  }
+  if (!Number.isFinite(azimuthDeg)) throw new TypeError("azimuthDeg must be finite.");
+  if (!Number.isFinite(rangeM) || rangeM <= 0) throw new RangeError("rangeM must be positive.");
+  if (coverageExtent !== null && (!Array.isArray(coverageExtent) || coverageExtent.length !== 4
+    || !coverageExtent.every(Number.isFinite) || coverageExtent[0] >= coverageExtent[2] || coverageExtent[1] >= coverageExtent[3])) {
+    throw new TypeError("coverageExtent must be [minX, minY, maxX, maxY] or null.");
+  }
+  const prepared = prepareGeometry(obstacles, origin, rangeM);
+  const base = {
+    engineVersion: ENGINE_VERSION,
+    origin: [origin[0], origin[1]],
+    azimuthDeg: normalizeBearing(azimuthDeg),
+    rangeM,
+    distanceUnit: "metre",
+    method: "direct ray-segment intersection at requested azimuth; no 360-bin interpolation",
+    geometryState: prepared.geometryErrors.length ? "INVALID_LOCAL_GEOMETRY" : "VALID_LOCAL_RING_STRUCTURE",
+    coverageState: declaredCoverageState(coverageExtent, origin, rangeM),
+  };
+  if (prepared.geometryErrors.length) {
+    return { ...base, status: "INVALID_GEOMETRY", rayState: "UNAVAILABLE", distanceM: null, errors: prepared.geometryErrors.slice(0, 20) };
+  }
+  if (prepared.originBlocked) {
+    return { ...base, status: "ORIGIN_BLOCKED", rayState: "UNAVAILABLE", distanceM: null };
+  }
+  const theta = normalizeBearing(azimuthDeg) * DEG;
+  const direction = [Math.sin(theta), Math.cos(theta)];
+  const exitDistance = coverageExtent ? rayExitDistance(coverageExtent, origin, direction) : rangeM;
+  const allowedRange = Math.min(rangeM, exitDistance);
+  const distanceM = castRay(prepared.segments, azimuthDeg, allowedRange);
+  const obstacleHit = distanceM < allowedRange - 1e-8;
+  const edgeCensored = !obstacleHit && allowedRange < rangeM - 1e-8;
+  return {
+    ...base,
+    status: edgeCensored ? "COVERAGE_CENSORED" : "OK",
+    rayState: obstacleHit ? "OBSTACLE_HIT" : (edgeCensored ? "EDGE_CENSORED" : "RANGE_LIMIT"),
+    distanceM,
+    distanceMeaning: edgeCensored ? "distance_to_declared_extent; not a complete visibility depth" : "first obstacle distance or requested range cap",
+    uncertaintyState: edgeCensored ? "EDGE_CENSORED" : "SOURCE_COMPLETENESS_UNVERIFIED",
+    uncertaintyNote: "Direct intersection is exact for supplied geometry at this azimuth; source completeness and omitted street-level objects remain unverified.",
+  };
+}
+
+export function lineOfSightToTarget({ obstacles, origin, target, coverageExtent = null, targetToleranceM = 0.01 }) {
+  if (!Array.isArray(origin) || origin.length < 2 || !origin.slice(0, 2).every(Number.isFinite)) {
+    throw new TypeError("origin must be [x, y] in EPSG:25830 metres.");
+  }
+  if (!Array.isArray(target) || target.length < 2 || !target.slice(0, 2).every(Number.isFinite)) {
+    throw new TypeError("target must be [x, y] in EPSG:25830 metres.");
+  }
+  if (!Number.isFinite(targetToleranceM) || targetToleranceM < 0) throw new RangeError("targetToleranceM must be non-negative.");
+  const targetDistanceM = Math.hypot(target[0] - origin[0], target[1] - origin[1]);
+  const targetBearingDeg = headingFromTo(origin, target);
+  const ray = raycastAtAzimuth({
+    obstacles,
+    origin,
+    azimuthDeg: targetBearingDeg,
+    rangeM: targetDistanceM + Math.max(targetToleranceM, 1e-8),
+    coverageExtent,
+  });
+  if (ray.status !== "OK") {
+    return { status: ray.status, modelVisibility: null, targetBearingDeg, targetDistanceM, ray };
+  }
+  if (ray.rayState === "OBSTACLE_HIT" && ray.distanceM < targetDistanceM - targetToleranceM) {
+    return { status: "BLOCKED_IN_SUPPLIED_GEOMETRY", modelVisibility: false, targetBearingDeg, targetDistanceM, ray };
+  }
+  if (ray.rayState === "OBSTACLE_HIT" && Math.abs(ray.distanceM - targetDistanceM) <= targetToleranceM) {
+    return { status: "TARGET_AT_OBSTACLE_BOUNDARY", modelVisibility: null, targetBearingDeg, targetDistanceM, ray };
+  }
+  return { status: "VISIBLE_IN_SUPPLIED_GEOMETRY", modelVisibility: true, targetBearingDeg, targetDistanceM, ray };
+}
+
 export function globalMetrics(signature) {
   const sector = extractSector(signature, { centerBearingDeg: 180, widthDeg: 360, id: "omnidirectional" });
-  if (sector.status !== "AVAILABLE") return { status: sector.status, meanDepthM: null, aperture: null, visibleAreaM2: null };
+  if (sector.status !== "AVAILABLE") {
+    return { status: sector.status, meanDepthM: null, meanRayLengthM: null, aperture: null, visibleAreaM2: null };
+  }
   return {
     status: "AVAILABLE",
     meanDepthM: sector.meanDepthM,
