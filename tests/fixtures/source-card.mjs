@@ -23,7 +23,7 @@ export const checkedCard = () => ({
   },
   methodBreaks: {
     review: { status: "checked", outcome: "breaks-documented", ...consulted() },
-    items: [{ id: "brk-01", status: "checked", date: "2024-05-01", description: text(), documentedEffect: { kind: "not-documented" }, ...consulted() }],
+    items: [{ id: "brk-01", status: "checked", date: "2024-05-01", dateKind: "effective", description: text(), documentedEffect: { kind: "not-documented" }, ...consulted() }],
   },
   license: { status: "checked", name: text(), reuseConditions: text(), ...consulted() },
   claimCeiling: { level: "descriptive", basis: "default-v0.1", causalInference: "not-supported" },

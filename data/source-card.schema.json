@@ -60,8 +60,8 @@
     "pendingReason": { "type": "string", "minLength": 15, "maxLength": 700 },
 
     "unitClass": {
-      "description": "Provisional v0.1 taxonomy of what a source counts, used only by the comparator. It classifies what the producer declares; it is revisable once the first cards are filled from official excerpts. person-arrivals: persons arriving at a destination or border. overnight-stays: nights spent in accommodation. establishment-activity: activity indicators of accommodation establishments (occupancy, rates). device-presence: mobile devices or persons present in an area. device-trips: mobile-derived origin-destination movements. site-visits: visits counted at a defined site.",
-      "enum": ["person-arrivals", "overnight-stays", "establishment-activity", "device-presence", "device-trips", "site-visits"]
+      "description": "Provisional v0.1 taxonomy of what a source counts, used only by the comparator. It classifies what the producer declares; it is revisable once the first cards are filled from official excerpts. person-arrivals: persons arriving at a destination or border. overnight-stays: nights spent in accommodation. establishment-activity: activity indicators of accommodation establishments (occupancy, rates). device-presence: mobile devices or persons present in an area, a broad category that does not say when they are present. overnight-presence: persons counted as staying overnight in an area, wherever they sleep; it is not nights in accommodation and not daytime presence. Sharing a device-based method does not make two classes the same construct. device-trips: mobile-derived origin-destination movements. site-visits: visits counted at a defined site.",
+      "enum": ["person-arrivals", "overnight-stays", "establishment-activity", "device-presence", "overnight-presence", "device-trips", "site-visits"]
     },
     "method": {
       "description": "Provisional v0.1 taxonomy of how the producer obtains the figures.",
@@ -137,7 +137,7 @@
           "properties": {
             "status": { "const": "checked" },
             "from": { "$ref": "#/$defs/month" },
-            "to": { "oneOf": [{ "$ref": "#/$defs/month" }, { "const": "ongoing" }] },
+            "to": { "oneOf": [{ "$ref": "#/$defs/month" }, { "const": "ongoing" }, { "const": "not-declared", "description": "The producer declares no end date. It does not mean continuous coverage or a series still being published." }] },
             "resolution": { "$ref": "#/$defs/resolution" },
             "url": { "$ref": "#/$defs/url" },
             "consultedOn": { "$ref": "#/$defs/date" }
@@ -187,16 +187,17 @@
     },
 
     "break": {
-      "description": "One methodological break. documentedEffect is what the producer documents; when it documents none, the kind is 'not-documented' and no estimate of ours is ever stored.",
+      "description": "One methodological break. documentedEffect is what the producer documents; when it documents none, the kind is 'not-documented' and no estimate of ours is ever stored. dateKind says what 'date' is: 'effective' is the date from which the change applies to the data; 'documentary-revision' is only the date of the producer's own document revision that records the change, and the date from which it applies to the data is then not declared. A documentary revision is never an effective date.",
       "oneOf": [
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["id", "status", "date", "description", "documentedEffect", "url", "consultedOn"],
+          "required": ["id", "status", "date", "dateKind", "description", "documentedEffect", "url", "consultedOn"],
           "properties": {
             "id": { "type": "string", "pattern": "^brk-\\d{2}$" },
             "status": { "const": "checked" },
             "date": { "$ref": "#/$defs/date" },
+            "dateKind": { "enum": ["effective", "documentary-revision"] },
             "description": { "$ref": "#/$defs/text" },
             "documentedEffect": {
               "oneOf": [
