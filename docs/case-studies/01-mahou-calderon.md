@@ -2,6 +2,8 @@
 
 *Estado: prototipo de investigación, no validado científicamente. Versión aprobada para publicación como demostrador técnico, 2026-11-12.*
 
+> **Nota de 2026-12-04 / Note of 2026-12-04.** Este caso se redactó sobre Madrid Evidence MCP v0.4 (cuatro herramientas, pin de 11 archivos, Lens `f67cd47`). La versión actual es v0.5.0 (cinco herramientas, pin de 12 archivos, Lens `7dd6413`); el texto y las cifras del caso no se han vuelto a calcular. / *This case study was written on Madrid Evidence MCP v0.4 (four tools, 11-file pin, Lens `f67cd47`). The current version is v0.5.0 (five tools, 12-file pin, Lens `7dd6413`); the case text and figures were not recomputed.*
+
 ## 1. Problema profesional
 
 Cuando un asistente de IA responde sobre planeamiento, la cita de la fuente suele perderse. Una fase administrativa se lee como obra ejecutada o una licencia concedida como edificio existente. Este caso examina un diseño que reduce ese riesgo: el modelo dispone de cuatro herramientas que devuelven evidencia con su procedencia, sus límites de interpretación y abstenciones explícitas.

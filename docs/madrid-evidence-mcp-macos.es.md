@@ -208,6 +208,7 @@ la anterior hasta comprobar la nueva: es tu vuelta atrás.
   evidencia, comprueba `rev-parse` y `status --porcelain` como arriba.
 - El servidor sigue anunciando `version: "0.1.0"` en el protocolo MCP; la versión real la da el commit
   de la carpeta.
+  *Nota de 2026-12-04: desde v0.5.0 (PR #31) el servidor anuncia `0.5.0`. Esta guía describe el runtime v0.4 (`23d165a`, Lens `f67cd47`); la comprobación operativa de v0.5.0 está en la [issue #27](https://github.com/soroushkarahrodi79-oss/sk-spatial-intelligence-lab/issues/27#issuecomment-7386841964).*
 
 ## 5. Comprobación en la sesión
 
