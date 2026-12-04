@@ -1,0 +1,101 @@
+{
+  "schema": "madrid-visual-intelligence.p1-acceptance.v1",
+  "runDate": "2026-12-04",
+  "canonicalBaseCommit": "473fbb93ccf48577731b9997c710b1463815d600",
+  "workingBranch": "codex/p1-directional-visual-engine",
+  "syntheticAndReaderTests": {
+    "command": "node --test research/visual-intelligence/test/*.test.mjs",
+    "runtime": "Node.js v26.13.1",
+    "tests": 17,
+    "passed": 17,
+    "failed": 0,
+    "dependencyInstallations": 0,
+    "coveredCases": [
+      "open space",
+      "straight street",
+      "intersection",
+      "dead end",
+      "plaza",
+      "observer near facade",
+      "orientation-only sector change",
+      "90-degree geometry rotation invariance",
+      "sector crossing 0 degrees",
+      "aperture normalization",
+      "declared-extent censoring and bounds",
+      "direct arbitrary-azimuth target intersection without signature interpolation",
+      "thin obstacle between integer radial bearings",
+      "censored and obstacle-boundary target states remain indeterminate",
+      "invalid self-intersecting geometry state",
+      "determinism and grid-bearing conventions",
+      "read-only 2D EPSG:25830 GeoPackage parser"
+    ]
+  },
+  "actual2aInputRun": {
+    "sourceCommit": "3764c6d61f867acc1dccf9dfa6e8fd45a52057f6",
+    "buildingInputSha256": "37c28d75ddee779831381787264f076a50021a257fa56f7b0d0b900b60147ea4",
+    "featureCount": 1307,
+    "gpkgContentsLastChange": "2026-11-06T21:31:03.146Z",
+    "gpkgTimestampInterpretation": "Container timestamp, not the source layer's update date.",
+    "anchorsProcessed": 9,
+    "rangeM": 100,
+    "raysPerAnchor": 360,
+    "coverage": "All nine 100 m range envelopes fall within the GeoPackage's declared rectangular extent; this does not prove completeness.",
+    "localRingState": "VALID_LOCAL_RING_STRUCTURE for all nine anchors",
+    "edgeCensoredRays": 0,
+    "original2aConformance": {
+      "referencePath": "step0/phase2a/isovist_metrics.csv",
+      "referenceSha256": "4515f6611711c3772cdc146a2ce1fdc8fbacb4331962fc3f5450f2d10f7460bb",
+      "anchorsPassing": 9,
+      "anchorsTested": 9,
+      "maxMeanRayDifferenceM": 0.0005,
+      "meanRayToleranceM": 0.00051,
+      "maxHorizonFractionDifference": 0.000044,
+      "horizonFractionTolerance": 0.000051,
+      "comparisonScope": "Published mean and horizon fraction only; no source vector of 360 individual depths. The 2A corner-augmented aperture is not compared with P1 radial aperture.",
+      "result": "PASS against published rounding"
+    },
+    "directionalSweep": {
+      "headingsPerAnchor": [0, 45, 90, 135, 180, 225, 270, 315],
+      "sectorWidthDeg": 90,
+      "frontApertureRangeAcrossAllAnchorHeadingPairs": [0.000318, 0.39307],
+      "interpretation": "Descriptive orientation-conditioned variation only; not predictive utility, field agreement, or pedestrian exposure validation."
+    }
+  },
+  "deterministicOutputHashes": {
+    "anchor-diagnostics.json": "ca48bd09d22c16061d10a33e099a7664d8322099dc68ad54fabe44f822717ec1",
+    "orientation-sequence-profile.csv": "632ee2312b2425dfa4c18fee9e00cd565e0c3b1ce5e9405372f07c894cae74e4",
+    "repeatRun": "Two consecutive runs with the same hash-pinned input produced byte-identical files."
+  },
+  "orderedGeometryProfile": {
+    "input": "inputs/orientation-sequence.json",
+    "poses": 5,
+    "sourceAnchors": ["cand-022", "cand-023", "cand-024", "cand-025", "cand-026"],
+    "totalEuclideanSpanM": 34.043,
+    "output": "outputs/orientation-sequence-profile.csv",
+    "interpretation": "Explicit ordered observer poses; not evidence of pedestrian route traversability."
+  },
+  "independentFieldObservations": 0,
+  "fieldProtocol": "FIELD_FORM.md",
+  "fieldCampaignProposal": {
+    "path": "P2_FIELD_CAMPAIGN.md",
+    "stationsProposed": 12,
+    "targetsPerStation": 8,
+    "stationTargetPairs": 96,
+    "observationsCollected": 0,
+    "status": "proposal only; no coordinates or field results are asserted"
+  },
+  "decision": {
+    "step0": "MIXED (preserved; not rerun)",
+    "representedLinks": 106,
+    "reported117Origin": "unverified",
+    "m3": "HOLD",
+    "fieldGeometryExercise": "GO limited to independent geometric observations under P1_DECISION.md preregistration conditions",
+    "walkabilityOrBehaviourClaim": false
+  },
+  "inputExclusions": [
+    "No EMT source or EMT-derived validation table read or copied.",
+    "No Step 0 run.",
+    "No municipal 3D geometry read or copied.",
+    "No raw building GeoPackage included in this package."
+  ]
+}
