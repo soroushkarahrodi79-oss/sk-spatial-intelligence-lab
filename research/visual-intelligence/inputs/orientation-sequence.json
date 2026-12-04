@@ -1,0 +1,14 @@
+{
+  "schema": "madrid-visual-intelligence.orientation-sequence.v1",
+  "id": "geometric-sequence-cand-022-to-cand-026",
+  "crs": "EPSG:25830",
+  "headingReference": "grid north clockwise, degrees",
+  "poses": [
+    { "sequenceIndex": 1, "anchorId": "cand-022", "x": 440526.392, "y": 4473410.221, "headingDeg": 0.0, "headingSource": "bearing to next listed point" },
+    { "sequenceIndex": 2, "anchorId": "cand-023", "x": 440526.392, "y": 4473420.721, "headingDeg": 1.909152, "headingSource": "bearing to next listed point" },
+    { "sequenceIndex": 3, "anchorId": "cand-024", "x": 440526.592, "y": 4473426.721, "headingDeg": 0.0, "headingSource": "bearing to next listed point" },
+    { "sequenceIndex": 4, "anchorId": "cand-025", "x": 440526.592, "y": 4473431.721, "headingDeg": 4.573921, "headingSource": "bearing to next listed point" },
+    { "sequenceIndex": 5, "anchorId": "cand-026", "x": 440527.592, "y": 4473444.221, "headingDeg": 4.573921, "headingSource": "bearing from previous listed point" }
+  ],
+  "interpretationLimit": "This is an ordered geometric sequence of observer poses, not evidence that the points form a legally or physically traversable pedestrian route."
+}

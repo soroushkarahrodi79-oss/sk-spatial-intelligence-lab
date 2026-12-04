@@ -1,0 +1,46 @@
+{
+  "schema": "madrid-visual-intelligence.lineage.v1",
+  "skSpatialIntelligenceLab": {
+    "canonicalBaseCommit": "473fbb93ccf48577731b9997c710b1463815d600",
+    "canonicalBaseDate": "2026-12-04T14:02:53+01:00",
+    "workingBranch": "codex/p1-directional-visual-engine",
+    "workingTreeIsolated": true,
+    "preexistingLocalCheckouts": "Clean when inspected; the Workspace checkout was 21 commits behind fetched origin/main before creating this isolated worktree. No existing branch or uncommitted changes were overwritten."
+  },
+  "step0": {
+    "repository": "soroushkarahrodi79-oss/mva-isovistas-research",
+    "commit": "3764c6d61f867acc1dccf9dfa6e8fd45a52057f6",
+    "verdict": "MIXED",
+    "representedLinks": 106,
+    "unverifiedReportedLinks": 117,
+    "resultsPath": "step0/step0_results.json",
+    "resultsSha256": "18f574055bfc82c76d8d81985680a76843301159533c934f31418b7fe0cd3f17",
+    "rulesSha256": "0fa7b5738a5ddda99942be9ae8ee89551f4068f6954d7f2648e36ff80642e9f3",
+    "planSha256": "93826c2241eb536e49d5e7350432250ebaaf64b102a7aa236a5e82f39f3c3d1f",
+    "runScriptSha256": "63aebdac6870015ec5a26d4a921a531a303e0dc53318bfa51c1620a54bcb0214",
+    "reproductionStatus": "Not rerun in P1. EMT layer terms remain unresolved; the frozen MIXED result is preserved."
+  },
+  "phase2a": {
+    "repository": "soroushkarahrodi79-oss/mva-isovistas-research",
+    "commit": "3764c6d61f867acc1dccf9dfa6e8fd45a52057f6",
+    "sourcePath": "step0/phase2a/isovist.py",
+    "sourceSha256": "90d79f7cfb8e2193a2d1206ccf33ca0acb02d13bdeb26fec91eb2df7bef0d1b0",
+    "buildingInputPath": "step0/phase2a/src/phase1b/phase1a_input/inputs/buildings_25830.gpkg",
+    "buildingInputSha256": "37c28d75ddee779831381787264f076a50021a257fa56f7b0d0b900b60147ea4",
+    "buildingLayer": "edificios_lavapies",
+    "buildingFeatureCount": 1307,
+    "observerValidationSha256": "3340358ef868c660728c4446e19e22b6415349425643dd1686bdf4e06e2809a9",
+    "observerValidationUse": "Not read or copied for P1. Anchor coordinates and published mean-ray values were extracted from the frozen 2A metrics output only.",
+    "referenceMetricsPath": "step0/phase2a/isovist_metrics.csv",
+    "referenceMetricsSha256": "4515f6611711c3772cdc146a2ce1fdc8fbacb4331962fc3f5450f2d10f7460bb",
+    "referenceMetricsBlobSha": "03cfbb25fb4f851858ef13b98dce29d6300ff908",
+    "referenceComparisonLimit": "The published table provides mean_ray_m and horizon_ray_frac, not the 360 depths by bearing. The original aperture uses a corner-augmented polygon and is not compared to P1's radial-signature aperture.",
+    "reproductionStatus": "The P0.1 computational reproduction remains the historical result. P1 independently reimplements the radial ray routine and checks the 360-ray mean and horizon fraction against the nine frozen 2A output rows."
+  },
+  "excludedInputs": {
+    "emtSha256": "3529b660a70f04504b541fdac67500059c942d8499e2945cba164df43f16dbd5",
+    "osmSha256": "5050b631e21e383c6946f48efe89048bc3e8ca5f76280ae7099edd8883fea9fe",
+    "orthophotos": "Not accessed or copied.",
+    "reason": "EMT reuse terms remain unresolved; Step 0 was not rerun."
+  }
+}
