@@ -74,7 +74,7 @@ La [matriz final bilingüe](mitms-formulations.md) separa las afirmaciones del p
 
 ## 6. Dictamen y bloqueos
 
-- **MITMS estudios básicos: MODIFY.** Base documental y geométrica suficiente para proponer campos al titular, pero hay huecos de archivos, límites distintos de Lens y efecto propio de pernoctaciones no documentado. Formulaciones aprobadas el 2026-12-04; pendientes de escribir en la ficha tras el cambio de esquema. Siguen bloqueados `coverage.temporal` (falta el extracto exacto de inicio y resolución) y `methodBreaks.review` (revisión no cerrada).
+- **MITMS estudios básicos: MODIFY.** Base documental y geométrica suficiente para proponer campos al titular, pero hay huecos de archivos, límites distintos de Lens y efecto propio de pernoctaciones no documentado. Formulaciones aprobadas el 2026-12-04; pendientes de escribir en la ficha tras el cambio de esquema. `coverage.temporal` se cerró el 2026-12-05 como cobertura declarada (ver [formulaciones, E6–E7](mitms-formulations.md)); sigue bloqueado `methodBreaks.review` (revisión no cerrada). La disponibilidad efectiva de este informe (§2) no pasa a la ficha.
 - **SIT Flujo de visitantes: HOLD.** Se conoce el alcance público general, pero faltan método, proveedor de datos efectivo, unidad, zonas, serie y licencia de reutilización concreta. La solicitud técnica ya está enviada; el siguiente paso depende de la respuesta de Madrid Destino.
 - **MITMS estudios completos: HOLD complementario.** No seleccionado para v0.1; no se traslada ningún campo de básicos.
 

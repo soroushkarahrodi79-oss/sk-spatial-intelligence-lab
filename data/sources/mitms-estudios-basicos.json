@@ -66,11 +66,12 @@
   ],
   "coverage": {
     "temporal": {
-      "status": "pending",
-      "from": "[X]",
-      "to": "[X]",
-      "resolution": "[X]",
-      "pendingReason": "El productor no declara fecha final (to: not-declared sería el valor), pero falta el extracto exacto de la metodología v3 (§1.2.1, p. 5 del PDF) con la fecha de inicio y la resolución diaria: la auditoría solo recoge que se anuncia inicio en 2022. No se infiere el mes de inicio de la lista de archivos."
+      "status": "checked",
+      "from": "2022-01",
+      "to": "not-declared",
+      "resolution": "day",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/ministerio/bigdata/a3_informe_metodologico_resumen_v3.pdf",
+      "consultedOn": "2026-12-05"
     },
     "spatial": {
       "status": "checked",
