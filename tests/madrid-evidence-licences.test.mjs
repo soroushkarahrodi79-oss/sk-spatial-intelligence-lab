@@ -21,12 +21,12 @@ const SERVER = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "mc
 const PIN = JSON.parse(readFileSync(new URL("../mcp/madrid-evidence/lens-pin.json", import.meta.url), "utf8"));
 const LICENCE_PIN = JSON.parse(readFileSync(new URL("../mcp/madrid-evidence/lens-pin-licences.json", import.meta.url), "utf8"));
 // v0.5: the pin the server actually reads (the two above are the historical pins of the sealed evaluations).
-const PIN_V05 = JSON.parse(readFileSync(new URL("../mcp/madrid-evidence/lens-pin-v0.5.json", import.meta.url), "utf8"));
+const PIN_V05 = JSON.parse(readFileSync(new URL("../mcp/madrid-evidence/lens-pin-v0.5.1.json", import.meta.url), "utf8"));
 const SOL = { lon: -3.7038, lat: 40.4168 };
 const FAMILIES = ["BUILDING_URBANISTIC_LICENCE_FAMILY", "ACTIVITY_LICENCE_FAMILY", "TEMPORARY_ACTIVITY_FAMILY"];
 
 test("MADRID_LENS_ROOT is set to the pinned Lens checkout", () => {
-  assert.ok(LENS_ROOT, "MADRID_LENS_ROOT is not set: this test needs a Lens checkout at the commit in mcp/madrid-evidence/lens-pin-v0.5.json");
+  assert.ok(LENS_ROOT, "MADRID_LENS_ROOT is not set: this test needs a Lens checkout at the commit in mcp/madrid-evidence/lens-pin-v0.5.1.json");
 });
 
 test("the additive licence pin names the same Lens commit and lens-pin.json lists no licence file", () => {

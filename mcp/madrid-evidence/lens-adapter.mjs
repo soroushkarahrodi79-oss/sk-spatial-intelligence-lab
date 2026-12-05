@@ -6,7 +6,7 @@
 // tests do, and (3) forwards registered shapes to `registry.query`. Lens's
 // result is returned verbatim, so nulls and abstentions are preserved.
 //
-// Only the files listed in lens-pin-v0.5.json are ever read. No client input is used
+// Only the files listed in lens-pin-v0.5.1.json are ever read. No client input is used
 // to build a path, a query string or code.
 //
 // Verified code is what runs: the pinned bytes are hashed once, written to a
@@ -25,7 +25,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 // v0.5: one pin file for everything the server reads. lens-pin.json (v0.1) and lens-pin-licences.json
 // (v0.3) stay byte-identical as the historical pins of the sealed evaluations and are not read here.
-export const PIN = JSON.parse(readFileSync(path.join(HERE, "lens-pin-v0.5.json"), "utf8"));
+export const PIN = JSON.parse(readFileSync(path.join(HERE, "lens-pin-v0.5.1.json"), "utf8"));
 // Register composition (v0.4): which licence `tipo` names occur under each family in the pinned
 // artifact. Metadata over all located records, deliberately not a function of the circle or the window. The
 // artifact holds only the located records, so the types of the unlocated rows are not included.
@@ -178,7 +178,7 @@ export async function loadLens(lensRoot) {
     lensCommit: PIN.commit,
     commitVerifiedByGit,
     verifiedAtStartup: {
-      note: `All ${verifiedAtStartup.length} files the server ever reads, hashed and matched against lens-pin-v0.5.json before startup (the server does not start otherwise). The same list for every call; not every file backs every result.`,
+      note: `All ${verifiedAtStartup.length} files the server ever reads, hashed and matched against lens-pin-v0.5.1.json before startup (the server does not start otherwise). The same list for every call; not every file backs every result.`,
       files: verifiedAtStartup,
     },
     // For each Lens result returned, the verified files its resolver consults, with
@@ -186,7 +186,7 @@ export async function loadLens(lensRoot) {
     // loaded but not consulted for that result.
     supports: Object.fromEntries(shapes.map((s) => [s, supportFor(s)])),
     sha256Note:
-      "SHA-256 computed by SK Lab over the bytes it read from the Lens checkout and matched against lens-pin-v0.5.json before use. Data was parsed from those bytes; code was loaded from a private copy of them and re-hashed after loading. This shows the code and data match the pinned files; it does not show the Lens results are correct. Lens's source_registry.json declares a sha256 for only some sources, so these are not registry-declared hashes.",
+      "SHA-256 computed by SK Lab over the bytes it read from the Lens checkout and matched against lens-pin-v0.5.1.json before use. Data was parsed from those bytes; code was loaded from a private copy of them and re-hashed after loading. This shows the code and data match the pinned files; it does not show the Lens results are correct. Lens's source_registry.json declares a sha256 for only some sources, so these are not registry-declared hashes.",
   });
 
   return {

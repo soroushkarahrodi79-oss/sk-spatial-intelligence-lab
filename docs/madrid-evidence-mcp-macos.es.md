@@ -239,3 +239,21 @@ apartado 4. La carpeta `runtime/` se puede borrar después; no la usa nada más.
 Uso **exploratorio y privado**. Estas comprobaciones muestran que la instalación funciona y coincide
 con los archivos fijados; no validan científicamente los datos ni el comportamiento de un asistente.
 El pin de Lens no equivale al Lens actual.
+
+## Estado operativo y repin v0.5.1 (2026-12-05)
+
+La configuración macOS de **Claude Desktop** no contiene una entrada `madrid-evidence`. La
+configuración de usuario de **Claude Code** apunta a `runtime/sk-lab-mcp-2bf9dad`, que anuncia MCP
+v0.5.0 y utiliza Lens `7dd641361ff4a13634c01cee30fc30b0422837a2`; existe además un proceso anterior
+v0.4. No se ha cambiado esa configuración. La prueba aislada de la rama del PR no activa ninguna de
+esas instancias.
+
+Tras integrar el PR de mantenimiento v0.5.1, prepara clones separados y detached del SHA final de SK
+Lab y de Lens `aa5da4d5b67bcafa6789a954355a8780df7a3799`, instala dependencias de ejecución, ejecuta las
+pruebas MCP y solo entonces cambia la entrada de usuario de **Claude Code** con `mcp remove` / `mcp add
+--scope user`, apuntando a los nuevos clones. Comprueba `mcp get madrid-evidence` y abre una sesión
+nueva. **Claude Desktop** requeriría su propio registro explícito; este procedimiento no lo configura.
+
+Para rollback, vuelve al runtime `2bf9dad53568b5551fc5cd71675018e64d1b8335` y Lens
+`7dd641361ff4a13634c01cee30fc30b0422837a2`, restaura ambos paths en Claude Code, comprueba el estado
+y abre una sesión nueva. No actualices automáticamente la configuración.
