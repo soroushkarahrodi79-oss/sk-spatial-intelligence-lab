@@ -2,7 +2,7 @@
 // Madrid Evidence MCP v0.5 — read-only stdio server exposing five tools over six deterministic Lens
 // registry query shapes (AMBITO_AT_POINT, AMBITO_PHASES, AMBITO_EDITION_DIFF,
 // SOURCE_PROVENANCE, LICENCES_IN_LENS, AMBITO_BUILDING_LICENCES). No LLM, no network, no
-// writes. Set MADRID_LENS_ROOT to a checkout of the Lens commit in lens-pin-v0.5.json.
+// writes. Set MADRID_LENS_ROOT to a checkout of the Lens commit in lens-pin-v0.5.1.json.
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -19,7 +19,7 @@ try {
   process.exit(1);
 }
 
-const server = new McpServer({ name: "madrid-evidence", version: "0.5.0" });
+const server = new McpServer({ name: "madrid-evidence", version: "0.5.1" });
 
 const respond = (payload) => ({
   content: [{ type: "text", text: JSON.stringify(payload, null, 2) }],

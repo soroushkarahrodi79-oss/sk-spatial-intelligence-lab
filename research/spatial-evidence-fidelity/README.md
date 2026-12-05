@@ -38,7 +38,7 @@ Todo es offline y sin dependencias nuevas.
 # Pruebas del instrumento (comprobador, α, alineación, sellado): sin red, sin Lens
 node --test research/spatial-evidence-fidelity/test/*.test.mjs
 
-# T-cadena sobre el servidor MCP real (necesita un checkout de Lens en el pin de lens-pin-v0.5.json)
+# T-cadena sobre el servidor MCP real (necesita un checkout de Lens en el pin de lens-pin-v0.5.1.json)
 MADRID_LENS_ROOT=/ruta/lens node research/spatial-evidence-fidelity/phase1/t-chain.mjs
 
 # Sellar casos privados (la carpeta y las sales deben estar FUERA del repositorio)

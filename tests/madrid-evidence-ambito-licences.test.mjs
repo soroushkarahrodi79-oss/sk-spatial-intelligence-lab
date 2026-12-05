@@ -4,7 +4,7 @@
 // AMBITO_BUILDING_LICENCES shape, wired here independently of the adapter. Covers parity on every
 // ámbito, the zero rule, the abstentions, schema rejections, the absence of individual records and
 // that the server refuses a tampered co-location artifact. Requires a Lens checkout at the commit
-// in mcp/madrid-evidence/lens-pin-v0.5.json:
+// in mcp/madrid-evidence/lens-pin-v0.5.1.json:
 //
 //   MADRID_LENS_ROOT=/path/to/lens npm run test:madrid-ambito-licences
 //
@@ -24,7 +24,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 const LENS_ROOT = process.env.MADRID_LENS_ROOT;
 const SERVER = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "mcp", "madrid-evidence", "server.mjs");
 const pinFile = (name) => JSON.parse(readFileSync(new URL(`../mcp/madrid-evidence/${name}`, import.meta.url), "utf8"));
-const PIN = pinFile("lens-pin-v0.5.json");
+const PIN = pinFile("lens-pin-v0.5.1.json");
 const ARTIFACT_PATH = "data/planning/madrid_ambito_building_licences.json";
 
 test("the v0.5 pin covers every historically pinned file plus the co-location artifact, at one commit", () => {
@@ -39,7 +39,7 @@ test("the v0.5 pin covers every historically pinned file plus the co-location ar
 });
 
 test("MADRID_LENS_ROOT is set to the pinned Lens checkout", () => {
-  assert.ok(LENS_ROOT, "MADRID_LENS_ROOT is not set: this test needs a Lens checkout at the commit in mcp/madrid-evidence/lens-pin-v0.5.json");
+  assert.ok(LENS_ROOT, "MADRID_LENS_ROOT is not set: this test needs a Lens checkout at the commit in mcp/madrid-evidence/lens-pin-v0.5.1.json");
 });
 
 test("server refuses to start when the co-location artifact is modified", { skip: !LENS_ROOT && "needs MADRID_LENS_ROOT (reported above)" }, (t) => {
@@ -83,8 +83,8 @@ test("ambito_building_licences against Lens's own AMBITO_BUILDING_LICENCES", { s
   const published = (c) => STATE.ambitos[c]?.development_state?.availability === "PUBLISHED";
   const withEntry = (c) => Object.prototype.hasOwnProperty.call(ARTIFACT.ambitos, `${EDITION}:${c}`);
 
-  await t.test("server announces version 0.5.0", () => {
-    assert.equal(client.getServerVersion().version, "0.5.0");
+  await t.test("server announces version 0.5.1", () => {
+    assert.equal(client.getServerVersion().version, "0.5.1");
   });
 
   await t.test("parity with the direct Lens query for every ámbito, with the expected outcome", async () => {

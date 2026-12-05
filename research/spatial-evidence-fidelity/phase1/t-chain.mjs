@@ -25,12 +25,12 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, "..", "..", "..");
 const SERVER = path.join(REPO, "mcp", "madrid-evidence", "server.mjs");
-const PIN = JSON.parse(readFileSync(path.join(REPO, "mcp", "madrid-evidence", "lens-pin-v0.5.json"), "utf8"));
+const PIN = JSON.parse(readFileSync(path.join(REPO, "mcp", "madrid-evidence", "lens-pin-v0.5.1.json"), "utf8"));
 const GEOMETRY_PATH = "data/planning/madrid_ambitos.geojson";
 
 const LENS_ROOT = process.env.MADRID_LENS_ROOT;
 if (!LENS_ROOT) {
-  console.error("t-chain: MADRID_LENS_ROOT no está definido (checkout de Lens en el commit de lens-pin-v0.5.json)");
+  console.error("t-chain: MADRID_LENS_ROOT no está definido (checkout de Lens en el commit de lens-pin-v0.5.1.json)");
   process.exit(1);
 }
 
@@ -38,7 +38,7 @@ if (!LENS_ROOT) {
 const geomBytes = readFileSync(path.join(LENS_ROOT, ...GEOMETRY_PATH.split("/")));
 const geomSha = createHash("sha256").update(geomBytes).digest("hex");
 const pinned = PIN.files.find((f) => f.path === GEOMETRY_PATH);
-assert.equal(geomSha, pinned.sha256, "la geometría no coincide con el pin v0.5");
+assert.equal(geomSha, pinned.sha256, "la geometría no coincide con el pin v0.5.1");
 const features = JSON.parse(geomBytes.toString("utf8")).features;
 
 // --- Geometría propia (no se importa nada de Lens) -------------------------------------------

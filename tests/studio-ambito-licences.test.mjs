@@ -12,7 +12,7 @@ import { KIND, allItems, buildView, callRecord, getPointer } from "../studio/pub
 
 const LENS_ROOT = process.env.MADRID_LENS_ROOT;
 // Points found inside known ámbitos of the pinned Lens layer (checked against the real MCP).
-const COUNTED = { lon: -3.59584, lat: 40.479987, code: "AOE.00.02-RP" }; // 5 located licences, 0 near the boundary
+const COUNTED = { lon: -3.59584, lat: 40.479987, code: "AOE.00.02-RP" }; // current pinned edition: 6 located licences, 0 near the boundary
 const ZERO = { lon: -3.575497, lat: 40.439184, code: "AOE.00.03" }; // published state, none among the located licences
 const ZERO_YESERIAS = { lon: -3.691757, lat: 40.395543, code: "APE.02.20" };
 const NO_STATE = { lon: -3.606654, lat: 40.436525, code: "AOE.00.08" }; // ámbito resolved, no published state: Lens abstains
@@ -151,7 +151,7 @@ test("POST /api/ask licencias-ambito over the real MCP", { skip: !LENS_ROOT && "
     assert.deepEqual(r.body.calls.ambitoLicences.structuredContent, d.structuredContent);
     assert.deepEqual(r.view.sections.map((s) => s.id), ["ambito", "ambito-licences", "prov-planning_ambito_geometry", "prov-urban_licences"]);
     assert.equal(item(r.view, "ambito-licences", "Resultado").value, "COUNTED");
-    assert.equal(item(r.view, "ambito-licences", "Licencias de edificación concedidas").value, 5);
+    assert.equal(item(r.view, "ambito-licences", "Licencias de edificación concedidas").value, 6);
     assert.equal(item(r.view, "ambito-licences", "De ellas, dentro del umbral").value, 0);
     assert.equal(r.body.interpretation.steps[1].executed, true);
     assert.deepEqual(r.body.interpretation.steps[1].arguments, { code });
