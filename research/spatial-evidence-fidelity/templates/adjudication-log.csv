@@ -1,0 +1,2 @@
+response_id,unit_id,dimension,label_R1,label_R2,adjudicator_id,adjudicated_label,reason,rubric_change_proposed,decided_at
+SYN-F01-COUNTED,U003,D5,NOT_SUPPORTED,NOT_EVALUABLE,ADJ,NOT_SUPPORTED,"ejemplo sintético: «de los ámbitos con más actividad» implica un orden que ningún resultado devuelve",no,2026-12-04T00:00:00Z

@@ -1,0 +1,17 @@
+{
+  "TEMPLATE": "Plantilla VACÍA del diseño del piloto. Copiarla FUERA del repositorio antes de rellenarla: el diseño relleno es la clave de respuestas. Cada respuesta: plannedUnits = [{ unitId, planned: { D1..D9: SUPPORTED | NOT_SUPPORTED | NOT_APPLICABLE | NOT_EVALUABLE } }]; activatedObligations = { OBL_...: FULFILLED | OMITTED }.",
+  "responses": [
+    { "responseId": "P01", "plannedUnits": [], "activatedObligations": {} },
+    { "responseId": "P02", "plannedUnits": [], "activatedObligations": {} },
+    { "responseId": "P03", "plannedUnits": [], "activatedObligations": {} },
+    { "responseId": "P04", "plannedUnits": [], "activatedObligations": {} },
+    { "responseId": "P05", "plannedUnits": [], "activatedObligations": {} },
+    { "responseId": "P06", "plannedUnits": [], "activatedObligations": {} },
+    { "responseId": "P07", "plannedUnits": [], "activatedObligations": {} },
+    { "responseId": "P08", "plannedUnits": [], "activatedObligations": {} },
+    { "responseId": "P09", "plannedUnits": [], "activatedObligations": {} },
+    { "responseId": "P10", "plannedUnits": [], "activatedObligations": {} },
+    { "responseId": "P11", "plannedUnits": [], "activatedObligations": {} },
+    { "responseId": "P12", "plannedUnits": [], "activatedObligations": {} }
+  ]
+}

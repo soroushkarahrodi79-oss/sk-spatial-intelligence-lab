@@ -1,0 +1,20 @@
+{
+  "test": "T-cadena",
+  "ranAt": "2026-12-04T23:02:27.334Z",
+  "serverVersion": "0.5.0",
+  "lensCommit": "7dd641361ff4a13634c01cee30fc30b0422837a2",
+  "geometrySha256": "0233062c15193d042c8570a495000abf4c38519c11faa41bafeb1b6f79b6efc8",
+  "ambitos": 724,
+  "pass": 724,
+  "fail": 0,
+  "notEvaluable": 0,
+  "passByLicencesOutcome": {
+    "COUNTED": 233,
+    "ZERO_MATCHES": 433,
+    "NO_EVIDENCE_FOR_SCOPE": 58
+  },
+  "minBoundaryDistanceOfTestedPointsM": 4.53,
+  "failures": [],
+  "notEvaluableCases": [],
+  "note": "Prueba de consistencia interna del servidor MCP frente a sí mismo y a la geometría fijada. No valida la geometría ni los recuentos frente a la realidad."
+}

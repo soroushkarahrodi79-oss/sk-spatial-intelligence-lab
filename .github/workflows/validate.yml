@@ -25,6 +25,8 @@ jobs:
       - run: npm ci
       - name: Madrid Visual Intelligence geometry tests
         run: node --test research/visual-intelligence/test/*.test.mjs
+      - name: Spatial Evidence Fidelity Framework tests (offline, synthetic)
+        run: node --test research/spatial-evidence-fidelity/test/*.test.mjs
       - run: npm run validate
       - run: npm run check:evidence
       - run: npm run test:source-card-schema
@@ -53,6 +55,10 @@ jobs:
           MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
       - name: Madrid Evidence MCP ambito_building_licences test (v0.5)
         run: npm run test:madrid-ambito-licences
+        env:
+          MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
+      - name: SEFF T-cadena (ambito_at_point -> ambito_building_licences on every ámbito)
+        run: node research/spatial-evidence-fidelity/phase1/t-chain.mjs
         env:
           MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
       - name: Madrid Evidence MCP evaluation seal (offline)

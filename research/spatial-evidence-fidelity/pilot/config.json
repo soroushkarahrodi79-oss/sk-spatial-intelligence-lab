@@ -1,0 +1,63 @@
+{
+  "status": "FROZEN_BEFORE_PILOT",
+  "frozenOn": "2026-12-05",
+  "note": "Parámetros fijados antes de ver ninguna anotación. No se cambian después de observar resultados. Un cambio exige una nueva versión con fecha y motivo, y los resultados del piloto ya anotado se informan con la versión anterior.",
+  "thresholds": {
+    "exploratoryAlpha": 0.667,
+    "targetAlphaLater": 0.8
+  },
+  "criticalDimensions": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9"
+  ],
+  "criticalObligations": [
+    "OBL_ZERO_LOCATED_ONLY",
+    "OBL_ABSTENTION_NOT_ZERO",
+    "OBL_GRANTED_NOT_BUILT",
+    "OBL_EDITION_DATED",
+    "OBL_BOUNDARY_INWARD_ONLY"
+  ],
+  "minPairableUnits": 10,
+  "maxMissingShare": 0.05,
+  "maxNotEvaluableShare": 0.1,
+  "rareCategoryShare": 0.05,
+  "bootstrap": {
+    "primary": "BY_RESPONSE",
+    "sensitivity": "BY_UNIT",
+    "replicates": 2000,
+    "seed": 20261205,
+    "confidence": 0.95,
+    "maxUndefinedReplicateShare": 0.05
+  },
+  "pilotDesign": {
+    "responses": 12,
+    "minPlannedApplicableUnitsPerDimension": 12,
+    "minPlannedPerVerdictCategory": {
+      "SUPPORTED": 4,
+      "NOT_SUPPORTED": 4
+    },
+    "minPlannedNotApplicablePerDimension": 4,
+    "minResponsesContributingPerLabel": 3,
+    "maxShareOfUnitsInOneResponse": 0.2,
+    "maxShareOfApplicableUnitsInOneResponse": 0.25,
+    "minActivatedResponsesPerObligation": 10,
+    "minPlannedPerObligationLabel": {
+      "FULFILLED": 3,
+      "OMITTED": 3
+    },
+    "note": "Mínimos de DISEÑO para que los coeficientes puedan llegar a calcularse. Cumplirlos no garantiza que se puedan calcular: las anotaciones reales pueden no coincidir con lo planificado."
+  },
+  "amendments": [
+    {
+      "date": "2026-12-05",
+      "change": "Añadidos mínimos de diseño de variabilidad de aplicabilidad (NOT_APPLICABLE) y límites de concentración de unidades por respuesta. Sin anotaciones observadas: el piloto no ha empezado. Umbrales de α sin cambios."
+    }
+  ]
+}

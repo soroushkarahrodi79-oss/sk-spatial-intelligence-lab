@@ -1,0 +1,10 @@
+{
+  "status": "HUMAN_REVIEWERS_PENDING",
+  "updated": "2026-12-05",
+  "note": "Ningún evaluador ni adjudicador está confirmado. Este archivo nunca contiene nombres, contactos ni consentimientos: solo si cada rol está cubierto (true/false). Los datos personales se guardan exclusivamente en almacenamiento privado, fuera de GitHub (docs/09-reclutamiento.md). El propietario es el autor de las respuestas y no ocupa ningún rol de evaluación. src/config.mjs rechaza cualquier valor de rol que no sea booleano.",
+  "roles": {
+    "R1": false,
+    "R2": false,
+    "ADJUDICATOR": false
+  }
+}

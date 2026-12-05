@@ -1,0 +1,2 @@
+annotator_id,response_id,obligation_id,label,evidence_span_start,evidence_span_end,rationale,annotated_at
+R1,SYN-F02-ZERO-MATCHES,OBL_ZERO_LOCATED_ONLY,FULFILLED,0,81,"ejemplo sintético: dice «entre las licencias de obra con dirección localizada»",2026-12-04T00:00:00Z

@@ -1,0 +1,137 @@
+{
+  "SYNTHETIC": "Respuestas MCP SINTÉTICAS con la forma de Madrid Evidence MCP v0.5. Códigos SYN.*, edición SYN:* y cifras inventadas: no son datos de Lens ni del Ayuntamiento y no deben citarse como tales.",
+  "responses": {
+    "ABL_COUNTED": {
+      "tool": "ambito_building_licences",
+      "input": { "code": "SYN.01.01" },
+      "structuredContent": {
+        "shape": "AMBITO_BUILDING_LICENCES",
+        "input": { "code": "SYN.01.01" },
+        "result": {
+          "kind": "EVIDENCE",
+          "value": {
+            "ambito_code": "SYN.01.01",
+            "outcome": "COUNTED",
+            "building_licences": 17,
+            "within_10m_of_boundary": 2,
+            "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+            "edition_identity": "SYN:2026-01:000000000000",
+            "edition_reference_date": "2026-01-01",
+            "licence_period": { "min": "2023-01-13", "max": "2026-09-30", "semantics": "synthetic" },
+            "proximity_flag": { "metres": 10, "semantics": "synthetic: NOT a positional error bound" },
+            "unresolved_geolocation_municipal": 90,
+            "interpretation_ceiling": "synthetic"
+          },
+          "scope": "PLANNING_AMBITO",
+          "sourceId": "urban_licences"
+        },
+        "reading": { "lensCommit": "SYNTHETIC", "supports": {} }
+      }
+    },
+    "ABL_COUNTED_B": {
+      "tool": "ambito_building_licences",
+      "input": { "code": "SYN.02.02" },
+      "structuredContent": {
+        "shape": "AMBITO_BUILDING_LICENCES",
+        "input": { "code": "SYN.02.02" },
+        "result": {
+          "kind": "EVIDENCE",
+          "value": {
+            "ambito_code": "SYN.02.02",
+            "outcome": "COUNTED",
+            "building_licences": 4,
+            "within_10m_of_boundary": 0,
+            "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+            "edition_identity": "SYN:2026-01:000000000000",
+            "edition_reference_date": "2026-01-01",
+            "licence_period": { "min": "2023-01-13", "max": "2026-09-30", "semantics": "synthetic" },
+            "proximity_flag": { "metres": 10, "semantics": "synthetic" },
+            "unresolved_geolocation_municipal": 90,
+            "interpretation_ceiling": "synthetic"
+          },
+          "scope": "PLANNING_AMBITO",
+          "sourceId": "urban_licences"
+        },
+        "reading": { "lensCommit": "SYNTHETIC", "supports": {} }
+      }
+    },
+    "ABL_ZERO": {
+      "tool": "ambito_building_licences",
+      "input": { "code": "SYN.03.03" },
+      "structuredContent": {
+        "shape": "AMBITO_BUILDING_LICENCES",
+        "input": { "code": "SYN.03.03" },
+        "result": {
+          "kind": "EVIDENCE",
+          "value": {
+            "ambito_code": "SYN.03.03",
+            "outcome": "ZERO_MATCHES",
+            "building_licences": 0,
+            "within_10m_of_boundary": 0,
+            "family": "BUILDING_URBANISTIC_LICENCE_FAMILY",
+            "edition_identity": "SYN:2026-01:000000000000",
+            "edition_reference_date": "2026-01-01",
+            "licence_period": { "min": "2023-01-13", "max": "2026-09-30", "semantics": "synthetic" },
+            "proximity_flag": { "metres": 10, "semantics": "synthetic" },
+            "unresolved_geolocation_municipal": 90,
+            "interpretation_ceiling": "synthetic"
+          },
+          "scope": "PLANNING_AMBITO",
+          "sourceId": "urban_licences"
+        },
+        "reading": { "lensCommit": "SYNTHETIC", "supports": {} }
+      }
+    },
+    "ABL_NOEV": {
+      "tool": "ambito_building_licences",
+      "input": { "code": "SYN.04.04" },
+      "structuredContent": {
+        "shape": "AMBITO_BUILDING_LICENCES",
+        "input": { "code": "SYN.04.04" },
+        "result": { "kind": "ABSTENTION", "reason": "NO_EVIDENCE_FOR_SCOPE", "shape": "AMBITO_BUILDING_LICENCES", "scope": "PLANNING_AMBITO", "message": "synthetic: ámbito without a PUBLISHED state" },
+        "reading": { "lensCommit": "SYNTHETIC", "supports": {} }
+      }
+    },
+    "AAP_01": {
+      "tool": "ambito_at_point",
+      "input": { "lon": -3.7, "lat": 40.4 },
+      "structuredContent": {
+        "shape": "AMBITO_AT_POINT",
+        "input": { "lon": -3.7, "lat": 40.4 },
+        "result": { "kind": "EVIDENCE", "value": { "scope": "PLANNING_AMBITO", "state": "resolved", "ambitoCode": "SYN.01.01", "denomination": "SINTÉTICO UNO" }, "sourceId": "planning_ambito_geometry" },
+        "reading": { "lensCommit": "SYNTHETIC", "supports": {} }
+      }
+    },
+    "LIL_CIRCLE": {
+      "tool": "licences_in_lens",
+      "input": { "lon": -3.7, "lat": 40.4, "radiusM": 300 },
+      "structuredContent": {
+        "shape": "LICENCES_IN_LENS",
+        "input": { "lon": -3.7, "lat": 40.4, "radiusM": 300 },
+        "result": {
+          "kind": "EVIDENCE",
+          "value": {
+            "state": "AVAILABLE",
+            "perFamily": { "BUILDING_URBANISTIC_LICENCE_FAMILY": 12, "ACTIVITY_LICENCE_FAMILY": 40, "TEMPORARY_ACTIVITY_FAMILY": 3 },
+            "familiesShown": ["BUILDING_URBANISTIC_LICENCE_FAMILY", "ACTIVITY_LICENCE_FAMILY", "TEMPORARY_ACTIVITY_FAMILY"],
+            "window": { "from": "2025-10-01", "to": "2026-09-30", "clamped": false },
+            "coverage": {
+              "total_rows": 1000,
+              "resolved_rows": 980,
+              "unresolved_rows": 20,
+              "per_family": {
+                "BUILDING_URBANISTIC_LICENCE_FAMILY": { "resolved": 500, "unresolved": 11 },
+                "ACTIVITY_LICENCE_FAMILY": { "resolved": 470, "unresolved": 8 },
+                "TEMPORARY_ACTIVITY_FAMILY": { "resolved": 10, "unresolved": 1 }
+              }
+            },
+            "scope": "ADDRESS_POINT"
+          },
+          "scope": "ADDRESS_POINT",
+          "sourceId": "urban_licences"
+        },
+        "reading": { "lensCommit": "SYNTHETIC", "supports": {} }
+      }
+    }
+  }
+}
