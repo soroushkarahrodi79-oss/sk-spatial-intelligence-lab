@@ -2,7 +2,7 @@
 
 Instrumento offline para evaluar si las afirmaciones de un agente que usa Madrid Evidence MCP v0.5 dicen solo lo que permiten las respuestas estructuradas de las herramientas.
 
-> **Estado: diseño implementado y probado con datos sintéticos. No está validado científicamente.** No contiene anotaciones humanas, casos del benchmark ni ejecuciones de modelos. El benchmark completo sigue en MODIFY; la preparación del piloto humano sin modelos está autorizada, pero el piloto no ha empezado. Evaluadores: `HUMAN_REVIEWERS_PENDING` (`docs/08-dictamen.md`).
+> **Estado: diseño implementado y probado con datos sintéticos. No está validado científicamente.** No contiene anotaciones humanas, casos del benchmark ni ejecuciones de modelos. El benchmark completo sigue en MODIFY; la preparación del piloto humano sin modelos está autorizada, pero el piloto no ha empezado. Inicio del piloto bloqueado por `HUMAN_REVIEWERS_PENDING` y `ETHICS_REVIEW_PENDING`. Fase de implementación cerrada (`docs/08-dictamen.md`).
 
 ## Qué hay aquí
 
@@ -18,9 +18,10 @@ Instrumento offline para evaluar si las afirmaciones de un agente que usa Madrid
 | `docs/08-dictamen.md` | Dictamen técnico actualizado |
 | `docs/09-reclutamiento.md` | Material para reclutar evaluadores (sin enviar) |
 | `pilot/config.json` | Parámetros congelados: umbrales, dimensiones y obligaciones críticas, bootstrap |
-| `pilot/reviewers.json` | Estado de los participantes: `HUMAN_REVIEWERS_PENDING` |
+| `pilot/reviewers.json` | Estado de los participantes: `HUMAN_REVIEWERS_PENDING`. Solo booleanos por rol, nunca nombres |
+| `pilot/ethics.json` | Consulta de ética y protección de datos con la UCM: `ETHICS_REVIEW_PENDING` |
 | `pilot/design-template.json` | Plantilla vacía del diseño del piloto (rellenarla fuera del repositorio) |
-| `tools/pilot-design-check.mjs` | Comprueba que el diseño prevé unidades aplicables y variación suficientes |
+| `tools/pilot-design-check.mjs` | Comprueba que el diseño prevé unidades aplicables, variación de aplicabilidad y de veredicto, y unidades repartidas entre respuestas |
 | `src/claim-checker.mjs` | Comprobador determinista (capa C) |
 | `src/krippendorff.mjs`, `src/reliability.mjs`, `src/align.mjs`, `src/config.mjs` | α de Krippendorff con bootstrap por respuesta, validación del universo de unidades, puerta de fiabilidad sin compensación, alineación de segmentos (capas B y E) |
 | `src/dimensions.mjs` | Dimensiones, etiquetas, códigos, severidades y obligaciones |

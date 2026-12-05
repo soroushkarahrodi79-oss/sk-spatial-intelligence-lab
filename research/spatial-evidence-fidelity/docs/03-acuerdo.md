@@ -26,7 +26,7 @@ Por qué dos α en las dimensiones: casi todas las dimensiones serán `NOT_APPLI
 
 ## 3.4 Puerta de uso, sin compensación
 
-`reliabilityGate` no calcula ninguna media. Son críticas **las nueve dimensiones y los cinco tipos de obligación**. Cada uno debe estar en `MEETS_EXPLORATORY_THRESHOLD` por sí mismo (en las dimensiones, tanto en aplicabilidad como en veredicto). Si uno no lo está, el instrumento no se puede usar para conclusiones, aunque todos los demás tengan α = 1. Un acuerdo alto sobre afirmaciones no oculta un desacuerdo sobre omisiones críticas, ni al revés. Ambas cosas están probadas en `test/reliability.test.mjs`.
+`reliabilityGate` no calcula ninguna media. Son críticas **las nueve dimensiones y los cinco tipos de obligación**: **14 componentes críticos** (9 + 5), que se juzgan con **23 coeficientes α** (9 dimensiones × 2, aplicabilidad y veredicto, + 5 obligaciones). Cada uno de los 23 debe pasar por separado. Cada componente debe estar en `MEETS_EXPLORATORY_THRESHOLD` por sí mismo (en las dimensiones, tanto en aplicabilidad como en veredicto). Si uno no lo está, el instrumento no se puede usar para conclusiones, aunque todos los demás tengan α = 1. Un acuerdo alto sobre afirmaciones no oculta un desacuerdo sobre omisiones críticas, ni al revés. Ambas cosas están probadas en `test/reliability.test.mjs`.
 
 ## 3.5 Estado de cada coeficiente (orden fijo)
 

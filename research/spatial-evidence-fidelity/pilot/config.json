@@ -43,11 +43,21 @@
       "SUPPORTED": 4,
       "NOT_SUPPORTED": 4
     },
+    "minPlannedNotApplicablePerDimension": 4,
+    "minResponsesContributingPerLabel": 3,
+    "maxShareOfUnitsInOneResponse": 0.2,
+    "maxShareOfApplicableUnitsInOneResponse": 0.25,
     "minActivatedResponsesPerObligation": 10,
     "minPlannedPerObligationLabel": {
       "FULFILLED": 3,
       "OMITTED": 3
     },
     "note": "Mínimos de DISEÑO para que los coeficientes puedan llegar a calcularse. Cumplirlos no garantiza que se puedan calcular: las anotaciones reales pueden no coincidir con lo planificado."
-  }
+  },
+  "amendments": [
+    {
+      "date": "2026-12-05",
+      "change": "Añadidos mínimos de diseño de variabilidad de aplicabilidad (NOT_APPLICABLE) y límites de concentración de unidades por respuesta. Sin anotaciones observadas: el piloto no ha empezado. Umbrales de α sin cambios."
+    }
+  ]
 }

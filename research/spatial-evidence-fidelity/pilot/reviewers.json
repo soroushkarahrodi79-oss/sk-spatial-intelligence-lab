@@ -1,10 +1,10 @@
 {
   "status": "HUMAN_REVIEWERS_PENDING",
   "updated": "2026-12-05",
-  "note": "Ningún evaluador ni adjudicador está confirmado. No se registran nombres hasta que cada persona acepte por escrito (docs/09-reclutamiento.md). Este PR no incluye ninguna herramienta que procese anotaciones reales; la que se escriba para el piloto debe llamar antes a assertReviewersConfirmed() (src/config.mjs), que falla mientras el estado sea HUMAN_REVIEWERS_PENDING.",
+  "note": "Ningún evaluador ni adjudicador está confirmado. Este archivo nunca contiene nombres, contactos ni consentimientos: solo si cada rol está cubierto (true/false). Los datos personales se guardan exclusivamente en almacenamiento privado, fuera de GitHub (docs/09-reclutamiento.md). El propietario es el autor de las respuestas y no ocupa ningún rol de evaluación. src/config.mjs rechaza cualquier valor de rol que no sea booleano.",
   "roles": {
-    "R1": null,
-    "R2": null,
-    "ADJUDICATOR": null
+    "R1": false,
+    "R2": false,
+    "ADJUDICATOR": false
   }
 }

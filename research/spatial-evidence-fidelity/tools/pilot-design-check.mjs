@@ -28,7 +28,9 @@ export function checkPilotDesign(design, { config = CONFIG } = {}) {
   const responses = design.responses || [];
   if (responses.length !== req.responses) problems.push({ problem: "RESPONSE_COUNT", expected: req.responses, got: responses.length });
   const ids = new Set();
-  const perDimension = Object.fromEntries(DIMENSIONS.map((d) => [d.id, { applicable: 0, SUPPORTED: 0, NOT_SUPPORTED: 0, NOT_EVALUABLE: 0 }]));
+  const perDimension = Object.fromEntries(DIMENSIONS.map((d) => [d.id, { applicable: 0, NOT_APPLICABLE: 0, SUPPORTED: 0, NOT_SUPPORTED: 0, NOT_EVALUABLE: 0 }]));
+  // Para detectar concentraciones: de qué respuestas sale cada etiqueta de cada dimensión.
+  const contributors = Object.fromEntries(DIMENSIONS.map((d) => [d.id, { applicable: new Map(), NOT_APPLICABLE: new Set(), SUPPORTED: new Set(), NOT_SUPPORTED: new Set() }]));
   const perObligation = Object.fromEntries(config.criticalObligations.map((o) => [o, { activated: 0, FULFILLED: 0, OMITTED: 0 }]));
   const unitsPerResponse = [];
 
@@ -48,8 +50,13 @@ export function checkPilotDesign(design, { config = CONFIG } = {}) {
           problems.push({ problem: "UNPLANNED_LABEL", responseId: r.responseId, unitId: u.unitId, dimension: d.id });
           continue;
         }
-        if (lab !== "NOT_APPLICABLE") perDimension[d.id].applicable += 1;
-        if (lab in perDimension[d.id]) perDimension[d.id][lab] += 1;
+        const c = contributors[d.id];
+        if (lab !== "NOT_APPLICABLE") {
+          perDimension[d.id].applicable += 1;
+          c.applicable.set(r.responseId, (c.applicable.get(r.responseId) || 0) + 1);
+        }
+        perDimension[d.id][lab] += 1;
+        if (c[lab] instanceof Set) c[lab].add(r.responseId);
       }
     }
     for (const [id, lab] of Object.entries(r.activatedObligations || {})) {
@@ -68,7 +75,31 @@ export function checkPilotDesign(design, { config = CONFIG } = {}) {
       if (c[lab] < min) problems.push({ problem: "TOO_LITTLE_VARIATION", dimension: dim, label: lab, planned: c[lab], required: min });
     }
     if (c.applicable && c.NOT_EVALUABLE / c.applicable > config.maxNotEvaluableShare) problems.push({ problem: "PLANNED_NOT_EVALUABLE_TOO_HIGH", dimension: dim });
+    // Variabilidad de aplicabilidad: el α de aplicabilidad necesita también unidades NOT_APPLICABLE.
+    if (c.NOT_APPLICABLE < req.minPlannedNotApplicablePerDimension) problems.push({ problem: "TOO_LITTLE_APPLICABILITY_VARIATION", dimension: dim, label: "NOT_APPLICABLE", planned: c.NOT_APPLICABLE, required: req.minPlannedNotApplicablePerDimension });
+    // Concentración: cada etiqueta debe salir de varias respuestas, y ninguna respuesta debe
+    // acaparar las unidades aplicables (el bootstrap por respuesta remuestrea respuestas enteras).
+    const k = contributors[dim];
+    c.responsesContributing = { NOT_APPLICABLE: k.NOT_APPLICABLE.size, SUPPORTED: k.SUPPORTED.size, NOT_SUPPORTED: k.NOT_SUPPORTED.size };
+    for (const [lab, n] of Object.entries(c.responsesContributing)) {
+      if (n < req.minResponsesContributingPerLabel) problems.push({ problem: "LABEL_CONCENTRATED_IN_FEW_RESPONSES", dimension: dim, label: lab, responses: n, required: req.minResponsesContributingPerLabel });
+    }
+    const maxApplicable = Math.max(0, ...k.applicable.values());
+    c.maxApplicableShareInOneResponse = c.applicable ? Math.round((maxApplicable / c.applicable) * 1000) / 1000 : null;
+    if (c.applicable && maxApplicable / c.applicable > req.maxShareOfApplicableUnitsInOneResponse) problems.push({ problem: "APPLICABLE_UNITS_CONCENTRATED", dimension: dim, share: c.maxApplicableShareInOneResponse, max: req.maxShareOfApplicableUnitsInOneResponse });
   }
+  const totalUnits = unitsPerResponse.reduce((a, b) => a + b, 0);
+  const sorted = [...unitsPerResponse].sort((a, b) => a - b);
+  const maxUnits = sorted.length ? sorted[sorted.length - 1] : 0;
+  const unitDistribution = {
+    total: totalUnits,
+    min: sorted[0] ?? 0,
+    median: sorted.length ? (sorted[Math.floor((sorted.length - 1) / 2)] + sorted[Math.ceil((sorted.length - 1) / 2)]) / 2 : 0,
+    max: maxUnits,
+    maxShareInOneResponse: totalUnits ? Math.round((maxUnits / totalUnits) * 1000) / 1000 : null,
+    byResponse: Object.fromEntries(responses.map((r, i) => [r.responseId, unitsPerResponse[i]])),
+  };
+  if (totalUnits && maxUnits / totalUnits > req.maxShareOfUnitsInOneResponse) problems.push({ problem: "UNITS_CONCENTRATED_IN_ONE_RESPONSE", share: unitDistribution.maxShareInOneResponse, max: req.maxShareOfUnitsInOneResponse });
   for (const [obl, c] of Object.entries(perObligation)) {
     if (c.activated < req.minActivatedResponsesPerObligation) problems.push({ problem: "OBLIGATION_TOO_RARE", obligation: obl, planned: c.activated, required: req.minActivatedResponsesPerObligation });
     for (const [lab, min] of Object.entries(req.minPlannedPerObligationLabel)) {
@@ -81,7 +112,7 @@ export function checkPilotDesign(design, { config = CONFIG } = {}) {
     guarantee: "NONE: cumplir el diseño no garantiza que los coeficientes sean calculables ni fiables con anotaciones reales",
     perDimension,
     perObligation,
-    unitsPerResponse,
+    unitDistribution,
     clusters: responses.length,
     problems,
   };

@@ -55,3 +55,35 @@ test("a dimension without planned NOT_SUPPORTED units is flagged as lacking vari
   const r = checkPilotDesign(d);
   assert.ok(r.problems.some((p) => p.problem === "TOO_LITTLE_VARIATION" && p.dimension === "D5" && p.label === "NOT_SUPPORTED"));
 });
+
+test("applicability variability: a dimension that is always applicable is flagged", () => {
+  const d = syntheticDesign();
+  for (const r of d.responses) for (const u of r.plannedUnits) if (u.planned.D1 === "NOT_APPLICABLE") u.planned.D1 = "SUPPORTED";
+  const r = checkPilotDesign(d);
+  assert.ok(r.problems.some((p) => p.problem === "TOO_LITTLE_APPLICABILITY_VARIATION" && p.dimension === "D1"));
+  assert.equal(r.perDimension.D1.NOT_APPLICABLE, 0);
+});
+
+test("a label planned in only one or two responses is flagged as concentrated", () => {
+  const d = syntheticDesign();
+  for (const [i, r] of d.responses.entries()) for (const u of r.plannedUnits) {
+    if (u.planned.D6 === "NOT_SUPPORTED" && i > 1) u.planned.D6 = "SUPPORTED";
+  }
+  const r = checkPilotDesign(d);
+  assert.ok(r.problems.some((p) => p.problem === "LABEL_CONCENTRATED_IN_FEW_RESPONSES" && p.dimension === "D6" && p.label === "NOT_SUPPORTED"));
+});
+
+test("the distribution of units across responses is reported and excessive concentration is flagged", () => {
+  const even = checkPilotDesign(syntheticDesign());
+  assert.equal(even.unitDistribution.total, 96);
+  assert.equal(even.unitDistribution.min, 8);
+  assert.equal(even.unitDistribution.max, 8);
+  assert.ok(!even.problems.some((p) => p.problem === "UNITS_CONCENTRATED_IN_ONE_RESPONSE"));
+  const d = syntheticDesign({ unitsPerResponse: 2 });
+  const big = syntheticDesign({ unitsPerResponse: 40 }).responses[0];
+  d.responses[0] = { ...big, responseId: d.responses[0].responseId };
+  const r = checkPilotDesign(d);
+  assert.ok(r.unitDistribution.maxShareInOneResponse > 0.2);
+  assert.ok(r.problems.some((p) => p.problem === "UNITS_CONCENTRATED_IN_ONE_RESPONSE"));
+  assert.ok(r.problems.some((p) => p.problem === "APPLICABLE_UNITS_CONCENTRATED"));
+});

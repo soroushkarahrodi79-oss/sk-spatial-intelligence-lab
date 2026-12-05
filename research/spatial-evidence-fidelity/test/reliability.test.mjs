@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { alignSegments } from "../src/align.mjs";
-import { CONFIG, REVIEWERS, assertReviewersConfirmed } from "../src/config.mjs";
+import { CONFIG, REVIEWERS, ETHICS, assertReviewersConfirmed, assertPilotMayStart, pilotStartBlockers } from "../src/config.mjs";
 import { CRITICAL_DIMENSIONS, DIMENSIONS, OBLIGATIONS } from "../src/dimensions.mjs";
 import { bootstrapAlpha, bootstrapAlphaByResponse, krippendorffAlpha, specificAgreement } from "../src/krippendorff.mjs";
 import { dimensionReliability, obligationReliability, reliabilityGate, unitsFor, validateAnnotations } from "../src/reliability.mjs";
@@ -134,8 +134,27 @@ test("frozen configuration: thresholds and the nine critical dimensions", () => 
 
 test("reviewers are pending and real-annotation processing is refused", () => {
   assert.equal(REVIEWERS.status, "HUMAN_REVIEWERS_PENDING");
-  for (const v of Object.values(REVIEWERS.roles)) assert.equal(v, null, "no participant may be invented");
+  for (const v of Object.values(REVIEWERS.roles)) assert.equal(v, false, "no participant may be invented");
   assert.throws(() => assertReviewersConfirmed(), /HUMAN_REVIEWERS_PENDING/);
+});
+
+test("public reviewer registry refuses names or contacts", () => {
+  const withName = { status: "CONFIRMED", roles: { R1: "Ana", R2: true, ADJUDICATOR: true } };
+  assert.throws(() => assertReviewersConfirmed(withName), /PERSONAL_DATA_NOT_ALLOWED/);
+  const allowed = { status: "CONFIRMED", roles: { R1: true, R2: true, ADJUDICATOR: true } };
+  assert.doesNotThrow(() => assertReviewersConfirmed(allowed));
+});
+
+test("pilot start is blocked by both HUMAN_REVIEWERS_PENDING and ETHICS_REVIEW_PENDING", () => {
+  assert.equal(ETHICS.status, "ETHICS_REVIEW_PENDING");
+  assert.deepEqual(pilotStartBlockers(), ["HUMAN_REVIEWERS_PENDING", "ETHICS_REVIEW_PENDING"]);
+  assert.throws(() => assertPilotMayStart(), /PILOT_BLOCKED: HUMAN_REVIEWERS_PENDING, ETHICS_REVIEW_PENDING/);
+  const reviewersOk = { status: "CONFIRMED", roles: { R1: true, R2: true, ADJUDICATOR: true } };
+  // Evaluadores confirmados no bastan: ética sigue bloqueando.
+  assert.deepEqual(pilotStartBlockers(reviewersOk, ETHICS), ["ETHICS_REVIEW_PENDING"]);
+  // Un APPROVED sin registro privado de la aprobación tampoco basta.
+  assert.deepEqual(pilotStartBlockers(reviewersOk, { status: "APPROVED", privateApprovalRecord: false }), ["ETHICS_REVIEW_PENDING"]);
+  assert.deepEqual(pilotStartBlockers(reviewersOk, { status: "APPROVED", privateApprovalRecord: true }), []);
 });
 
 test("regression: U001 in two different responses are two different units", () => {
