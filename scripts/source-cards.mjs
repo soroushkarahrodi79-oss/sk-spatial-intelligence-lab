@@ -163,7 +163,7 @@ export function checkCards(entries, { validate, evidenceIds = new Set(), today, 
     const { temporal } = card.coverage;
     if (temporal.status === "checked") {
       if (!isRealMonth(temporal.from)) fail(file, "coverage.temporal.from", `not a real month: ${temporal.from}`);
-      if (temporal.to !== "ongoing") {
+      if (temporal.to !== "ongoing" && temporal.to !== "not-declared") {
         if (!isRealMonth(temporal.to)) fail(file, "coverage.temporal.to", `not a real month: ${temporal.to}`);
         else if (isRealMonth(temporal.from) && temporal.from > temporal.to) fail(file, "coverage.temporal", `from ${temporal.from} is after to ${temporal.to}`);
       }

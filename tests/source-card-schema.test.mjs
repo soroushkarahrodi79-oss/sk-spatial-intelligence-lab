@@ -152,3 +152,60 @@ test("the schema has no value for 'validated', 'verified' or a reliability ratin
     assert.ok(!new RegExp(word, "i").test(source.replace(/"description":"[^"]*"/g, "")), `schema must not define ${word}`);
   }
 });
+
+test("unitClass: overnight-presence exists beside device-presence, and the vocabulary stays closed", () => {
+  for (const value of ["overnight-presence", "device-presence", "device-trips"]) {
+    const card = checkedCard();
+    card.measures.unitClass = value;
+    assert.deepEqual(errorsOf(card), [], value);
+  }
+  for (const value of ["overnight_presence", "overnight-stays-presence", "overnight", "night-presence"]) {
+    const card = checkedCard();
+    card.measures.unitClass = value;
+    assert.notDeepEqual(errorsOf(card), [], value);
+  }
+});
+
+test("coverage.temporal.to: 'not-declared' is one exact literal, only in a checked block", () => {
+  for (const to of ["not-declared", "ongoing", "2025-12"]) {
+    const card = checkedCard();
+    card.coverage.temporal.to = to;
+    assert.deepEqual(errorsOf(card), [], to);
+  }
+  for (const to of ["Not-Declared", "not declared", "undeclared", "unknown", "[X]", "", null]) {
+    const card = checkedCard();
+    card.coverage.temporal.to = to;
+    assert.notDeepEqual(errorsOf(card), [], `to=${JSON.stringify(to)}`);
+  }
+  const pending = checkedCard();
+  pending.coverage.temporal = { status: "pending", from: "[X]", to: "not-declared", resolution: "[X]", pendingReason: "to be confirmed at the official page" };
+  assert.notDeepEqual(errorsOf(pending), [], "a pending block cannot carry the literal");
+});
+
+test("method breaks: a checked break says whether its date is effective or only a documentary revision", () => {
+  const withKind = (kind) => {
+    const card = checkedCard();
+    if (kind === undefined) delete card.methodBreaks.items[0].dateKind;
+    else card.methodBreaks.items[0].dateKind = kind;
+    return card;
+  };
+  assert.deepEqual(errorsOf(withKind("effective")), []);
+  assert.deepEqual(errorsOf(withKind("documentary-revision")), []);
+  assert.notDeepEqual(errorsOf(withKind(undefined)), [], "dateKind cannot be left implicit");
+  for (const kind of ["documentary", "revision", "Effective", "unknown", "[X]"]) {
+    assert.notDeepEqual(errorsOf(withKind(kind)), [], kind);
+  }
+
+  const pending = checkedCard();
+  pending.methodBreaks = {
+    review: { status: "pending", outcome: "[X]", pendingReason: "documentation not read exhaustively yet" },
+    items: [{ id: "brk-01", status: "pending", date: "[X]", dateKind: "effective", description: "[X]", documentedEffect: "[X]", pendingReason: "to be confirmed at the official page" }],
+  };
+  assert.notDeepEqual(errorsOf(pending), [], "a pending break carries no dateKind");
+
+  const partial = checkedCard();
+  partial.methodBreaks.review = { status: "pending", outcome: "[X]", pendingReason: "documentation not read exhaustively yet" };
+  partial.methodBreaks.items = [{ ...checkedCard().methodBreaks.items[0], dateKind: "documentary-revision" }];
+  assert.deepEqual(errorsOf(partial), [], "a checked documentary revision can sit in a list whose review is still pending");
+});
+

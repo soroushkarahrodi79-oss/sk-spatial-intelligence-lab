@@ -302,3 +302,25 @@ test("a schema failure is never silent: whatever keyword Ajv uses, the card gets
     assert.ok(messages.length > 0, `${keyword} must not be dropped`);
   }
 });
+
+test("not-declared coverage and documentary revisions: accepted as such, and they never close a pending review", () => {
+  const open = checkedCard();
+  open.coverage.temporal.to = "not-declared";
+  assert.deepEqual(problemsOf(open), [], "not-declared has no ordering to check and is not a month");
+  assert.deepEqual(run([open], { release: true }).problems, [], "a fully checked card still passes --release");
+
+  const revision = checkedCard();
+  revision.methodBreaks.items[0].dateKind = "documentary-revision";
+  assert.deepEqual(problemsOf(revision), []);
+  revision.methodBreaks.items[0].date = "2023-02-30";
+  assert.match(problemsOf(revision).join("\n"), /not a real calendar date/, "a documentary date must still be a real date");
+
+  const partial = checkedCard();
+  partial.methodBreaks.review = { status: "pending", outcome: "[X]", pendingReason: "documentation not read exhaustively yet" };
+  partial.methodBreaks.items[0].dateKind = "documentary-revision";
+  assert.deepEqual(problemsOf(partial), [], "the default check accepts it and counts the pending review");
+  const released = run([partial], { release: true }).problems;
+  assert.ok(released.length > 0, "--release must refuse while the review is pending");
+  assert.match(released.join("\n"), /methodBreaks\.review/, "and name the review as the reason");
+});
+

@@ -78,9 +78,9 @@ Los campos estructurados (cobertura, método, licencia, rupturas) siguen el mism
 | `name`, `producer` | nombre bilingüe; `producer.{name, url, officialHosts[]}` | `officialHosts` es la lista de dominios aceptables para las URL de esta ficha |
 | `measures` | `population`, `unit` (texto citado) + `unitClass` (enum) + `method` (enum) | `unitClass` y `method` alimentan el comparador (§5.3) |
 | `doesNotMeasure[]` | mínimo 1 afirmación citada | Obligatorio: una ficha sin límites no entra |
-| `coverage.temporal` | `from`, `to` (`YYYY-MM` o `ongoing` o `[X]`), `resolution` (enum) | |
+| `coverage.temporal` | `from`, `to` (`YYYY-MM`, `ongoing`, `not-declared` o `[X]`), `resolution` (enum) | `not-declared`: el productor no declara fecha final. No significa cobertura continua ni serie vigente (§11.1.2) |
 | `coverage.spatial` | extensión (texto) + `granularity` (enum) | |
-| `methodBreaks[]` | `date`, `description`, `documentedEffect`, `url`, `consultedOn`, `status` | `documentedEffect` es lo que el **productor** documenta. Si no documenta efecto, el valor es el literal `"no documentado"`, nunca una estimación nuestra |
+| `methodBreaks[]` | `date`, `dateKind` (`effective` o `documentary-revision`), `description`, `documentedEffect`, `url`, `consultedOn`, `status` | `documentedEffect` es lo que el **productor** documenta. Si no documenta efecto, el valor es el literal `"no documentado"`, nunca una estimación nuestra |
 | `license` | `name`, `reuseConditions`, `url`, `consultedOn`, `status` | Incluye la condición de citar y enlazar (SIT) |
 | `claimCeiling` | `level` ∈ {`descriptive`, `associative`} + `rationale` citada | Ver §6, punto 7 |
 | `evidenceLinks[]` | opcional: enlaces a registros del catálogo (`EV-…`) | Solo lectura; no altera estados |
@@ -118,10 +118,10 @@ Entrada: fichas `a`, `b`, `period` (`YYYY-MM/YYYY-MM`), `claimLevel` opcional (�
 
 | Veredicto | Condición |
 |---|---|
-| `not-evaluable` | falta (`[X]`) algún campo que la regla necesita en cualquiera de las dos fichas |
+| `not-evaluable` | falta (`[X]`) algún campo que la regla necesita en cualquiera de las dos fichas, **o** la cobertura del `period` no puede establecerse (`to: not-declared`, o `period` más allá de un `to` declarado) |
 | `no` | `unitClass` distinto, o la cobertura de alguna no solapa con `period` |
-| `caution` | misma `unitClass` pero distinto `method`, `granularity` o `resolution`, **o** hay una ruptura de método dentro de `period` en alguna |
-| `yes` | mismo `unitClass`, `method`, `granularity`, `resolution`, ambas cubren `period` y ninguna tiene ruptura dentro |
+| `caution` | misma `unitClass` pero distinto `method`, `granularity` o `resolution`, **o** hay una ruptura de método dentro de `period` en alguna, **o** alguna ficha tiene una ruptura con `dateKind: documentary-revision` (su fecha efectiva se desconoce: se trata como posible ruptura en todo el `period`), **o** la `unitClass` de alguna es `device-presence` o `device-trips` (§11.1.1) |
+| `yes` | mismo `unitClass` (**nunca** `device-*` en v0.1), `method`, `granularity`, `resolution`, ambas cubren `period` de forma establecida y ninguna tiene ruptura dentro ni revisión documental sin fecha efectiva |
 
 La respuesta lista cada razón con la dimensión, los dos valores y la URL de las afirmaciones citadas. Dos salvedades que van **en la propia respuesta**: (1) `yes` significa compatibilidad de metadatos declarados, no que las cifras sean intercambiables ni equivalencia estadística; (2) `not-evaluable` es un cuarto estado que el encargo no contempla pero que es necesario: sin él habría que inventar un sí/no con datos pendientes.
 
