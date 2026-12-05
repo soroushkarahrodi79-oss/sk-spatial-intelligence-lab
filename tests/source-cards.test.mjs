@@ -14,7 +14,7 @@ import { checkedCard, consulted, FIXTURE_HOST, text } from "./fixtures/source-ca
 
 const validate = compileValidator(await loadSchema());
 const evidenceIds = await loadEvidenceIds();
-const TODAY = "2026-11-22";
+const TODAY = "2026-12-04";
 const run = (cards, options = {}) => checkCards(cards.map((card) => ({ file: `${card.id}.json`, card })), { validate, evidenceIds, today: TODAY, ...options });
 const problemsOf = (card, options) => run([card], options).problems;
 const SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "scripts", "source-cards.mjs");
@@ -25,8 +25,28 @@ test("the shipped cards pass the default check and report what is pending", asyn
   const { problems, stats } = checkCards(entries, { validate, evidenceIds, today: TODAY });
   assert.deepEqual(problems, []);
   assert.equal(stats.cards, entries.length);
-  assert.ok(stats.pending > 0, "the skeleton cards are pending, and the report must say so");
-  assert.equal(stats.checked, 0, "no statement may be 'checked' before it is read at its official source");
+  assert.ok(stats.pending > 0, "the cards still have pending statements, and the report must say so");
+  assert.ok(stats.checked > 0, "the approved MITMS basic-studies statements are checked");
+});
+
+test("the shipped cards: only mitms-estudios-basicos is filled, and what is still pending is named", async () => {
+  const entries = await loadCards();
+  // Every other card stays a skeleton: nothing is inferred from one source to another (design 10.3).
+  for (const { file, card } of entries.filter(({ card }) => card.id !== "mitms-estudios-basicos")) {
+    const { stats } = checkCards([{ file, card }], { validate, evidenceIds, today: TODAY });
+    assert.equal(stats.checked, 0, `${card.id}: no statement may be 'checked' without being read at its official source`);
+  }
+  // The two blocks the owner kept pending are the documentary blockers; --release must name exactly them.
+  // When they are filled from an official extract, update this expectation with that change.
+  const mitms = entries.filter(({ card }) => card.id === "mitms-estudios-basicos");
+  const { problems } = checkCards(mitms, { validate, evidenceIds, today: TODAY, release: true, releaseOnly: new Set(["mitms-estudios-basicos"]) });
+  assert.deepEqual(problems.map((message) => message.replace(/^mitms-estudios-basicos\.json (\S+):.*$/, "$1")).sort(), ["coverage.temporal", "methodBreaks.review"]);
+  const card = mitms[0].card;
+  assert.equal(card.measures.unitClass, "overnight-presence", "device-presence must not stand for an overnight count");
+  assert.equal(card.claimCeiling.level, "descriptive");
+  const documentary = card.methodBreaks.items.find((item) => item.dateKind === "documentary-revision");
+  assert.equal(documentary?.date, "2023-07-26", "the 2023-07-26 revision is recorded as a documentary date");
+  assert.ok(card.methodBreaks.items.every((item) => item.dateKind !== "effective" || item.date !== "2023-07-26"), "it is never an effective date");
 });
 
 test("--release refuses every pending statement and names each one", async () => {
@@ -97,7 +117,7 @@ test("consultation dates: real and not in the future; an earlier date is not an 
   for (const bad of ["2026-02-30", "2026-13-01", "2026-00-10", "2027-02-29", "26-11-22", "2026-1-2"]) assert.ok(!isRealDate(bad), bad);
   const cases = {
     "not a calendar date": ["2026-02-30", /not a real calendar date/],
-    "future date": ["2026-11-23", /in the future/],
+    "future date": ["2026-12-05", /in the future/],
   };
   for (const [label, [date, pattern]] of Object.entries(cases)) {
     const card = checkedCard();
@@ -233,14 +253,15 @@ test("--online: reports unreachable and failing URLs, and falls back to GET when
   assert.deepEqual(failures, [`https://${FIXTURE_HOST}/break: HTTP 404`, `https://${FIXTURE_HOST}/licence: network down`]);
   assert.ok(calls.includes(`GET https://${FIXTURE_HOST}/refuses-head`));
   assert.deepEqual(await checkOnline([{ file: "x.json", card: structuredClone(card) }], async () => ({ ok: true, status: 200 })), []);
-  assert.deepEqual(checkedUrls(await loadCards()), [], "the skeleton cards have no checked URL to request");
+  const shipped = checkedUrls(await loadCards());
+  assert.ok(shipped.length > 0 && shipped.every((url) => hostAllowed(url, ["transportes.gob.es", "mitma.es"])), "only MITMS official hosts are requested; the other cards are skeletons");
 });
 
 test("command line: exit codes and output for the shipped cards, --release, --cards and a tampered directory", async () => {
   const ok = cli();
   assert.equal(ok.status, 0, ok.stderr);
   assert.match(ok.stdout, /PASS \d+ source cards/);
-  assert.match(ok.stdout, /0 checked statement\(s\), \d+ pending \(\[X\]\)/);
+  assert.match(ok.stdout, /\d+ checked statement\(s\), \d+ pending \(\[X\]\)/);
   assert.match(ok.stdout, /not publishable/);
 
   const release = cli("--release");
