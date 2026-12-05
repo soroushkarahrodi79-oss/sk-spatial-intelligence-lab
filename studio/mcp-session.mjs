@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { planCalls } from "./question-router.mjs";
+import { chainedStep, INTENT, planCalls } from "./question-router.mjs";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -18,9 +18,26 @@ export const DEFAULT_SERVER = path.join(HERE, "..", "mcp", "madrid-evidence", "s
 const PIN = JSON.parse(readFileSync(path.join(HERE, "..", "mcp", "madrid-evidence", "lens-pin-v0.5.json"), "utf8"));
 export const PINNED_LENS_COMMIT = PIN.commit;
 
+export const STUDIO_VERSION = "0.3.0";
 export const EXPECTED_SERVER_NAME = "madrid-evidence";
-export const REQUIRED_TOOLS = ["ambito_snapshot_at_point", "licences_in_lens", "source_provenance"];
+// Compatibility contract (v0.3): the MCP must announce a 0.5.x version and offer all five tools, read-only.
+// A 0.x minor bump changes the interface, so 0.6 or 0.4 are incompatible by design. `ambito_at_point` is not
+// called by Studio (the snapshot already composes it) but must exist: it proves the server is the v0.5 one.
+export const SUPPORTED_SERVER_VERSION = /^0\.5\.\d+$/;
+export const SUPPORTED_SERVER_RANGE = "0.5.x";
+export const REQUIRED_TOOLS = ["ambito_at_point", "ambito_building_licences", "ambito_snapshot_at_point", "licences_in_lens", "source_provenance"];
+// Tools Studio itself may call. Anything else is refused by `call`, whatever the caller asks.
+export const CALLABLE_TOOLS = ["ambito_building_licences", "ambito_snapshot_at_point", "licences_in_lens", "source_provenance"];
 const CALL_TIMEOUT_MS = 20_000;
+
+// A compatibility failure carries a stable code so the interface and the tests can tell the causes apart.
+class CompatibilityError extends Error {
+  constructor(code, message, found = {}) {
+    super(message);
+    this.code = code;
+    this.found = found;
+  }
+}
 
 export class McpSession {
   constructor({ serverPath = DEFAULT_SERVER, lensRoot = process.env.MADRID_LENS_ROOT } = {}) {
@@ -29,12 +46,13 @@ export class McpSession {
     this.state = "STARTING";
     this.error = null;
     this.verification = null;
+    this.compatibility = null;
     this.stderr = "";
     this.client = null;
   }
 
   status() {
-    return { state: this.state, error: this.error, verification: this.verification, pinnedLensCommit: PINNED_LENS_COMMIT };
+    return { state: this.state, error: this.error, verification: this.verification, compatibility: this.compatibility, studioVersion: STUDIO_VERSION, pinnedLensCommit: PINNED_LENS_COMMIT };
   }
 
   block(message) {
@@ -56,7 +74,7 @@ export class McpSession {
     transport.stderr?.on("data", (chunk) => {
       this.stderr = (this.stderr + chunk.toString()).slice(-4000);
     });
-    const client = new Client({ name: "spatial-investigation-studio", version: "0.1.0" });
+    const client = new Client({ name: "spatial-investigation-studio", version: STUDIO_VERSION });
     client.onclose = () => {
       if (this.state === "READY") this.block("La conexión con el servidor MCP se cerró.");
     };
@@ -71,31 +89,47 @@ export class McpSession {
     this.client = client;
     try {
       this.verification = await this.verify();
+      this.compatibility = { ok: true, required: this.required(), found: { serverName: this.verification.serverInfo?.name, serverVersion: this.verification.serverInfo?.version, tools: this.verification.tools }, problem: null };
       this.state = "READY";
     } catch (error) {
-      this.block(`Verificación del MCP fallida: ${error.message}`);
+      const found = error.found ?? {};
+      this.compatibility = { ok: false, required: this.required(), found, problem: { code: error.code ?? "VERIFICATION_FAILED", message: error.message } };
+      this.block(error.code ? `Verificación del MCP fallida (${error.code}): ${error.message} Studio ${STUDIO_VERSION} no ejecuta ninguna consulta con este servidor.` : `Verificación del MCP fallida: ${error.message}`);
       await client.close().catch(() => {});
       this.client = null;
     }
     return this.status();
   }
 
+  required() {
+    return { serverName: EXPECTED_SERVER_NAME, serverVersion: SUPPORTED_SERVER_RANGE, tools: [...REQUIRED_TOOLS], readOnly: true };
+  }
+
   async verify() {
     const info = this.client.getServerVersion();
-    if (info?.name !== EXPECTED_SERVER_NAME) throw new Error(`servidor inesperado: ${JSON.stringify(info?.name)}`);
     const { tools } = await this.client.listTools(undefined, { timeout: CALL_TIMEOUT_MS });
+    const names = tools.map((t) => t.name).sort();
+    const found = { serverName: info?.name, serverVersion: info?.version, tools: names };
+    if (info?.name !== EXPECTED_SERVER_NAME) throw new CompatibilityError("SERVER_NAME", `servidor inesperado: ${JSON.stringify(info?.name)}; se esperaba ${EXPECTED_SERVER_NAME}.`, found);
+    if (typeof info.version !== "string" || !SUPPORTED_SERVER_VERSION.test(info.version))
+      throw new CompatibilityError("SERVER_VERSION", `el servidor anuncia la versión ${JSON.stringify(info.version)} y Studio ${STUDIO_VERSION} requiere ${SUPPORTED_SERVER_RANGE}. Actualiza el runtime del MCP y el pin de Lens (ver docs/madrid-evidence-mcp-macos.es.md).`, found);
     const byName = new Map(tools.map((t) => [t.name, t]));
+    const missing = REQUIRED_TOOLS.filter((name) => !byName.has(name));
+    if (missing.length) throw new CompatibilityError("MISSING_TOOLS", `faltan herramientas requeridas: ${missing.join(", ")}.`, found);
     for (const name of REQUIRED_TOOLS) {
-      const tool = byName.get(name);
-      if (!tool) throw new Error(`falta la herramienta ${name}`);
-      if (tool.annotations?.readOnlyHint !== true) throw new Error(`${name} no se declara de solo lectura`);
+      if (byName.get(name).annotations?.readOnlyHint !== true) throw new CompatibilityError("NOT_READ_ONLY", `${name} no se declara de solo lectura.`, found);
     }
-    return { serverInfo: info, tools: tools.map((t) => t.name).sort(), pinnedLensCommit: PINNED_LENS_COMMIT };
+    return { serverInfo: info, tools: names, pinnedLensCommit: PINNED_LENS_COMMIT };
   }
 
   // One tool call. Never throws: the outcome is a record the interface shows as is.
   async call(tool, args) {
-    const record = { tool, arguments: args, status: null, structuredContent: null, error: null };
+    const record = { tool, arguments: args, status: null, calledAt: new Date().toISOString(), structuredContent: null, error: null };
+    if (!CALLABLE_TOOLS.includes(tool)) {
+      record.status = "NOT_RUN";
+      record.error = `Studio no admite la herramienta ${JSON.stringify(tool)}: no se ejecuta.`;
+      return record;
+    }
     if (this.state !== "READY") {
       record.status = "NOT_RUN";
       record.error = this.error || "El servidor MCP no está disponible.";
@@ -204,14 +238,24 @@ function citedFrom(sc, keys) {
 
 export async function ask(session, route, request) {
   if (route.status !== "ROUTED") throw new Error("a routing abstention must not execute MCP calls");
-  const calls = { snapshot: null, licences: null, provenance: [], consultedLayer: null };
+  const calls = { snapshot: null, licences: null, ambitoLicences: null, provenance: [], consultedLayer: null };
   const [step] = planCalls(route, request);
   const record = await session.call(step.tool, step.arguments);
   if (step.tool === "ambito_snapshot_at_point") {
     calls.snapshot = record;
     const sc = record.status === "OK" ? record.structuredContent : null;
     const keys = route.intent === "EDITION_CHANGE" ? ["ambitoAtPoint", "ambitoEditionDiff"] : ["ambitoAtPoint"];
-    for (const sourceId of citedFrom(sc, keys)) calls.provenance.push(await session.call("source_provenance", { sourceId }));
+    const sourceIds = citedFrom(sc, keys);
+    // Chained question (v0.3): the second call takes its ámbito code ONLY from the snapshot's own answer, and
+    // only when that answer is evidence. No code, no second call: the abstention stays as the answer.
+    if (route.intent === INTENT.LICENCES_IN_AMBITO) {
+      const next = chainedStep(route, sc);
+      if (next) {
+        calls.ambitoLicences = await session.call(next.tool, next.arguments);
+        for (const id of citedFrom(calls.ambitoLicences.status === "OK" ? calls.ambitoLicences.structuredContent : null, ["result"])) if (!sourceIds.includes(id)) sourceIds.push(id);
+      }
+    }
+    for (const sourceId of sourceIds) calls.provenance.push(await session.call("source_provenance", { sourceId }));
     if (sc?.ambitoAtPoint?.kind === "ABSTENTION") calls.consultedLayer = await session.call("source_provenance", { sourceId: CONSULTED_AMBITO_LAYER });
   } else if (step.tool === "licences_in_lens") {
     calls.licences = record;

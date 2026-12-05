@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Spatial Investigation Studio v0.1 — local web interface over the Madrid Evidence MCP.
-// Binds to 127.0.0.1 only. No LLM, no database, no new analysis: the browser shows the MCP's own
+// Spatial Investigation Studio v0.3 — local web interface over the Madrid Evidence MCP.
+// Binds to 127.0.0.1 only and checks Host, Origin and Content-Type (see localGuard). No LLM, no database, no new analysis: the browser shows the MCP's own
 // structuredContent through public/evidence-view.mjs.
 //
 //   MADRID_LENS_ROOT=/path/to/lens-pinned npm run studio
@@ -18,6 +18,7 @@ const STATIC = {
   "/": [path.join(HERE, "public", "index.html"), "text/html; charset=utf-8"],
   "/app.js": [path.join(HERE, "public", "app.js"), "text/javascript; charset=utf-8"],
   "/evidence-view.mjs": [path.join(HERE, "public", "evidence-view.mjs"), "text/javascript; charset=utf-8"],
+  "/export-record.mjs": [path.join(HERE, "public", "export-record.mjs"), "text/javascript; charset=utf-8"],
   "/style.css": [path.join(HERE, "public", "style.css"), "text/css; charset=utf-8"],
   "/vendor/leaflet/leaflet.js": [path.join(LEAFLET, "leaflet.js"), "text/javascript; charset=utf-8"],
   "/vendor/leaflet/leaflet.css": [path.join(LEAFLET, "leaflet.css"), "text/css; charset=utf-8"],
@@ -67,6 +68,26 @@ function parseAsk(body) {
   return errors.length ? { errors } : { value: { mode, question: body.question, guided: body.guided, sourceId: body.sourceId, request: spatial.value } };
 }
 
+// Local-only protection (no auth, no dependencies). The server already binds to 127.0.0.1; this blocks the
+// two ways a web page on another site could still reach it: DNS rebinding (unexpected Host) and cross-site
+// requests from the user's own browser (foreign Origin, non-JSON "simple" POSTs). Requests without an Origin
+// header (curl, Node tests, same-origin GET) are allowed: the guard is about browsers, not about identity.
+export function localGuard(req, port, pathname) {
+  const hosts = [`127.0.0.1:${port}`, `localhost:${port}`];
+  if (!hosts.includes(String(req.headers.host || "").toLowerCase())) return { status: 403, error: "Host no permitido: el estudio solo atiende en 127.0.0.1 o localhost" };
+  if (!["GET", "POST"].includes(req.method)) return { status: 405, error: "Método no permitido" };
+  if (!pathname.startsWith("/api/")) return null;
+  const origin = req.headers.origin;
+  if (origin !== undefined && !hosts.some((h) => origin.toLowerCase() === `http://${h}`)) return { status: 403, error: "Origen no permitido: las peticiones API solo se aceptan desde el propio estudio" };
+  const site = req.headers["sec-fetch-site"];
+  if (site !== undefined && site !== "same-origin" && site !== "none") return { status: 403, error: "Petición entre sitios no permitida" };
+  if (req.method === "POST") {
+    const type = String(req.headers["content-type"] || "").split(";")[0].trim().toLowerCase();
+    if (type !== "application/json") return { status: 415, error: "Content-Type debe ser application/json" };
+  }
+  return null;
+}
+
 export async function createStudio({ lensRoot = process.env.MADRID_LENS_ROOT, serverPath } = {}) {
   const session = new McpSession({ lensRoot, ...(serverPath ? { serverPath } : {}) });
   await session.start();
@@ -74,6 +95,8 @@ export async function createStudio({ lensRoot = process.env.MADRID_LENS_ROOT, se
   const server = createServer(async (req, res) => {
     const url = new URL(req.url, "http://127.0.0.1");
     try {
+      const refused = localGuard(req, server.address().port, url.pathname);
+      if (refused) return send(res, refused.status, { error: refused.error });
       if (req.method === "GET" && url.pathname === "/api/status") return send(res, 200, session.status());
       if (req.method === "POST" && url.pathname === "/api/investigate") {
         const parsed = parseInvestigation(await readJson(req));
@@ -97,7 +120,13 @@ export async function createStudio({ lensRoot = process.env.MADRID_LENS_ROOT, se
         if (routing.status !== "ROUTED") return send(res, 200, { routing, interpretation: null, request, mcp: session.status(), calls: null, executed: false });
         if (session.state !== "READY") return send(res, 503, { error: "MCP no disponible", mcp: session.status() });
         const result = await ask(session, routing, request);
-        return send(res, 200, { routing: { ...routing, executed: true }, interpretation: interpretation(routing, request), executed: true, ...result });
+        const interp = interpretation(routing, request);
+        // A chained question: show the arguments the second call really used (taken from the MCP's answer), or that it never ran.
+        if (interp.steps.length > 1) {
+          const done = result.calls.ambitoLicences;
+          interp.steps[1] = done ? { ...interp.steps[1], arguments: done.arguments, executed: true } : { ...interp.steps[1], executed: false };
+        }
+        return send(res, 200, { routing: { ...routing, executed: true }, interpretation: interp, executed: true, ...result });
       }
       const entry = req.method === "GET" && STATIC[url.pathname];
       if (entry) return send(res, 200, await readFile(entry[0]), entry[1]);

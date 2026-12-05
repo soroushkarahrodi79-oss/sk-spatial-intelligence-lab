@@ -40,7 +40,7 @@ try {
   };
 
   const { page, errors } = await newPage({ width: 1440, height: 1000 });
-  assert.equal(await page.locator("#guided-list .chip").count(), 4, "four guided questions");
+  assert.equal(await page.locator("#guided-list .chip").count(), 5, "five guided questions (v0.3 adds the chained ámbito licences)");
   assert.equal(await page.isVisible("#question"), true);
   const w = (await page.locator("#question").boundingBox()).width;
   assert.ok(w > 300, `question field is usable (${w}px)`);
@@ -164,7 +164,7 @@ try {
   assert.equal(await bp.isDisabled("#run"), true);
   assert.equal(await bp.isDisabled("#ask-run"), true);
 
-  console.log("studio question-driven browser check passed: 4 guided questions; interpretation before results; per-family counts equal the MCP's; abstentions run no MCP tool; phases only in the inspector; v0.1 full investigation intact; mobile 390 px without overflow; blocked state ok");
+  console.log("studio question-driven browser check passed: 5 guided questions; interpretation before results; per-family counts equal the MCP's; abstentions run no MCP tool; phases only in the inspector; v0.1 full investigation intact; mobile 390 px without overflow; blocked state ok");
 } finally {
   await browser?.close();
   await studio.close();

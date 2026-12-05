@@ -109,3 +109,7 @@ jobs:
         run: npm run test:studio-question-browser
         env:
           MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
+      - name: Spatial Investigation Studio v0.3 browser check (real MCP)
+        run: npm run test:studio-v03-browser
+        env:
+          MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
