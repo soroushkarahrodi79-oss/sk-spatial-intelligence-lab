@@ -35,7 +35,7 @@ Reglas que atraviesan las capas:
 
 ### Campos afirmables (catálogo de C)
 
-Solo estos campos respaldan cifras. Los parámetros de entrada y los metadatos de lectura (`input.*`, `reading.*`, `shape`) nunca respaldan un dato: dan `CONTRADICTED` con `FIELD_NOT_LICENSABLE`. Cualquier otro campo que exista pero no esté en el catálogo da `NOT_CHECKABLE` con `FIELD_OUTSIDE_CATALOGUE`: C no sabe su unidad, entidad ni periodo, y no los adivina.
+Solo estos campos respaldan cifras. Los parámetros de entrada y los metadatos de lectura (`input.*`, `reading.*`, `shape`) nunca respaldan un dato: dan `CONTRADICTED` con `FIELD_NOT_LICENSABLE`. Cualquier otro campo que exista pero no esté en el catálogo da `NOT_CHECKABLE` con `FIELD_OUTSIDE_CATALOGUE`: C no sabe su unidad, entidad ni periodo, y no los adivina. En `licences_in_lens`, `perFamily` trae un 0 de relleno para las familias no consultadas: solo respaldan cifras las familias de `familiesShown`. Una afirmación vinculada a otra familia da `UNSUPPORTED` con `FAMILY_NOT_QUERIED`; si la respuesta no trae `familiesShown`, `NOT_CHECKABLE` (`FAMILIES_SHOWN_ABSENT`). Las entidades se comparan por estructura, sin depender del orden de las claves.
 
 | Herramienta | Campo | Unidad | Entidad | Periodo |
 |---|---|---|---|---|

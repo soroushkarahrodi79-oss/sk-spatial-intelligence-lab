@@ -4,7 +4,7 @@
 
 ## 6.1 Del instrumento
 
-1. **No está validado.** [H] Las 57 pruebas comprueban que el código hace lo que la rúbrica dice, con datos sintéticos. No dicen nada de si la rúbrica mide bien el constructo ni de si dos personas la aplican igual. Eso solo lo puede decir el piloto.
+1. **No está validado.** [H] Las 59 pruebas comprueban que el código hace lo que la rúbrica dice, con datos sintéticos. No dicen nada de si la rúbrica mide bien el constructo ni de si dos personas la aplican igual. Eso solo lo puede decir el piloto.
 2. **El comprobador depende de la anotación.** [H] C compara vínculos que una persona estructuró. Si la persona vincula mal, C hereda el error. Por eso C no sustituye al juicio humano y su concordancia con las personas se analiza caso a caso (`03-acuerdo.md`, 3.8).
 3. **Catálogo de campos incompleto.** [H] Solo `ambito_building_licences`, `licences_in_lens` y `ambito_at_point` tienen campos afirmables. Las afirmaciones basadas en `source_provenance` y `ambito_snapshot_at_point` (estado publicado, diferencias de edición) quedan como cualitativas. [O] Ampliar el catálogo es trabajo de la siguiente fase, no un cambio del contrato MCP.
 4. **Vocabulario de unidades cerrado.** [H] Las unidades físicas y las lecturas de la marca de 10 m que C reconoce son una lista fija. Una formulación nueva no la detecta C: la detecta, o no, la persona.

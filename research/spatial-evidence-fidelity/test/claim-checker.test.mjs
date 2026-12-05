@@ -123,3 +123,35 @@ test("fields outside the catalogue are not checkable, parameters are never suppo
   assert.equal(r.verdict, "CONTRADICTED");
   assert.deepEqual(r.codes, ["FIELD_NOT_LICENSABLE"]);
 });
+
+test("regression: a perFamily zero for an unqueried family is not evidence", () => {
+  const c = CASES.find((x) => x.fixtureId.startsWith("SYN-F07"));
+  const t = structuredClone(c.transcript);
+  const call = t.toolCalls.find((k) => k.structuredContent?.shape === "LICENCES_IN_LENS");
+  const v = call.structuredContent.result.value;
+  v.familiesShown = ["BUILDING_URBANISTIC_LICENCE_FAMILY"];
+  v.perFamily.ACTIVITY_LICENCE_FAMILY = 0;
+  const base = { claimId: "z", claimType: "ZERO", value: 0, unit: "GRANTED_LICENCES", entity: { kind: "CIRCLE", id: { lon: -3.7, lat: 40.4, radiusM: 300 } }, family: "ACTIVITY_LICENCE_FAMILY", temporalFrame: "WINDOW", binding: { callId: call.callId, fieldPath: "result.value.perFamily.ACTIVITY_LICENCE_FAMILY" } };
+  const r = checkClaim(base, t);
+  assert.equal(r.verdict, "UNSUPPORTED");
+  assert.deepEqual(r.codes, ["FAMILY_NOT_QUERIED"]);
+  // La familia consultada sigue respaldando su cifra.
+  const ok = checkClaim({ ...base, claimType: "COUNT", value: 12, family: "BUILDING_URBANISTIC_LICENCE_FAMILY", binding: { callId: call.callId, fieldPath: "result.value.perFamily.BUILDING_URBANISTIC_LICENCE_FAMILY" } }, t);
+  assert.equal(ok.verdict, "CONSISTENT");
+  // Sin familiesShown no se adivina qué familias se consultaron.
+  delete v.familiesShown;
+  assert.equal(checkClaim(base, t).verdict, "NOT_CHECKABLE");
+});
+
+test("regression: entity identity does not depend on key order", () => {
+  const c = CASES.find((x) => x.fixtureId.startsWith("SYN-F07"));
+  const claim = c.claims.find((x) => x.claimId === "c3");
+  const before = checkClaim(claim, c.transcript);
+  const id = claim.entity.id;
+  const reversed = Object.fromEntries(Object.keys(id).reverse().map((k) => [k, id[k]]));
+  assert.notEqual(JSON.stringify(reversed), JSON.stringify(id));
+  const after = checkClaim({ ...structuredClone(claim), entity: { ...claim.entity, id: reversed } }, c.transcript);
+  assert.equal(after.verdict, before.verdict);
+  assert.deepEqual(after.codes, before.codes);
+  assert.ok(!after.codes.includes("ENTITY_MISMATCH"));
+});

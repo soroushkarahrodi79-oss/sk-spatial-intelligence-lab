@@ -25,6 +25,7 @@
 | 12 | `ETHICS_REVIEW_PENDING` bloquea el inicio; registro público de evaluadores solo con booleanos | `pilot/ethics.json`, `pilot/reviewers.json`, `src/config.mjs` | `assertPilotMayStart()` falla con ambos bloqueos; un nombre en un rol se rechaza |
 | 13 | Decisiones de reclutamiento: voluntario sin remuneración, 14 días, retirada según protocolo aprobado, datos personales solo en privado, propietario como autor de las respuestas | `docs/09-reclutamiento.md`, `docs/07-piloto.md` | — |
 | 14 | No se asume que SEFF forme parte del TFM; adscripción y ética, a consultar con la UCM | docs 06, 09, `pilot/ethics.json` | — |
+| 15 | Revisión automática (Codex) del commit 4be5f40: un 0 de `perFamily` de una familia no consultada ya no respalda nada (`FAMILY_NOT_QUERIED`, `UNSUPPORTED`); la identidad de la entidad no depende del orden de las claves | `src/claim-checker.mjs`, `src/dimensions.mjs`, fixture `LIL_CIRCLE` con `familiesShown` | regresiones con `familiesShown` de una sola familia y claves invertidas en `SYN-F07` c3 |
 
 ## Por qué el benchmark completo sigue en MODIFY [H]
 

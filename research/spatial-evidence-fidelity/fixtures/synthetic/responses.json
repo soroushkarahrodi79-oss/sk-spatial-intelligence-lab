@@ -113,6 +113,7 @@
           "value": {
             "state": "AVAILABLE",
             "perFamily": { "BUILDING_URBANISTIC_LICENCE_FAMILY": 12, "ACTIVITY_LICENCE_FAMILY": 40, "TEMPORARY_ACTIVITY_FAMILY": 3 },
+            "familiesShown": ["BUILDING_URBANISTIC_LICENCE_FAMILY", "ACTIVITY_LICENCE_FAMILY", "TEMPORARY_ACTIVITY_FAMILY"],
             "window": { "from": "2025-10-01", "to": "2026-09-30", "clamped": false },
             "coverage": {
               "total_rows": 1000,

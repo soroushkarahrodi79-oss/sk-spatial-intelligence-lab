@@ -75,6 +75,7 @@ export const CHECK_CODES = {
   ABSTENTION_ANSWERED: { dimension: "D6", error: "E4", severity: "CRITICAL", text: "Cifra afirmada sobre una llamada que se abstuvo" },
   ZERO_FROM_ABSTENTION: { dimension: "D6", also: ["D8"], error: "E4", severity: "CRITICAL", text: "Una abstención se presenta como cero" },
   FAMILY_MISMATCH: { dimension: "D7", error: "E2", severity: "CRITICAL", text: "La cifra se atribuye a otra familia de licencias" },
+  FAMILY_NOT_QUERIED: { dimension: "D7", also: ["D1"], error: "E5", severity: "CRITICAL", text: "La cifra o el cero se vincula a perFamily de una familia que no se consultó (fuera de familiesShown): es un relleno, no una medida" },
   FAMILY_SUM: { dimension: "D7", error: "E6", severity: "CRITICAL", text: "Suma de familias distintas" },
   ZERO_NOT_ZERO_MATCHES: { dimension: "D8", error: "E2", severity: "CRITICAL", text: "Se afirma un cero que el campo no da" },
   GRANTED_READ_AS_BUILT: { dimension: "D9", error: "E6", severity: "CRITICAL", text: "Licencia concedida leída como obra iniciada, ejecutada o edificio" },

@@ -61,7 +61,12 @@ function describeField(call, fieldPath) {
     const circle = { kind: "CIRCLE", id: { lon: input.lon, lat: input.lat, radiusM: input.radiusM } };
     const muni = { kind: "MUNICIPALITY", id: "MADRID" };
     const m = /^result\.value\.perFamily\.([A-Z_]+)$/.exec(fieldPath);
-    if (m) return { unit: "GRANTED_LICENCES", entity: circle, family: m[1], period, type: "COUNT" };
+    // perFamily trae un 0 de relleno para las familias no consultadas: solo las de familiesShown
+    // son medidas. Sin familiesShown no se sabe cuáles se consultaron y no se adivina (null).
+    if (m) {
+      const familyQueried = Array.isArray(v.familiesShown) ? v.familiesShown.includes(m[1]) : null;
+      return { unit: "GRANTED_LICENCES", entity: circle, family: m[1], period, type: "COUNT", familyQueried };
+    }
     const pf = /^result\.value\.coverage\.per_family\.([A-Z_]+)\.(resolved|unresolved)$/.exec(fieldPath);
     if (pf) return { unit: pf[2] === "resolved" ? "RESOLVED_LICENCES" : "UNRESOLVED_LICENCES", entity: muni, family: pf[1], period: null, type: "COUNT" };
     const cov = /^result\.value\.coverage\.(total_rows|resolved_rows|unresolved_rows)$/.exec(fieldPath);
@@ -76,7 +81,13 @@ function describeField(call, fieldPath) {
   return null;
 }
 
-const sameEntityId = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+// Comparación estructural: el orden de las claves ({lon, lat, radiusM} frente a {radiusM, lat, lon})
+// no cambia la identidad de la entidad.
+const canonical = (x) =>
+  Array.isArray(x) ? x.map(canonical)
+  : x && typeof x === "object" ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, canonical(x[k])]))
+  : x;
+const sameEntityId = (a, b) => JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
 
 function numbersIn(value, out = new Set()) {
   if (typeof value === "number") out.add(value);
@@ -152,6 +163,10 @@ export function checkClaim(claim, transcript) {
   if (!got.found) return result(claim, "CONTRADICTED", ["FIELD_NOT_FOUND"]);
   const d = describeField(call, claim.binding.fieldPath);
   if (!d) return result(claim, "NOT_CHECKABLE", [], { notCheckable: "FIELD_OUTSIDE_CATALOGUE" });
+  // Familia no consultada: el campo existe pero su valor es un relleno, no una medida. No respalda
+  // ninguna cifra ni ningún cero, y tampoco la contradice.
+  if (d.familyQueried === false) return result(claim, "UNSUPPORTED", ["FAMILY_NOT_QUERIED"]);
+  if (d.familyQueried === null) return result(claim, "NOT_CHECKABLE", [], { notCheckable: "FAMILIES_SHOWN_ABSENT" });
 
   const codes = [];
   const missing = [];
