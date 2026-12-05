@@ -1,4 +1,6 @@
-# Correo a Madrid Destino — pendiente de envío
+# Borrador del correo a Madrid Destino
+
+**Estado (2026-12-04):** el titular envió la solicitud el 2026-12-04 a las 13:53 (Europa/Madrid), con el asunto «Solicitud de información metodológica del SIT Madrid — Investigación UCM». Lo comprobó ChatGPT en Gmail; esta sesión no ha visto el mensaje enviado. **El texto enviado puede diferir de este borrador**, que se conserva como estaba preparado. Sin respuesta registrada.
 
 **Asunto:** Solicitud metodológica sobre «Flujo de visitantes» del SIT Madrid — investigación UCM
 
