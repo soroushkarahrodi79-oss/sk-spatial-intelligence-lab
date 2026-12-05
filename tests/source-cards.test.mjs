@@ -14,7 +14,7 @@ import { checkedCard, consulted, FIXTURE_HOST, text } from "./fixtures/source-ca
 
 const validate = compileValidator(await loadSchema());
 const evidenceIds = await loadEvidenceIds();
-const TODAY = "2026-12-04";
+const TODAY = "2026-12-05";
 const run = (cards, options = {}) => checkCards(cards.map((card) => ({ file: `${card.id}.json`, card })), { validate, evidenceIds, today: TODAY, ...options });
 const problemsOf = (card, options) => run([card], options).problems;
 const SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "scripts", "source-cards.mjs");
@@ -36,14 +36,17 @@ test("the shipped cards: only mitms-estudios-basicos is filled, and what is stil
     const { stats } = checkCards([{ file, card }], { validate, evidenceIds, today: TODAY });
     assert.equal(stats.checked, 0, `${card.id}: no statement may be 'checked' without being read at its official source`);
   }
-  // The two blocks the owner kept pending are the documentary blockers; --release must name exactly them.
-  // When they are filled from an official extract, update this expectation with that change.
+  // The one block the owner kept pending is the documentary blocker; --release must name exactly it.
+  // When the break review is closed from sufficient documentation, update this expectation with that change.
   const mitms = entries.filter(({ card }) => card.id === "mitms-estudios-basicos");
   const { problems } = checkCards(mitms, { validate, evidenceIds, today: TODAY, release: true, releaseOnly: new Set(["mitms-estudios-basicos"]) });
-  assert.deepEqual(problems.map((message) => message.replace(/^mitms-estudios-basicos\.json (\S+):.*$/, "$1")).sort(), ["coverage.temporal", "methodBreaks.review"]);
+  assert.deepEqual(problems.map((message) => message.replace(/^mitms-estudios-basicos\.json (\S+):.*$/, "$1")).sort(), ["methodBreaks.review"]);
   const card = mitms[0].card;
   assert.equal(card.measures.unitClass, "overnight-presence", "device-presence must not stand for an overnight count");
   assert.equal(card.claimCeiling.level, "descriptive");
+  // Declared coverage only: the producer states a start and no end. Effective availability (gaps in the
+  // published files) is audit evidence in research/, never part of the card.
+  assert.deepEqual({ ...card.coverage.temporal, url: undefined, consultedOn: undefined }, { status: "checked", from: "2022-01", to: "not-declared", resolution: "day", url: undefined, consultedOn: undefined });
   const documentary = card.methodBreaks.items.find((item) => item.dateKind === "documentary-revision");
   assert.equal(documentary?.date, "2023-07-26", "the 2023-07-26 revision is recorded as a documentary date");
   assert.ok(card.methodBreaks.items.every((item) => item.dateKind !== "effective" || item.date !== "2023-07-26"), "it is never an effective date");
@@ -117,7 +120,7 @@ test("consultation dates: real and not in the future; an earlier date is not an 
   for (const bad of ["2026-02-30", "2026-13-01", "2026-00-10", "2027-02-29", "26-11-22", "2026-1-2"]) assert.ok(!isRealDate(bad), bad);
   const cases = {
     "not a calendar date": ["2026-02-30", /not a real calendar date/],
-    "future date": ["2026-12-05", /in the future/],
+    "future date": ["2026-12-06", /in the future/],
   };
   for (const [label, [date, pattern]] of Object.entries(cases)) {
     const card = checkedCard();

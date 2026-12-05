@@ -1,6 +1,6 @@
 # Ficha `mitms-estudios-basicos` — formulaciones para aprobación final
 
-**Estado (2026-12-04):** el titular aprobó en bloque las siete formulaciones limpias y las correcciones de `doesNotMeasure`, `license.reuseConditions` y `brk-01` (ver §11.1 del [diseño](../../docs/tourism-data-guard-v0.1.md)). Donde esta matriz propone `device-presence` para `unitClass`, rige la decisión posterior de usar `overnight-presence`. `coverage.temporal` y `methodBreaks.review` siguen en `[X]`. El texto de abajo se conserva como se preparó.
+**Estado (2026-12-04):** el titular aprobó en bloque las siete formulaciones limpias y las correcciones de `doesNotMeasure`, `license.reuseConditions` y `brk-01` (ver §11.1 del [diseño](../../docs/tourism-data-guard-v0.1.md)). Donde esta matriz propone `device-presence` para `unitClass`, rige la decisión posterior de usar `overnight-presence`. `coverage.temporal` se cerró el 2026-12-05 con los extractos E6–E7; `methodBreaks.review` sigue en `[X]`. El texto de abajo se conserva como se preparó.
 
 **Producto elegido por el titular:** pernoctaciones por zona tipo distrito del estudio básico. **Fecha real de consulta:** 2026-12-04 (Europe/Madrid). Los textos siguientes son propuestas exactas en ES/EN; **no se han escrito en `data/sources/mitms-estudios-basicos.json`**. `CHECKED_CANDIDATE` indica respaldo documental suficiente para solicitar aprobación del texto y el extracto, no estado `checked` de la ficha ni validación científica. Las afirmaciones de la auditoría propia se muestran aparte.
 
@@ -15,6 +15,17 @@
 | E5 | «para fines comerciales y no comerciales»; «Debe citarse al MITMA como fuente de datos»; «Los datos se proporcionan tal y cómo están» | [Licencia de datos abiertos MITMA](https://movilidad-opendata.mitma.es/LICENCIA%20de%20datos%20abiertos%20del%20MITMA%2020201203.pdf), pp. 1–2, §§1–3 | Licencia general de los datos abiertos MITMA. Los apartados 2 y 3 añaden obligaciones de atribución, conservación de metadatos y límites de garantía. |
 
 La portada de la metodología v3 documenta el título de la edición; §1 y la licencia documentan el nombre **histórico** MITMA. Los extractos de arriba son deliberadamente breves; la localización indicada permite comprobar cada formulación completa en el original.
+
+## Extractos de cobertura temporal (aportados el 2026-12-05)
+
+Consulta y verificación visual del informe oficial por ChatGPT el 2026-12-05, según informa el titular; **esta sesión no ha releído el documento** (el proxy bloquea `cdn.transportes.gob.es`) y los extractos no están en el manifiesto SHA-256 como lectura propia. El titular autorizó escribir `coverage.temporal` con ellos.
+
+| ID | Extracto | URL y localización | Alcance |
+|---|---|---|---|
+| E6 | «Se analiza la movilidad desde el día 1 de enero de 2022 en adelante.» | [Metodología MITMS v3](https://cdn.transportes.gob.es/portal-web-transportes/ministerio/bigdata/a3_informe_metodologico_resumen_v3.pdf), §1.2.1, PDF p. 5 (p. 4 impresa) | Inicio declarado del análisis de movilidad (`from: 2022-01`). No declara fecha final (`to: not-declared`). |
+| E7 | Las pernoctaciones figuran entre los productos diarios (PDF p. 6); el nombre de archivo `AAAAMMDD_Pernoctaciones_[zona].csv.gz` confirma la resolución diaria (§4.2.3, PDF p. 21). | misma URL | Resolución del producto (`resolution: day`). El nombre de archivo describe el formato, no que exista un archivo para cada día. |
+
+Campos del bloque en la ficha: `status: checked`, `from: 2022-01`, `to: not-declared`, `resolution: day`, `consultedOn: 2026-12-05`, `url` = la anterior. **Cobertura declarada ≠ disponibilidad efectiva:** la lista pública consultada el 2026-12-04 tiene 1.281 de 1.461 fechas de 2022–2025 y 17 de 184 desde 2025-07-01 ([README, §2](README.md#2-cobertura-temporal-y-estados-de-observación)).
 
 ## Texto exacto propuesto para la ficha
 
@@ -47,7 +58,7 @@ La [licencia oficial, §§2–3](https://movilidad-opendata.mitma.es/LICENCIA%20
 
 | Bloque | Motivo concreto |
 |---|---|
-| `coverage.temporal` | El esquema exige `from`, `to` y `resolution` en un único bloque `checked`. La metodología declara inicio en 2022 y producto diario, pero no una fecha final o un `ongoing` verificable para la disponibilidad efectiva; la lista pública presenta huecos. No usar `2025-12` como cobertura completa del mes. |
+| `coverage.temporal` | **Cerrado el 2026-12-05** como cobertura declarada: `from: 2022-01`, `to: not-declared`, `resolution: day` (extractos E6–E7 de abajo). `not-declared` significa que el productor no declara fecha final; no afirma cobertura continua ni serie vigente. La disponibilidad efectiva (huecos en la lista pública) es auditoría propia y no entra en la ficha. No usar `2025-12` como cobertura completa del mes. |
 | `methodBreaks.review` | La nota confirma una ruptura en 2025 y la metodología v3 registra una revisión en 2023 de `zona_residencia`, sin fecha efectiva de aplicación en los archivos. No está cerrada una revisión exhaustiva de rupturas para este producto. El esquema permite mantener `review` pendiente aun si se aprueba `brk-01`. |
 | Identidad geométrica con los distritos administrativos de Lens | No existe; la auditoría demuestra diferencias. No se expresa como atributo del productor en la ficha. |
 | Efecto cuantitativo de 2025 sobre pernoctaciones | La nota ministerial no lo aporta. `documentedEffect.kind: not-documented` es el valor propuesto; no se imputará una cifra. |
