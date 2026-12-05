@@ -15,7 +15,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_SERVER = path.join(HERE, "..", "mcp", "madrid-evidence", "server.mjs");
 // The pin the MCP server itself reads (v0.5). lens-pin.json is historical (sealed v0.1 evaluation).
-const PIN = JSON.parse(readFileSync(path.join(HERE, "..", "mcp", "madrid-evidence", "lens-pin-v0.5.json"), "utf8"));
+const PIN = JSON.parse(readFileSync(path.join(HERE, "..", "mcp", "madrid-evidence", "lens-pin-v0.5.1.json"), "utf8"));
 export const PINNED_LENS_COMMIT = PIN.commit;
 
 export const STUDIO_VERSION = "0.3.0";

@@ -150,7 +150,7 @@ test("export record and compact reading over the real MCP", { skip: !LENS_ROOT &
       assert.match(record.mcp.verification.serverInfo.version, /^0\.5\.\d+$/);
       assert.equal(record.mcp.verification.tools.length, 5);
       assert.equal(record.mcp.compatibility.ok, true);
-      assert.equal(record.lens.pinnedCommit, "7dd641361ff4a13634c01cee30fc30b0422837a2");
+      assert.equal(record.lens.pinnedCommit, "aa5da4d5b67bcafa6789a954355a8780df7a3799");
       assert.equal(record.lens.verifiedAtStartup.files.length, 12);
       for (const f of record.lens.verifiedAtStartup.files) assert.match(f.sha256, /^[0-9a-f]{64}$/);
       const okCalls = callEntries(response).filter((e) => e.record.status === "OK");
@@ -276,7 +276,7 @@ test("export record and compact reading over the real MCP", { skip: !LENS_ROOT &
     const response = responses["chained ámbito licences (counted)"];
     const reading = buildReading(buildView(response, { include: response.routing.show }), response);
     const head = reading.answer.find((g) => g.sectionId === "ambito-licences").items.map((i) => i.value);
-    assert.deepEqual(head, ["COUNTED", 5, 0]);
+    assert.deepEqual(head, ["COUNTED", 6, 0]);
     const crit = reading.limits.find((g) => g.sectionId === "ambito-licences").items.map((i) => i.label);
     assert.ok(crit.some((l) => /sin geolocalizar/.test(l)));
     assert.ok(crit.some((l) => /marca de proximidad/.test(l)));
