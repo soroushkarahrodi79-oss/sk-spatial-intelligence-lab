@@ -1,0 +1,10 @@
+{
+  "status": "frozen-before-model-evaluation",
+  "frozen_date": "2026-12-07",
+  "cases_sha256": "3e6740d2baa42cd26c3083ffe778369dc0c2975a434e94f14404f95d1cfe59cf",
+  "schema_sha256": "40955be42e83f52a9e97aebfb5f7233d6699c68046c131b38b4ddc66579586bb",
+  "system_prompt_sha256": "9c1244b192556d0539737c9a39f859bfc386ce9dca3638c866540c537574b6af",
+  "expected_outcomes": "fixtures/cases.json",
+  "model_runs_at_freeze": 0,
+  "description": "Eight independent synthetic development cases; expected statuses, reasons, evidence references, values, units, scope and required warnings fixed before the evaluation calls."
+}
