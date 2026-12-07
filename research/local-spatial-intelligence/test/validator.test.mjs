@@ -91,6 +91,16 @@ test("strict structure rejects extra fields and non-finite quantities", () => {
   assert.ok(structuralErrors({ status: "EVIDENCE", abstention_reason: null, claims: [{ text: "bad", value: Infinity, unit: null, evidence_ref: "/x" }], scope: { spatial: "A", temporal: "T" }, warnings: [] }).some((error) => error.includes("finite number")));
 });
 
+test("closure audit: JSON.stringify comparison rejects equivalent objects with reordered keys", async () => {
+  const entry = (await readCases()).cases[0];
+  const result = make(entry);
+  result.scope = { temporal: entry.evidence.scope.temporal, spatial: entry.evidence.scope.spatial };
+  assert.deepStrictEqual(result.scope, entry.evidence.scope);
+  const errors = validateInterpretation(result, entry.evidence, entry.expected);
+  assert.ok(errors.includes("spatial or temporal scope changed from evidence"));
+  assert.ok(errors.includes("scope differs from frozen expectation"));
+});
+
 test("execution is restricted to the three installed model names and loopback", () => {
   assert.deepEqual(MODELS, ["qwen3.5:2b", "qwen3.5:4b", "qwen3.5:9b"]);
   assert.equal(OLLAMA_BASE, "http://127.0.0.1:11434");
