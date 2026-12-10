@@ -27,15 +27,13 @@ Requires **Node.js 22+**. Dependencies are pinned in `package-lock.json`.
 
 ```sh
 npm ci
-npm run validate
-npm run test:copilot
-npm run evaluate:copilot
-npm run check:links
 npx playwright install chromium
-npm run test:browser
+npm test
+MADRID_LENS_ROOT=/path/to/lens-pinned npm run test:lens
+npm run test:online
 ```
 
-`npm test` runs the core check suite. The CI workflow runs additional suites (Spatial Investigation Studio, Madrid Evidence MCP integration against the pinned Lens commit, and the research packages); bringing the local command to full parity with CI is tracked in [issue #56](https://github.com/soroushkarahrodi79-oss/sk-spatial-intelligence-lab/issues/56). Serving the static site needs no build step.
+Checks are grouped in three suites. `npm test` is the autonomous suite (validation, evidence, Copilot, research packages, evaluation seal, Studio local guard and the browser check) and needs no network and no Lens checkout. `npm run test:lens` exercises the real MCP and Studio against the pinned Lens checkout; set `MADRID_LENS_ROOT` to a checkout of the Lens commit in `mcp/madrid-evidence/lens-pin-v0.5.1.json` — without it the suite fails explicitly, and omitted tests are never counted as passed. `npm run test:online` runs the network checks (external links and pinned claim lines). `npm run test:all` runs the three suites in order; CI runs the same suites in separate steps, plus the historical evaluation-lock checks. Run the suites that cover your change before opening the pull request. Serving the static site needs no build step.
 
 ## Pull requests
 

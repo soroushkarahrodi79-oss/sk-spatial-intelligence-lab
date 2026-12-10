@@ -120,15 +120,17 @@ Requires **Node.js 22+**. Dependencies are development-only and pinned in `packa
 
 ```sh
 npm ci
-npm run validate
-npm run test:copilot
-npm run evaluate:copilot
-npm run check:links
 npx playwright install chromium
-npm run test:browser
+npm test
 ```
 
-`npm test` runs every check once Chromium is installed. CI runs the same checks on GitHub Actions. Serving the site needs no build step.
+Checks are grouped in three suites, so what each command covers is explicit:
+
+- `npm test` — the autonomous suite: validation, evidence and source-card checks, Copilot tests and evaluations, the research-package tests, the evaluation-seal verification, the transcript verifier and v0.3 scorer, the Studio local guard, and the browser check. It needs no network and no Lens checkout, only Chromium for the browser check.
+- `npm run test:lens` — the suites that exercise the real MCP and Studio against the pinned Lens checkout. Set `MADRID_LENS_ROOT` to a checkout of the Lens commit in `mcp/madrid-evidence/lens-pin-v0.5.1.json`; without it, the suite fails explicitly and omitted tests are never counted as passed.
+- `npm run test:online` — the network checks: external links and the pinned claim lines of the evidence catalog.
+
+`npm run test:all` runs the three suites in order. CI runs the same three suites in separate steps, plus the historical evaluation-lock checks, which stay CI-only because they fetch the locked commit and compare the sealed evaluation files byte for byte. Serving the site needs no build step.
 
 ## Deployment and safety
 
