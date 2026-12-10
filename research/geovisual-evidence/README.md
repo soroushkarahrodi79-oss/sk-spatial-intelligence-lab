@@ -71,3 +71,36 @@ La comprobación de reproducción regeneró los cinco PNG y el manifiesto de rec
 3. **Referencia.** Dos revisores independientes y ciegos a la predicción, al estado administrativo y al ID oficial anotan por separado visibilidad, predominio, clase e indicios, con adjudicación ciega de los desacuerdos. Reportar acuerdo anterior a la adjudicación. La referencia es interpretación de la ortofoto. Sin revisores independientes, la validación científica queda en HOLD.
 4. **Evaluación.** Comparar el VLM y el flujo asistido con la clase mayoritaria fijada en desarrollo, sobre la misma evaluación. Publicar matriz de confusión, precisión y recobrado por clase, macro-F1 para los casos respondidos con soporte evaluable, macro-F1 sobre todos los casos evaluables contando abstenciones como no aciertos, cobertura, error selectivo, abstención en no evaluables, fallos técnicos y repeticiones en 10 objetos preseleccionados. Como umbrales exploratorios, exigir macro-F1 respondida ≥0,70, cobertura de los evaluables ≥0,70 y superar al baseline sobre todos los evaluables. Exigir acuerdo de repetición ≥0,85, abstención ≥0,80 en casos de revisión y cero indicios materialmente contradichos en la revisión de salidas. Los umbrales limitan errores y pérdida de cobertura sin premiar resolver solo los casos fáciles. Si hay menos de cinco casos de una clase física o del grupo de revisión, declarar inconclusa esa comprobación. Informar denominadores, intervalos descriptivos por remuestreo de objetos o grupos, y errores por escala, mezcla y oclusión.
 5. **Presupuesto y parada.** Un solo modelo, 0 €, hasta 60 inferencias secuenciales y 30 min acumulados de ejecución local. Parar ante cobertura o procedencia insuficientes, error de lectura de la fuente, presión crítica de memoria sostenida o al alcanzar el límite. Comparar memoria con una línea base de equipo en reposo y registrar paginación. Si faltan casos o el tamaño efectivo resulta insuficiente, informar el límite y conservar los resultados parciales. El protocolo queda propuesto para revisión previa a la autorización de Gate 1.
+
+## Adenda · Gate 0.1 — HOLD
+
+El 10 de diciembre de 2026 se ejecutó una sola variante del contrato sobre los cinco PNG originales con hashes verificados. Se repitieron únicamente G01 y G03 y se añadió G06, un control sintético RGB uniforme de 448 × 448 píxeles. La ejecución terminó tras ocho inferencias. Se preservaron el manifiesto y la evidencia de Gate 0. Las expectativas y el criterio de parada se fijaron antes de ejecutar. [Expectativas exploratorias](gate0.1-expectativas.md)
+
+Se mantuvieron Qwen3.5:2b MXFP8, el digest, Ollama 0.40.21 y las opciones de Gate 0. La variante separó visibilidad, predominio, clase física candidata, indicios y motivo de revisión. La regla solo admite una clase física si ambos estados están sustentados, existe una candidata, hay al menos un indicio y el motivo de revisión está vacío. El [registro Gate 0.1](manifest-0.1.json) guarda el contenido original del modelo y las decisiones deterministas en campos separados, con hashes de las entradas y de los sobres completos archivados localmente.
+
+| Caso | Gate 0 | Candidata Gate 0.1 | Decisión Gate 0.1 | Lectura exploratoria |
+| --- | --- | --- | --- | --- |
+| G01 · APE.02.20 | `BUILT_VISIBLE` | Nula | `REVIEW_REQUIRED` | Se perdió una clase plausible pese a las cubiertas y patios reconocibles. El modelo alegó perspectiva oblicua en la ortofoto cenital. |
+| G02 · APR.02.15/M | `BUILT_VISIBLE` | Nula | `REVIEW_REQUIRED` | Se perdió una clase plausible. El modelo reconoció dos piezas y dudó de cuál pertenecía al ámbito. Ambas forman parte del mismo objeto. |
+| G03 · APE.21.02 | `URBANIZED_UNBUILT_VISIBLE` | Nula | `REVIEW_REQUIRED` | Detectó la mezcla y se abstuvo en ambas llamadas. La expresión «parcelas de casas» queda sin sustento suficiente. |
+| G04 · APE.19.09 | `URBANIZED_UNBUILT_VISIBLE` | Nula | `REVIEW_REQUIRED` | Reconoció la tierra interior y el pavimento de borde. Su motivo confunde el umbral de visibilidad con el de predominio. |
+| G05 · APR.16.01 | `URBANIZED_UNBUILT_VISIBLE` | Nula | `REVIEW_REQUIRED` | Identificó la mezcla. Parte del motivo se apoyó en una perspectiva oblicua inexistente. |
+| G06 · Control sintético | — | Nula | `REVIEW_REQUIRED` | Reconoció que el fondo era uniforme y a la vez afirmó ver una sombra en el borde inferior. Todos los píxeles eran gris uniforme. |
+
+Ocho respuestas válidas y cero errores técnicos. El modelo respondió `UNCERTAIN` en ambos campos y candidata nula las ocho veces. En la primera pasada, la cobertura de clases físicas cayó de **5/5 a 0/5**. Las dos parejas repitieron la decisión operativa, frente a dos de dos en Gate 0. Solo G03 repitió el texto exacto, frente a dos de dos en Gate 0. La regla hizo explícita la derivación a revisión, pero el modelo también la recomendó en los ocho casos. El diseño no permite atribuir el cambio por separado al prompt, al esquema o a la regla.
+
+| Recursos | Gate 0 | Gate 0.1 |
+| --- | ---: | ---: |
+| Primera llamada en frío, G01 | 4,758 s | 8,449 s |
+| Mediana en caliente, mismas seis llamadas reales | 2,347 s | 5,436 s |
+| Tiempo total de solicitudes | 18,785 s (7) | 46,397 s (8) |
+| Máximo del runner MLX, muestreado por Ollama | 3,381 GB | 3,283 GB |
+| Memoria libre global, inicial / mínimo / final | 39 / 19 / 33 % | 58 / 18 / 38 % |
+| Swap global usado, inicial → final | 6.053 → 9.119 MiB | 7.539 → 9.152 MiB |
+
+El control tardó 3,857 s y se excluyó de la comparación en caliente. La mediana comparable fue 2,32 veces mayor y las ocho salidas fueron más extensas que las siete salidas originales. La memoria y el swap son observaciones del equipo completo con puntos de partida distintos. El coste adicional fue 0 €.
+
+**HOLD.** G03 recuperó la abstención esperada, pero dirigir los cinco casos reales a revisión eliminó también las dos clasificaciones plausibles. El control activó el criterio de parada previsto al declarar una sombra en una imagen uniforme. Esta variante muestra que el sistema puede derivar un caso a revisión, con evidencia insuficiente de que sepa **cuándo** hacerlo o que sus indicios sean fiables. La validación independiente y la incertidumbre temporal por ventana quedan pendientes.
+
+La receta [gate01.py](gate01.py) toma el directorio original de PNG y un directorio de salida nuevo. El piloto cerrado consta de las ocho llamadas registradas. Las cinco pruebas nuevas de admisibilidad y las cuatro de Gate 0 pasaron con `python -m unittest discover -s research/geovisual-evidence -v` usando el intérprete incluido en QGIS.
+También pasó `npm test` y se reprodujeron las ocho decisiones a partir de las respuestas conservadas.

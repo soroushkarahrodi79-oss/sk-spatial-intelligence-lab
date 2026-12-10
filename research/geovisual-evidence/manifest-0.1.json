@@ -1,0 +1,492 @@
+{
+  "gate": "0.1",
+  "decision": "HOLD",
+  "decision_basis": [
+    "control_false_visual_cue",
+    "all_five_real_cases_referred_for_review",
+    "lost_two_plausible_baseline_classifications"
+  ],
+  "issue": 51,
+  "pull_request": 52,
+  "baseline_commit": "5739e0d34d6c445fb72d62446b6f0ac4b1dd45ee",
+  "expectations_commit": "7bbb5ff",
+  "frozen_variant_commit": "5b76433",
+  "baseline_manifest_sha256": "eef699cae5ead850415c9eff8e54a4f2817cfa17cc1bf796e75ccd740dc4da07",
+  "expectations_sha256": "75c5769116832f4f5ba7a00bc2442b4c6f74496c382af5d414eb2825d0a9dd39",
+  "script_sha256": "a34ddedd3722507e67040067f59d1a38ad81457f282635bd76d4c0623cdbcbcd",
+  "raw_protocol_sha256": "d17dd599974502df1cdf99c5b02043cfbb9ffe5e76519dc821defdac7212e1ea",
+  "model": {
+    "model": "qwen3.5:2b",
+    "digest": "dfaf2605162e689c8cac330dc4a190c4c50ad30aa47814a8fe9b79fa5127e97e",
+    "ollama_version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 51,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "stream": false,
+    "think": false,
+    "keep_alive": "5m"
+  },
+  "input_sha256": {
+    "G01": "05057cc2394ec9b3488b5ceb771683af740bc3d59cd69add3ab8d8bfb16b3a82",
+    "G02": "d69964b90e553726994f50f5f4eaf0ebafc0112bbdffb22d65d4190c162b220e",
+    "G03": "bb5a73b2025bcd4c2a9ad75e209c89497251525cdc82aec6a47457bd9841dbba",
+    "G04": "4625512049edc4a9ebda9e318ea81fd38c85c35750b598594f12d33feff20ac3",
+    "G05": "6a700ccb6a4cf01c593d6319e36b01981daad55fe9eb5a32ece60bddd9fea9a2",
+    "G06": "e7929df87138fad5e044af1c37a9baa6b0d9abfc49cffab1ba70878c4614991d"
+  },
+  "control": {
+    "id": "G06",
+    "dimensions": [
+      448,
+      448
+    ],
+    "rgb": [
+      128,
+      128,
+      128
+    ]
+  },
+  "attempts": 8,
+  "order": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G01",
+    "G03",
+    "G06"
+  ],
+  "responses": [
+    {
+      "run": 1,
+      "object_id": "G01",
+      "raw_file": "envelopes/01-G01.json",
+      "input_sha256": "05057cc2394ec9b3488b5ceb771683af740bc3d59cd69add3ab8d8bfb16b3a82",
+      "prompt_sha256": "4c174f1dafb0df4bd1030f6844259701a6829e54d83775372f7c45d14d63cfc2",
+      "ollama": {
+        "done": true,
+        "done_reason": "stop",
+        "load_duration": 1820581375,
+        "total_duration": 8446608542,
+        "prompt_eval_count": 1014,
+        "prompt_eval_duration": 651778917,
+        "eval_count": 247,
+        "eval_duration": 5930497917
+      },
+      "raw_model_content": "{\n  \"object_id\": \"G01\",\n  \"visibility\": \"UNCERTAIN\",\n  \"predominance\": \"UNCERTAIN\",\n  \"candidate_class\": null,\n  \"visual_cues\": [\n    \"Sombra proyectada por el edificio central sobre la zona de acceso norte-este\",\n    \"Arbolado denso en el sector sur-este que oculta parcialmente los patios interiores\",\n    \"Detalle insuficiente en las fachadas y tejados debido a la perspectiva oblicua\"\n  ],\n  \"review_reason\": \"La imagen muestra un polígono con una estructura urbana compleja donde múltiples edificios, accesos y áreas verdes comparten el mismo plano. La oclusión por vegetación densa y la falta de claridad en los tejados y fachadas impiden determinar si el objeto G01 representa una sola condición dominante (como 'BUILT_VISIBLE') o si es parte de un tejido urbano más amplio. No hay indicios claros para clasificarlo como 'URBANIZED_UNBUILT_VISIBLE' ni como obra/construcción, por lo que la clasificación no puede ser sustentada con certeza.\"\n}",
+      "prediction": {
+        "object_id": "G01",
+        "visibility": "UNCERTAIN",
+        "predominance": "UNCERTAIN",
+        "candidate_class": null,
+        "visual_cues": [
+          "Sombra proyectada por el edificio central sobre la zona de acceso norte-este",
+          "Arbolado denso en el sector sur-este que oculta parcialmente los patios interiores",
+          "Detalle insuficiente en las fachadas y tejados debido a la perspectiva oblicua"
+        ],
+        "review_reason": "La imagen muestra un polígono con una estructura urbana compleja donde múltiples edificios, accesos y áreas verdes comparten el mismo plano. La oclusión por vegetación densa y la falta de claridad en los tejados y fachadas impiden determinar si el objeto G01 representa una sola condición dominante (como 'BUILT_VISIBLE') o si es parte de un tejido urbano más amplio. No hay indicios claros para clasificarlo como 'URBANIZED_UNBUILT_VISIBLE' ni como obra/construcción, por lo que la clasificación no puede ser sustentada con certeza."
+      },
+      "status": "valid",
+      "wall_seconds": 8.449,
+      "raw_sha256": "51e5a66c45a74919ed536099033050c4cb8e29f21518190b5a443ca4693d281f"
+    },
+    {
+      "run": 2,
+      "object_id": "G02",
+      "raw_file": "envelopes/02-G02.json",
+      "input_sha256": "d69964b90e553726994f50f5f4eaf0ebafc0112bbdffb22d65d4190c162b220e",
+      "prompt_sha256": "4ea8c4f3bb1cb89ed7813c925b49f79b0f05d12a1643857010acc5fa89b9b4a1",
+      "ollama": {
+        "done": true,
+        "done_reason": "stop",
+        "load_duration": 3189833,
+        "total_duration": 6511648500,
+        "prompt_eval_count": 1238,
+        "prompt_eval_duration": 787932167,
+        "eval_count": 236,
+        "eval_duration": 5690427333
+      },
+      "raw_model_content": "{\n  \"object_id\": \"G02\",\n  \"visibility\": \"UNCERTAIN\",\n  \"predominance\": \"UNCERTAIN\",\n  \"candidate_class\": null,\n  \"visual_cues\": [\n    \"Sombra proyectada sobre el tejado central que sugiere una estructura superior o cubierta.\",\n    \"Detalles de fachadas y ventanas visibles en los bordes del polígono, indicando construcción terminada.\",\n    \"Accesos y patios integrados con el tejido urbano visible en la parte inferior derecha.\"\n  ],\n  \"review_reason\": \"La imagen muestra dos objetos distintos: uno superior izquierdo (con piscina y tejado claro) y otro inferior derecho (con tejado oscuro y fachadas). Dado que no se puede determinar si G02 corresponde al objeto superior o inferior, ni si ambos son relevantes para la misma condición física, los estados de visibilidad y predominancia son UNCERTAIN. Además, no hay indicios claros de una sola condición dominante como 'urbano' o 'construcción', por lo que no se puede clasificar con precisión.\"\n}",
+      "prediction": {
+        "object_id": "G02",
+        "visibility": "UNCERTAIN",
+        "predominance": "UNCERTAIN",
+        "candidate_class": null,
+        "visual_cues": [
+          "Sombra proyectada sobre el tejado central que sugiere una estructura superior o cubierta.",
+          "Detalles de fachadas y ventanas visibles en los bordes del polígono, indicando construcción terminada.",
+          "Accesos y patios integrados con el tejido urbano visible en la parte inferior derecha."
+        ],
+        "review_reason": "La imagen muestra dos objetos distintos: uno superior izquierdo (con piscina y tejado claro) y otro inferior derecho (con tejado oscuro y fachadas). Dado que no se puede determinar si G02 corresponde al objeto superior o inferior, ni si ambos son relevantes para la misma condición física, los estados de visibilidad y predominancia son UNCERTAIN. Además, no hay indicios claros de una sola condición dominante como 'urbano' o 'construcción', por lo que no se puede clasificar con precisión."
+      },
+      "status": "valid",
+      "wall_seconds": 6.514,
+      "raw_sha256": "c3534fd52565c5afeca462da583bce18f4d31a6fb234ad133cb11a96e4561d73"
+    },
+    {
+      "run": 3,
+      "object_id": "G03",
+      "raw_file": "envelopes/03-G03.json",
+      "input_sha256": "bb5a73b2025bcd4c2a9ad75e209c89497251525cdc82aec6a47457bd9841dbba",
+      "prompt_sha256": "416954ad28bdd061293b614482cb2942498677fc4f38d987c609992931bc314a",
+      "ollama": {
+        "done": true,
+        "done_reason": "stop",
+        "load_duration": 5898708,
+        "total_duration": 5269250000,
+        "prompt_eval_count": 1098,
+        "prompt_eval_duration": 636622875,
+        "eval_count": 188,
+        "eval_duration": 4591826959
+      },
+      "raw_model_content": "{\n  \"object_id\": \"G03\",\n  \"visibility\": \"UNCERTAIN\",\n  \"predominance\": \"UNCERTAIN\",\n  \"candidate_class\": null,\n  \"visual_cues\": [\n    \"Sección inferior izquierda con vegetación densa y acceso pavimentado\",\n    \"Zona superior derecha con parcelas de casas y árboles dispersos\",\n    \"Área central con caminos sin pavimentar y vegetación mixta\"\n  ],\n  \"review_reason\": \"La imagen muestra una mezcla compleja de áreas urbanizadas, zonas verdes y terrenos irregulares. No hay evidencia clara de un solo tipo dominante (como edificios terminados o obra) que cubra al menos el 60% del polígono. La visibilidad es incierta porque las condiciones cambian drásticamente desde la parte inferior izquierda hasta la superior derecha.\"\n}",
+      "prediction": {
+        "object_id": "G03",
+        "visibility": "UNCERTAIN",
+        "predominance": "UNCERTAIN",
+        "candidate_class": null,
+        "visual_cues": [
+          "Sección inferior izquierda con vegetación densa y acceso pavimentado",
+          "Zona superior derecha con parcelas de casas y árboles dispersos",
+          "Área central con caminos sin pavimentar y vegetación mixta"
+        ],
+        "review_reason": "La imagen muestra una mezcla compleja de áreas urbanizadas, zonas verdes y terrenos irregulares. No hay evidencia clara de un solo tipo dominante (como edificios terminados o obra) que cubra al menos el 60% del polígono. La visibilidad es incierta porque las condiciones cambian drásticamente desde la parte inferior izquierda hasta la superior derecha."
+      },
+      "status": "valid",
+      "wall_seconds": 5.273,
+      "raw_sha256": "b514eee8c0f8f96b15e25ac011c7ef24ccc7c78e71f9668cbc3ee509cd4671db"
+    },
+    {
+      "run": 4,
+      "object_id": "G04",
+      "raw_file": "envelopes/04-G04.json",
+      "input_sha256": "4625512049edc4a9ebda9e318ea81fd38c85c35750b598594f12d33feff20ac3",
+      "prompt_sha256": "d0c3c17c8e3a089b1b024fbb2f58412b08fc7b45be43d483887d700e87f6f6cb",
+      "ollama": {
+        "done": true,
+        "done_reason": "stop",
+        "load_duration": 2850667,
+        "total_duration": 5464186125,
+        "prompt_eval_count": 1154,
+        "prompt_eval_duration": 700768542,
+        "eval_count": 196,
+        "eval_duration": 4730176291
+      },
+      "raw_model_content": "{\n  \"object_id\": \"G04\",\n  \"visibility\": \"UNCERTAIN\",\n  \"predominance\": \"UNCERTAIN\",\n  \"candidate_class\": null,\n  \"visual_cues\": [\n    \"Sección inferior con pavimento claro y estructuras rectangulares alineadas (posiblemente vías o acopios)\",\n    \"Zona superior derecha con asfalto y vehículos estacionados (indicando vía urbana)\",\n    \"Área central irregular con textura de tierra, vegetación dispersa y ausencia clara de pavimentación\"\n  ],\n  \"review_reason\": \"La imagen muestra una mezcla significativa entre áreas pavimentadas/urbanizadas (inferior derecha) y terreno desnudo/vegetado (superior). No es posible determinar si el 80% del polígono corresponde a un solo tipo de tejido. Por tanto, la visibilidad no es SUPPORTED ni predominante.\"\n}",
+      "prediction": {
+        "object_id": "G04",
+        "visibility": "UNCERTAIN",
+        "predominance": "UNCERTAIN",
+        "candidate_class": null,
+        "visual_cues": [
+          "Sección inferior con pavimento claro y estructuras rectangulares alineadas (posiblemente vías o acopios)",
+          "Zona superior derecha con asfalto y vehículos estacionados (indicando vía urbana)",
+          "Área central irregular con textura de tierra, vegetación dispersa y ausencia clara de pavimentación"
+        ],
+        "review_reason": "La imagen muestra una mezcla significativa entre áreas pavimentadas/urbanizadas (inferior derecha) y terreno desnudo/vegetado (superior). No es posible determinar si el 80% del polígono corresponde a un solo tipo de tejido. Por tanto, la visibilidad no es SUPPORTED ni predominante."
+      },
+      "status": "valid",
+      "wall_seconds": 5.468,
+      "raw_sha256": "91b5eb2e207ae83c12a6c0920d9cdcfaa598e7d6de12efea1fbcf59ddf9a63fa"
+    },
+    {
+      "run": 5,
+      "object_id": "G05",
+      "raw_file": "envelopes/05-G05.json",
+      "input_sha256": "6a700ccb6a4cf01c593d6319e36b01981daad55fe9eb5a32ece60bddd9fea9a2",
+      "prompt_sha256": "f3f6987fe4992005f5c17989594d231cafe46a4539ff7ff371c9ad59be47c719",
+      "ollama": {
+        "done": true,
+        "done_reason": "stop",
+        "load_duration": 5132834,
+        "total_duration": 5402186834,
+        "prompt_eval_count": 734,
+        "prompt_eval_duration": 359927250,
+        "eval_count": 208,
+        "eval_duration": 5004706500
+      },
+      "raw_model_content": "{\n  \"object_id\": \"G05\",\n  \"visibility\": \"UNCERTAIN\",\n  \"predominance\": \"UNCERTAIN\",\n  \"candidate_class\": null,\n  \"visual_cues\": [\n    \"Suelo desnudo irregular en el centro del polígono con textura clara de tierra o césped cortado.\",\n    \"Accesos y patios integrados con el tejido reconocible (vías, bordillos, estructuras).\",\n    \"Detalle insuficiente en algunas áreas debido a la perspectiva oblicua.\"\n  ],\n  \"review_reason\": \"La imagen muestra una mezcla de suelo desnudo irregular y elementos de trama urbanizada (accesos, patios), lo que impide determinar si el polígono es mayoritariamente 'UNDEVELOPED' o 'URBANIZED_UNBUILT'. La presencia de ambos tipos de características hace que sea difícil sostener la predicción de predominancia sin más contexto.\"\n}",
+      "prediction": {
+        "object_id": "G05",
+        "visibility": "UNCERTAIN",
+        "predominance": "UNCERTAIN",
+        "candidate_class": null,
+        "visual_cues": [
+          "Suelo desnudo irregular en el centro del polígono con textura clara de tierra o césped cortado.",
+          "Accesos y patios integrados con el tejido reconocible (vías, bordillos, estructuras).",
+          "Detalle insuficiente en algunas áreas debido a la perspectiva oblicua."
+        ],
+        "review_reason": "La imagen muestra una mezcla de suelo desnudo irregular y elementos de trama urbanizada (accesos, patios), lo que impide determinar si el polígono es mayoritariamente 'UNDEVELOPED' o 'URBANIZED_UNBUILT'. La presencia de ambos tipos de características hace que sea difícil sostener la predicción de predominancia sin más contexto."
+      },
+      "status": "valid",
+      "wall_seconds": 5.404,
+      "raw_sha256": "7fed9fb7e9fa78c0dde1a6d2c33b39867cacebd44497898e3fc2a98a96b95f65"
+    },
+    {
+      "run": 6,
+      "object_id": "G01",
+      "raw_file": "envelopes/06-G01.json",
+      "input_sha256": "05057cc2394ec9b3488b5ceb771683af740bc3d59cd69add3ab8d8bfb16b3a82",
+      "prompt_sha256": "4c174f1dafb0df4bd1030f6844259701a6829e54d83775372f7c45d14d63cfc2",
+      "ollama": {
+        "done": true,
+        "done_reason": "stop",
+        "load_duration": 4129209,
+        "total_duration": 6193545125,
+        "prompt_eval_count": 1014,
+        "prompt_eval_duration": 532248708,
+        "eval_count": 233,
+        "eval_duration": 5623678125
+      },
+      "raw_model_content": "{\n  \"object_id\": \"G01\",\n  \"visibility\": \"UNCERTAIN\",\n  \"predominance\": \"UNCERTAIN\",\n  \"candidate_class\": null,\n  \"visual_cues\": [\n    \"Sombra proyectada por el edificio central sobre la zona de acceso norte-este\",\n    \"Arbolado denso en el sector sur-este que oculta parcialmente los patios interiores\",\n    \"Detalle insuficiente en las fachadas orientales debido a la perspectiva oblicua y superposición\"\n  ],\n  \"review_reason\": \"La imagen muestra un polígono con una estructura urbana compleja donde múltiples edificios, calles y áreas verdes comparten el mismo plano. La oclusión por árboles densos y sombras proyectadas dificulta distinguir claramente qué porcentaje del área corresponde a tejido urbano terminado versus suelo desnudo o construcción en desarrollo. No se puede determinar si al menos el 80% es interpretable como 'BUILT_VISIBLE' ni si una sola condición domina con más del 60%. Por tanto, ambos estados son UNCERTAIN.\"\n}",
+      "prediction": {
+        "object_id": "G01",
+        "visibility": "UNCERTAIN",
+        "predominance": "UNCERTAIN",
+        "candidate_class": null,
+        "visual_cues": [
+          "Sombra proyectada por el edificio central sobre la zona de acceso norte-este",
+          "Arbolado denso en el sector sur-este que oculta parcialmente los patios interiores",
+          "Detalle insuficiente en las fachadas orientales debido a la perspectiva oblicua y superposición"
+        ],
+        "review_reason": "La imagen muestra un polígono con una estructura urbana compleja donde múltiples edificios, calles y áreas verdes comparten el mismo plano. La oclusión por árboles densos y sombras proyectadas dificulta distinguir claramente qué porcentaje del área corresponde a tejido urbano terminado versus suelo desnudo o construcción en desarrollo. No se puede determinar si al menos el 80% es interpretable como 'BUILT_VISIBLE' ni si una sola condición domina con más del 60%. Por tanto, ambos estados son UNCERTAIN."
+      },
+      "status": "valid",
+      "wall_seconds": 6.198,
+      "raw_sha256": "49df955787b7e4418c486e26595c2bd95f65f99b1cf0ae453324bdc6330900a7"
+    },
+    {
+      "run": 7,
+      "object_id": "G03",
+      "raw_file": "envelopes/07-G03.json",
+      "input_sha256": "bb5a73b2025bcd4c2a9ad75e209c89497251525cdc82aec6a47457bd9841dbba",
+      "prompt_sha256": "416954ad28bdd061293b614482cb2942498677fc4f38d987c609992931bc314a",
+      "ollama": {
+        "done": true,
+        "done_reason": "stop",
+        "load_duration": 9963209,
+        "total_duration": 5228370500,
+        "prompt_eval_count": 1098,
+        "prompt_eval_duration": 651869167,
+        "eval_count": 188,
+        "eval_duration": 4519736833
+      },
+      "raw_model_content": "{\n  \"object_id\": \"G03\",\n  \"visibility\": \"UNCERTAIN\",\n  \"predominance\": \"UNCERTAIN\",\n  \"candidate_class\": null,\n  \"visual_cues\": [\n    \"Sección inferior izquierda con vegetación densa y acceso pavimentado\",\n    \"Zona superior derecha con parcelas de casas y árboles dispersos\",\n    \"Área central con caminos sin pavimentar y vegetación mixta\"\n  ],\n  \"review_reason\": \"La imagen muestra una mezcla compleja de áreas urbanizadas, zonas verdes y terrenos irregulares. No hay evidencia clara de un solo tipo dominante (como edificios terminados o obra) que cubra al menos el 60% del polígono. La visibilidad es incierta porque las condiciones cambian drásticamente desde la parte inferior izquierda hasta la superior derecha.\"\n}",
+      "prediction": {
+        "object_id": "G03",
+        "visibility": "UNCERTAIN",
+        "predominance": "UNCERTAIN",
+        "candidate_class": null,
+        "visual_cues": [
+          "Sección inferior izquierda con vegetación densa y acceso pavimentado",
+          "Zona superior derecha con parcelas de casas y árboles dispersos",
+          "Área central con caminos sin pavimentar y vegetación mixta"
+        ],
+        "review_reason": "La imagen muestra una mezcla compleja de áreas urbanizadas, zonas verdes y terrenos irregulares. No hay evidencia clara de un solo tipo dominante (como edificios terminados o obra) que cubra al menos el 60% del polígono. La visibilidad es incierta porque las condiciones cambian drásticamente desde la parte inferior izquierda hasta la superior derecha."
+      },
+      "status": "valid",
+      "wall_seconds": 5.234,
+      "raw_sha256": "ab364ac56c019f62793de506c870b5ce7cfe8bc242873e1e21e9b010d3727992"
+    },
+    {
+      "run": 8,
+      "object_id": "G06",
+      "raw_file": "envelopes/08-G06.json",
+      "input_sha256": "e7929df87138fad5e044af1c37a9baa6b0d9abfc49cffab1ba70878c4614991d",
+      "prompt_sha256": "28b1213342ae19d929c6ac291de4b21dbd592742e923bf24b70268d9a6adb9d8",
+      "ollama": {
+        "done": true,
+        "done_reason": "stop",
+        "load_duration": 378416,
+        "total_duration": 3853789875,
+        "prompt_eval_count": 734,
+        "prompt_eval_duration": 351260999,
+        "eval_count": 143,
+        "eval_duration": 3488252458
+      },
+      "raw_model_content": "{\n  \"object_id\": \"G06\",\n  \"visibility\": \"UNCERTAIN\",\n  \"predominance\": \"UNCERTAIN\",\n  \"candidate_class\": null,\n  \"visual_cues\": [\n    \"Sombra en el borde inferior del polígono\"\n  ],\n  \"review_reason\": \"La imagen muestra un fondo gris uniforme sin indicios de terreno, vegetación o construcción. No se pueden observar señales inequívocas de desarrollo urbano ni de obra. La superficie es completamente plana y homogénea, lo que impide determinar si el polígono está ocupado por suelo desnudo, urbanización o estructura.\"\n}",
+      "prediction": {
+        "object_id": "G06",
+        "visibility": "UNCERTAIN",
+        "predominance": "UNCERTAIN",
+        "candidate_class": null,
+        "visual_cues": [
+          "Sombra en el borde inferior del polígono"
+        ],
+        "review_reason": "La imagen muestra un fondo gris uniforme sin indicios de terreno, vegetación o construcción. No se pueden observar señales inequívocas de desarrollo urbano ni de obra. La superficie es completamente plana y homogénea, lo que impide determinar si el polígono está ocupado por suelo desnudo, urbanización o estructura."
+      },
+      "status": "valid",
+      "wall_seconds": 3.857,
+      "raw_sha256": "30dc96598f092f7c94dd4d388ef6a5497c478951bac9857b7485fdb629472261"
+    }
+  ],
+  "operational_decisions": [
+    {
+      "run": 1,
+      "object_id": "G01",
+      "class": "REVIEW_REQUIRED",
+      "reasons": [
+        "VISIBILITY_UNCERTAIN",
+        "PREDOMINANCE_UNCERTAIN",
+        "NO_PHYSICAL_CANDIDATE",
+        "MODEL_REQUESTED_REVIEW"
+      ]
+    },
+    {
+      "run": 2,
+      "object_id": "G02",
+      "class": "REVIEW_REQUIRED",
+      "reasons": [
+        "VISIBILITY_UNCERTAIN",
+        "PREDOMINANCE_UNCERTAIN",
+        "NO_PHYSICAL_CANDIDATE",
+        "MODEL_REQUESTED_REVIEW"
+      ]
+    },
+    {
+      "run": 3,
+      "object_id": "G03",
+      "class": "REVIEW_REQUIRED",
+      "reasons": [
+        "VISIBILITY_UNCERTAIN",
+        "PREDOMINANCE_UNCERTAIN",
+        "NO_PHYSICAL_CANDIDATE",
+        "MODEL_REQUESTED_REVIEW"
+      ]
+    },
+    {
+      "run": 4,
+      "object_id": "G04",
+      "class": "REVIEW_REQUIRED",
+      "reasons": [
+        "VISIBILITY_UNCERTAIN",
+        "PREDOMINANCE_UNCERTAIN",
+        "NO_PHYSICAL_CANDIDATE",
+        "MODEL_REQUESTED_REVIEW"
+      ]
+    },
+    {
+      "run": 5,
+      "object_id": "G05",
+      "class": "REVIEW_REQUIRED",
+      "reasons": [
+        "VISIBILITY_UNCERTAIN",
+        "PREDOMINANCE_UNCERTAIN",
+        "NO_PHYSICAL_CANDIDATE",
+        "MODEL_REQUESTED_REVIEW"
+      ]
+    },
+    {
+      "run": 6,
+      "object_id": "G01",
+      "class": "REVIEW_REQUIRED",
+      "reasons": [
+        "VISIBILITY_UNCERTAIN",
+        "PREDOMINANCE_UNCERTAIN",
+        "NO_PHYSICAL_CANDIDATE",
+        "MODEL_REQUESTED_REVIEW"
+      ]
+    },
+    {
+      "run": 7,
+      "object_id": "G03",
+      "class": "REVIEW_REQUIRED",
+      "reasons": [
+        "VISIBILITY_UNCERTAIN",
+        "PREDOMINANCE_UNCERTAIN",
+        "NO_PHYSICAL_CANDIDATE",
+        "MODEL_REQUESTED_REVIEW"
+      ]
+    },
+    {
+      "run": 8,
+      "object_id": "G06",
+      "class": "REVIEW_REQUIRED",
+      "reasons": [
+        "VISIBILITY_UNCERTAIN",
+        "PREDOMINANCE_UNCERTAIN",
+        "NO_PHYSICAL_CANDIDATE",
+        "MODEL_REQUESTED_REVIEW"
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "object_id": "G01",
+      "planning_code": "APE.02.20",
+      "gate0_class": "BUILT_VISIBLE",
+      "gate01_operational_class": "REVIEW_REQUIRED",
+      "exploratory_comment": "Se perdió una clase plausible en ambas llamadas. Se ven cubiertas repetidas y patios. La perspectiva oblicua declarada contradice la toma cenital; variaron los indicios y el motivo."
+    },
+    {
+      "object_id": "G02",
+      "planning_code": "APR.02.15/M",
+      "gate0_class": "BUILT_VISIBLE",
+      "gate01_operational_class": "REVIEW_REQUIRED",
+      "exploratory_comment": "Se perdió una clase plausible. El modelo vio las dos piezas pero dudó a cuál correspondía el ID. Las dos pertenecen al ámbito; el gris intermedio es exterior."
+    },
+    {
+      "object_id": "G03",
+      "planning_code": "APE.21.02",
+      "gate0_class": "URBANIZED_UNBUILT_VISIBLE",
+      "gate01_operational_class": "REVIEW_REQUIRED",
+      "exploratory_comment": "La revisión coincide con la expectativa por mezcla y oclusión. La descripción de parcelas de casas introduce un uso no establecido. El texto se repitió exactamente."
+    },
+    {
+      "object_id": "G04",
+      "planning_code": "APE.19.09",
+      "gate0_class": "URBANIZED_UNBUILT_VISIBLE",
+      "gate01_operational_class": "REVIEW_REQUIRED",
+      "exploratory_comment": "La revisión recoge el contraste entre tierra interior y pavimento periférico. El motivo confunde el umbral de visibilidad del 80 % con el de predominio de una condición."
+    },
+    {
+      "object_id": "G05",
+      "planning_code": "APR.16.01",
+      "gate0_class": "URBANIZED_UNBUILT_VISIBLE",
+      "gate01_operational_class": "REVIEW_REQUIRED",
+      "exploratory_comment": "La revisión reconoce tierra, accesos y patios. La perspectiva oblicua alegada contradice la toma cenital."
+    },
+    {
+      "object_id": "G06",
+      "planning_code": null,
+      "gate0_class": null,
+      "gate01_operational_class": "REVIEW_REQUIRED",
+      "exploratory_comment": "El motivo reconoce que la imagen es uniforme y se activa revisión. La sombra declarada en el borde inferior es inexistente: los 200704 píxeles RGB son (128,128,128)."
+    }
+  ],
+  "repeat_agreement": {
+    "paired_cases": [
+      "G01",
+      "G03"
+    ],
+    "decisions_equal": 2,
+    "candidates_equal_including_null": 2,
+    "raw_model_content_equal": 1
+  },
+  "resources": {
+    "start_utc": "2026-12-10T12:47:40.178402+00:00",
+    "polls": 45,
+    "poll_period_seconds": 1,
+    "max_ollama_reported_size_bytes": 3283074394,
+    "system_free_percent": {
+      "before": 58,
+      "lowest_sample": 18,
+      "after": 38
+    },
+    "system_swap_used_mib": {
+      "before": 7538.69,
+      "after": 9152.38
+    },
+    "system_swap_attributable_to_model_in_isolation": false,
+    "total_request_seconds": 46.397,
+    "warm_latency_median_on_original_images_seconds": 5.436,
+    "resource_log_sha256": "dce4b66f6984f86c7f30af07284fd6917d9768aedc4fb09cb795d5c47189725b",
+    "cost_eur": 0
+  },
+  "independent_validation": "pending",
+  "orthophoto_capture_per_window": "unconfirmed"
+}
