@@ -48,7 +48,7 @@ try {
   };
 
   const { page, errors } = await newPage({ width: 1440, height: 1000 });
-  assert.match(await page.textContent(".mcp-status"), /MCP verificado · Lens aa5da4d · servidor 0\.5\.\d+/);
+  assert.match(await page.textContent(".mcp-status"), new RegExp(`MCP verificado · Lens ${ACTIVE_LENS_PIN.commit.slice(0, 7)} · servidor 0\.5\.\d+`));
   assert.match(await page.textContent("h1"), /v0\.3/);
   assert.equal(await page.isDisabled("#export"), true, "nothing to export before a response");
   assert.equal(await page.locator("#guided-list .chip").count(), 5);
