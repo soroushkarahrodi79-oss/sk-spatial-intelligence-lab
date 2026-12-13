@@ -9,6 +9,7 @@ import { chromium } from "playwright";
 import { createStudio } from "../studio/server.mjs";
 
 const LENS_ROOT = process.env.MADRID_LENS_ROOT;
+const ACTIVE_LENS_PIN = JSON.parse(readFileSync(new URL("../mcp/madrid-evidence/lens-pin-v0.5.1.json", import.meta.url), "utf8"));
 assert.ok(LENS_ROOT, "MADRID_LENS_ROOT is not set: the browser check needs the real MCP");
 const SHOTS = process.env.STUDIO_SCREENSHOTS_DIR;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
@@ -98,7 +99,7 @@ try {
   assert.equal(e1.record.question.intent, "LICENCES_IN_AMBITO");
   assert.equal(e1.record.calls.ambitoLicences.arguments.code, "API.06.03");
   assert.equal(e1.record.calls.ambitoLicences.structuredContent.result.value.building_licences, Number(await page.locator("#sec-ambito-licences .item:has-text('Licencias de edificación concedidas con punto') .item-value").first().textContent()));
-  assert.equal(e1.record.lens.pinnedCommit, "aa5da4d5b67bcafa6789a954355a8780df7a3799");
+  assert.equal(e1.record.lens.pinnedCommit, ACTIVE_LENS_PIN.commit);
   assert.match(e1.record.mcp.verification.serverInfo.version, /^0\.5\./);
   assert.equal(e1.record.calls.licences, null);
 
