@@ -249,7 +249,7 @@ v0.4. No se ha cambiado esa configuración. La prueba aislada de la rama del PR 
 esas instancias.
 
 Tras integrar el PR de mantenimiento v0.5.1, prepara clones separados y detached del SHA final de SK
-Lab y de Lens `aa5da4d5b67bcafa6789a954355a8780df7a3799`, instala dependencias de ejecución, ejecuta las
+Lab y de Lens `3a78b015be182aba0a691730d9bcc94257cf1830`, instala dependencias de ejecución, ejecuta las
 pruebas MCP y solo entonces cambia la entrada de usuario de **Claude Code** con `mcp remove` / `mcp add
 --scope user`, apuntando a los nuevos clones. Comprueba `mcp get madrid-evidence` y abre una sesión
 nueva. **Claude Desktop** requeriría su propio registro explícito; este procedimiento no lo configura.
@@ -257,3 +257,28 @@ nueva. **Claude Desktop** requeriría su propio registro explícito; este proced
 Para rollback, vuelve al runtime `2bf9dad53568b5551fc5cd71675018e64d1b8335` y Lens
 `7dd641361ff4a13634c01cee30fc30b0422837a2`, restaura ambos paths en Claude Code, comprueba el estado
 y abre una sesión nueva. No actualices automáticamente la configuración.
+
+
+## POST-309C — repin de Lens (2026-12-13)
+
+La rama `fix/post309-lens-repin` actualiza exclusivamente el pin activo de Madrid Evidence MCP v0.5.1 a Lens
+`3a78b015be182aba0a691730d9bcc94257cf1830`, integrado mediante Lens PR #309. El pin histórico v0.5.0
+(`lens-pin-v0.5.json`), los pins v0.1/v0.3 y los candados de las evaluaciones selladas permanecen intactos.
+
+El último inventario local disponible informa que Claude Code sigue registrado contra el runtime
+`sk-lab-mcp-2bf9dad` (v0.5.0) y Lens `7dd641361ff4a13634c01cee30fc30b0422837a2`.
+Esta actualización del repositorio no cambia por sí sola la configuración local ni activa el nuevo MCP.
+Antes de cambiarla, vuelve a comprobar `claude mcp get madrid-evidence` y los procesos activos.
+
+Tras integrar esta rama en `main`:
+1. Crea un clon Lens detached en `$HOME/Workspace/lens-pinned-3a78b01` al commit
+   `3a78b015be182aba0a691730d9bcc94257cf1830`.
+2. Crea un clon detached del runtime SK Lab en el SHA final de integración de esta actualización.
+3. Ejecuta las suites de integración contra el Lens fijado; el workflow `validate.yml` hace esta
+   comprobación en CI. En el runtime de producción instala solo dependencias de ejecución.
+4. Comprueba el arranque: debe anunciar `madrid-evidence MCP ready (Lens 3a78b01)`.
+5. Solo después sustituye el registro de usuario de Claude Code. Conserva el runtime anterior y
+   Lens `7dd641361ff4a13634c01cee30fc30b0422837a2` para rollback.
+
+No registres el nuevo runtime antes de que el pin esté integrado y las pruebas pasen. Claude Desktop
+no se configura mediante este procedimiento.
