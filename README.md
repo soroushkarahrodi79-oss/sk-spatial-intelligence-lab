@@ -124,13 +124,19 @@ npx playwright install chromium
 npm test
 ```
 
-Checks are grouped in three suites, so what each command covers is explicit:
+Checks are grouped in three suites, plus two coverage reports, so what each command covers is explicit:
 
-- `npm test` — the autonomous suite: validation, evidence and source-card checks, Copilot tests and evaluations, the research-package tests, the evaluation-seal verification, the transcript verifier and v0.3 scorer, the Studio local guard, and the browser check. It needs no network and no Lens checkout, only Chromium for the browser check.
-- `npm run test:lens` — the suites that exercise the real MCP and Studio against the pinned Lens checkout. Set `MADRID_LENS_ROOT` to a checkout of the Lens commit in `mcp/madrid-evidence/lens-pin-v0.5.1.json`; without it, the suite fails explicitly and omitted tests are never counted as passed.
-- `npm run test:online` — the network checks: external links and the pinned claim lines of the evidence catalog.
+| Command | What it checks | Needs |
+|---|---|---|
+| `npm test` | Standalone suite: HTML and site validation, evidence and source-card checks, offline claim trace, Copilot tests and evaluations (v1 and v2), the research-package tests, evaluation-seal verification, transcript verifier and v0.3 scorer, the Studio local guard, the Lens guard and the browser check. | Chromium (`npx playwright install chromium`). No network, no Lens. |
+| `npm run test:lens` | Real Madrid Evidence MCP and Studio against the pinned Lens: MCP, licences, ámbito licences, the SEFF T-chain, Studio (Lens and question-driven tests) and the three Studio browser checks. | `MADRID_LENS_ROOT` = checkout of the Lens commit in `mcp/madrid-evidence/lens-pin-v0.5.1.json`, and Chromium. Without the variable every Lens suite fails explicitly; skipped tests are never counted as passed. |
+| `npm run test:online` | External links and the pinned claim lines of the evidence catalog. | Network. Results depend on third-party sites. |
+| `npm run test:coverage` | Line, branch and function coverage of `geoimpact-copilot/lib/` and `geoimpact-copilot/provider-contract/` only, measured while running the four Copilot test files. Fails below 90 % lines, 80 % branches or 90 % functions. | Nothing extra. |
+| `npm run test:coverage:lens` | Coverage of `mcp/madrid-evidence/*.mjs` and `studio/*.mjs` only (including the server processes the tests start), measured while running the MCP, licences, verifier, v0.3 scorer and Studio test files. Fails below 95 % lines, 90 % branches or 90 % functions. | `MADRID_LENS_ROOT`. |
 
-`npm run test:all` runs the three suites in order. CI runs the same three suites in separate steps, plus the historical evaluation-lock checks, which stay CI-only because they fetch the locked commit and compare the sealed evaluation files byte for byte. Serving the site needs no build step.
+The coverage percentages are not repository-wide: they exclude `scripts/`, `research/`, the browser checks, the evaluation harnesses and the static site. They also measure which lines run, not whether the assertions are strong. The thresholds were set from measurements on Node 22 (Copilot: 96.3 % lines, 88.7 % branches, 98.0 % functions; MCP and Studio: 98.7 %, 95.7 %, 96.2 %) with a margin of several points, so they block a clear regression without failing on small, legitimate changes.
+
+`npm run test:all` runs the three suites and both coverage reports in order. CI (`.github/workflows/validate.yml`) runs the same commands as separate steps, so a local `npm run test:all` with `MADRID_LENS_ROOT` set reproduces them. It is not an identical environment: CI also runs the historical evaluation locks (v0.4cmp and Stage 2, checked at their locked commit) and the byte-identity check of the sealed evaluation files, which stay CI-only because they fetch that commit; CI uses Node 24 on Ubuntu with `npx playwright install --with-deps chromium`, while local runs use whatever Node 22+ and browser you have. Serving the site needs no build step.
 
 ## Deployment and safety
 
