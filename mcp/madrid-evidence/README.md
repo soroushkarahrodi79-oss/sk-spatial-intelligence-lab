@@ -39,7 +39,7 @@ The v0.3 agent cases are in `eval/cases-v0.3.json`. One exploratory pass of ten 
 
 ## Pinned Lens checkout
 
-With Node.js 22 or later, use a separate Lens checkout at the commit recorded in the active pin file. For v0.5.1 that is `aa5da4d5b67bcafa6789a954355a8780df7a3799`.
+With Node.js 22 or later, use a separate Lens checkout at the commit recorded in the active pin file. For v0.5.1 that is `3a78b015be182aba0a691730d9bcc94257cf1830`.
 The server uses [`lens-pin-v0.5.1.json`](lens-pin-v0.5.1.json) and checks the SHA-256 of all twelve listed files at
 startup. It refuses to start if a pinned file is missing or has a different hash, or if Git reports another
 commit. Clients cannot supply file paths, SQL or code. [`lens-pin.json`](lens-pin.json) and
@@ -48,31 +48,31 @@ Inputs use strict schemas (finite coordinates in range, `sourceId` containing on
 periods or hyphens, and no extra fields).
 
 ```bash
-git clone https://github.com/soroushkarahrodi79-oss/madrid-tourism-intelligence-lens ../lens-pinned-aa5da4d
-git -C ../lens-pinned-aa5da4d checkout --detach aa5da4d5b67bcafa6789a954355a8780df7a3799
+git clone https://github.com/soroushkarahrodi79-oss/madrid-tourism-intelligence-lens ../lens-pinned-3a78b01
+git -C ../lens-pinned-3a78b01 checkout --detach 3a78b015be182aba0a691730d9bcc94257cf1830
 npm ci
 ```
 
 ## Run and connect
 
 ```bash
-MADRID_LENS_ROOT=../lens-pinned-aa5da4d npm run mcp:madrid-evidence
+MADRID_LENS_ROOT=../lens-pinned-3a78b01 npm run mcp:madrid-evidence
 ```
 
 Register it in an MCP client (Claude Code example):
 
 ```bash
-claude mcp add madrid-evidence --env MADRID_LENS_ROOT=/abs/path/to/lens-pinned-aa5da4d -- node /abs/path/to/sk-spatial-intelligence-lab/mcp/madrid-evidence/server.mjs
+claude mcp add madrid-evidence --env MADRID_LENS_ROOT=/abs/path/to/lens-pinned-3a78b01 -- node /abs/path/to/sk-spatial-intelligence-lab/mcp/madrid-evidence/server.mjs
 ```
 
-Or set the command and environment in the client's JSON config (`{"command": "node", "args": ["/abs/path/.../mcp/madrid-evidence/server.mjs"], "env": {"MADRID_LENS_ROOT": "/abs/path/to/lens-pinned-aa5da4d"}}`).
+Or set the command and environment in the client's JSON config (`{"command": "node", "args": ["/abs/path/.../mcp/madrid-evidence/server.mjs"], "env": {"MADRID_LENS_ROOT": "/abs/path/to/lens-pinned-3a78b01"}}`).
 
 ## Test
 
 ```bash
-MADRID_LENS_ROOT=../lens-pinned-aa5da4d npm run test:madrid-mcp
-MADRID_LENS_ROOT=../lens-pinned-aa5da4d npm run test:madrid-licences
-MADRID_LENS_ROOT=../lens-pinned-aa5da4d npm run test:madrid-ambito-licences
+MADRID_LENS_ROOT=../lens-pinned-3a78b01 npm run test:madrid-mcp
+MADRID_LENS_ROOT=../lens-pinned-3a78b01 npm run test:madrid-licences
+MADRID_LENS_ROOT=../lens-pinned-3a78b01 npm run test:madrid-ambito-licences
 ```
 
 These integration suites start the real server and compare its responses with direct queries of Lens's registry. The new suite checks the announced version, parity across all ámbito codes in the pin, zero and abstention cases, input rejection, and startup refusal if the co-location artifact is altered. All three commands require `MADRID_LENS_ROOT`. The PR workflow (`validate.yml`) runs them as separate steps against the pinned Lens commit.
@@ -93,11 +93,11 @@ Exploratory agent-behaviour studies are indexed in [`eval/`](eval/README.md), in
 
 ## Maintenance pin v0.5.1
 
-The proposed v0.5.1 maintenance release updates the single active pin to Lens
-`aa5da4d5b67bcafa6789a954355a8780df7a3799` and its twelve SHA-256 fingerprints after Data
-Reliability V1. `lens-pin-v0.5.json`, `lens-pin.json`, `lens-pin-licences.json`, and every sealed
-evaluation remain unchanged. The new server remains local, read-only and manual; it does not fetch or
-update Lens at runtime.
+The POST-309C update refreshes the single active v0.5.1 pin to Lens
+`3a78b015be182aba0a691730d9bcc94257cf1830` and its twelve SHA-256 fingerprints after the planning-geometry correction in PR #309.
+The pin also captures the intervening `source_registry.json` and building-licence artifact updates at that exact Lens commit.
+`lens-pin-v0.5.json`, `lens-pin.json`, `lens-pin-licences.json`, and every sealed evaluation remain unchanged.
+The server remains local, read-only and manual; it does not fetch or update Lens at runtime.
 
 ### Owner upgrade after this PR is integrated
 
@@ -112,7 +112,7 @@ changing the Claude Code user entry:
 
 ```bash
 SK_SHA='<final SK Lab merge SHA>'
-LENS_SHA='aa5da4d5b67bcafa6789a954355a8780df7a3799'
+LENS_SHA='3a78b015be182aba0a691730d9bcc94257cf1830'
 RUNTIME="$HOME/Workspace/runtime/sk-lab-mcp-${SK_SHA:0:7}"
 LENS="$HOME/Workspace/lens-pinned-${LENS_SHA:0:7}"
 git clone https://github.com/soroushkarahrodi79-oss/sk-spatial-intelligence-lab "$RUNTIME"
