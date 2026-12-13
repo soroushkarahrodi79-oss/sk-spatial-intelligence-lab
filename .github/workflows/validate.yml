@@ -23,18 +23,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Madrid Visual Intelligence geometry tests
-        run: node --test research/visual-intelligence/test/*.test.mjs
-      - name: Spatial Evidence Fidelity Framework tests (offline, synthetic)
-        run: node --test research/spatial-evidence-fidelity/test/*.test.mjs
-      - run: npm run validate
-      - run: npm run check:evidence
-      - run: npm run test:source-card-schema
-      - run: npm run check:source-cards
-      - run: npm run test:source-cards
-      - run: npm run check:trace:online
-      - run: npm run test:trace
-      - run: npm run test:copilot
+      # Playwright's Chromium is installed before `npm test`: its last step is the browser check.
+      - run: npx playwright install --with-deps chromium
+      # Suite 1: standalone checks. No network and no Lens; only Chromium (see README, "Testing").
+      - name: Standalone suite (npm test)
+        run: npm test
       - name: Read pinned Lens commit
         id: lens-pin
         run: echo "commit=$(node -p "require('./mcp/madrid-evidence/lens-pin-v0.5.1.json').commit")" >> "$GITHUB_OUTPUT"
@@ -45,28 +38,11 @@ jobs:
           ref: ${{ steps.lens-pin.outputs.commit }}
           path: lens-pinned
           persist-credentials: false
-      - name: Madrid Evidence MCP integration test
-        run: npm run test:madrid-mcp
+      # Suite 2: needs MADRID_LENS_ROOT. Without it every Lens suite fails explicitly (never skipped).
+      - name: Lens suite (npm run test:lens, pinned Lens)
+        run: npm run test:lens
         env:
           MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
-      - name: Madrid Evidence MCP licences_in_lens test
-        run: npm run test:madrid-licences
-        env:
-          MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
-      - name: Madrid Evidence MCP ambito_building_licences test (v0.5)
-        run: npm run test:madrid-ambito-licences
-        env:
-          MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
-      - name: SEFF T-cadena (ambito_at_point -> ambito_building_licences on every ámbito)
-        run: node research/spatial-evidence-fidelity/phase1/t-chain.mjs
-        env:
-          MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
-      - name: Madrid Evidence MCP evaluation seal (offline)
-        run: node mcp/madrid-evidence/eval/eval.mjs verify
-      - name: Madrid Evidence MCP transcript verifier (offline)
-        run: npm run test:madrid-verifier
-      - name: Madrid Evidence MCP v0.3 evaluation scorer (offline)
-        run: npm run test:madrid-eval-v03
       # The v0.4cmp and Stage 2 locks compare server.mjs and lens-adapter.mjs with the tree they are
       # checked in. Since v0.5 changes both, those checks run, unmodified, in a worktree of the last
       # commit that serves the locked v0.4 server; the locks themselves are never regenerated. The
@@ -88,34 +64,13 @@ jobs:
           git diff --exit-code --stat "$HISTORICAL_LOCK_COMMIT" -- \
             mcp/madrid-evidence/eval mcp/madrid-evidence/lens-pin.json \
             mcp/madrid-evidence/lens-pin-licences.json package-lock.json
-      - name: Spatial Investigation Studio tests (real MCP)
-        run: npm run test:studio
-        env:
-          MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
-      - name: Spatial Investigation Studio question-driven tests (real MCP)
-        run: npm run test:studio-question
-        env:
-          MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
-      - run: npm run check:skeletons
-      - run: npm run check:review-checklist
-      - run: npm run check:review-record
-      - run: npm run check:review-packet
-      - run: npm run check:test-set
-      - run: npm run check:sonnet-prerequisites
-      - run: npm run evaluate:copilot
-      - run: npm run evaluate:copilot:v2
-      - run: npm run check:links
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
-      - name: Spatial Investigation Studio browser check (real MCP)
-        run: npm run test:studio-browser
-        env:
-          MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
-      - name: Spatial Investigation Studio question-driven browser check (real MCP)
-        run: npm run test:studio-question-browser
-        env:
-          MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
-      - name: Spatial Investigation Studio v0.3 browser check (real MCP)
-        run: npm run test:studio-v03-browser
+      # Suite 3: needs network (published links and traced sources).
+      - name: Online suite (npm run test:online)
+        run: npm run test:online
+      # Coverage with explicit thresholds. Each report covers a named scope only, not the whole repository.
+      - name: Coverage - GeoImpact Copilot (lib and provider-contract), thresholds in package.json
+        run: npm run test:coverage
+      - name: Coverage - Madrid Evidence MCP and Studio server code, thresholds in package.json
+        run: npm run test:coverage:lens
         env:
           MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
