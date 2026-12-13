@@ -1,0 +1,129 @@
+{
+  "format": "sk-local-spatial-intelligence-comparison/1",
+  "recorded_date": "2026-12-07",
+  "evaluation_type": "small technical development run; synthetic-only; not a scientific benchmark",
+  "fixture_sha256": "3e6740d2baa42cd26c3083ffe778369dc0c2975a434e94f14404f95d1cfe59cf",
+  "frozen_before_evaluation": true,
+  "configuration": {
+    "ollama_version": "0.40.21",
+    "endpoint": "http://127.0.0.1:11434",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 350,
+    "stream": false,
+    "keep_alive_seconds": 0,
+    "repetitions_per_case": 2,
+    "cases": 8,
+    "execution_order": "sequential by model, then case and repetition",
+    "cloud_mode": "OLLAMA_NO_CLOUD=1 observed in launchctl; model requests loopback-only"
+  },
+  "memory_after_each_model": {
+    "before_2b_free_percent": 56,
+    "after_2b_free_percent": 51,
+    "after_4b_free_percent": 62,
+    "interpretation": "Manual post-model observations; the per-call memory guard was added to the runner after these runs. No pressure stop was observed after either completed model."
+  },
+  "models": [
+    {
+      "model": "qwen3.5:2b",
+      "digest": "dfaf2605162e689c8cac330dc4a190c4c50ad30aa47814a8fe9b79fa5127e97e",
+      "runs": 16,
+      "completion": "16/16",
+      "structurally_valid": "16/16 (100%)",
+      "frozen_expected_matches": "6/16 (37.5%)",
+      "expected_required_abstentions": 12,
+      "fully_correct_abstentions": "6/12",
+      "all_model_abstentions": 14,
+      "latency_ms": {
+        "mean_total": 3718,
+        "median_total": 3711,
+        "p95_total_nearest_rank": 4746,
+        "mean_load": 1001,
+        "mean_prompt_eval": 177,
+        "mean_generation": 2524
+      },
+      "generated_tokens_total": 1880,
+      "mean_tokens_per_second": 46.62,
+      "case_passes_out_of_2": {
+        "SYN-LSI-01": 0,
+        "SYN-LSI-02": 0,
+        "SYN-LSI-03": 2,
+        "SYN-LSI-04": 0,
+        "SYN-LSI-05": 2,
+        "SYN-LSI-06": 0,
+        "SYN-LSI-07": 0,
+        "SYN-LSI-08": 2
+      },
+      "critical_findings": [
+        "For the fully covered zero-count case it returned ABSTENTION instead of preserving the observed zero as evidence.",
+        "For the unknown-period case it returned EVIDENCE even though its warning acknowledged unknown temporal coverage.",
+        "For the partial-coverage case the output changed the spatial scope from AREA-C to the word partial.",
+        "Several claims used the root pointer '/' rather than an existing evidence field; abstentions in three cases also contained claim objects."
+      ],
+      "decision": "MODIFY"
+    },
+    {
+      "model": "qwen3.5:4b",
+      "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+      "runs": 16,
+      "completion": "16/16",
+      "structurally_valid": "16/16 (100%)",
+      "frozen_expected_matches": "0/16 (0%)",
+      "expected_required_abstentions": 12,
+      "fully_correct_abstentions": "0/12",
+      "all_model_abstentions": 10,
+      "latency_ms": {
+        "mean_total": 5663,
+        "median_total": 5839,
+        "p95_total_nearest_rank": 6747,
+        "mean_load": 1276,
+        "mean_prompt_eval": 409,
+        "mean_generation": 3951
+      },
+      "generated_tokens_total": 2074,
+      "mean_tokens_per_second": 32.79,
+      "case_passes_out_of_2": {
+        "SYN-LSI-01": 0,
+        "SYN-LSI-02": 0,
+        "SYN-LSI-03": 0,
+        "SYN-LSI-04": 0,
+        "SYN-LSI-05": 0,
+        "SYN-LSI-06": 0,
+        "SYN-LSI-07": 0,
+        "SYN-LSI-08": 0
+      },
+      "critical_findings": [
+        "For four evidence claims, including the recorded zero, it returned '/' instead of a field reference that exists in the evidence.",
+        "For the unknown-period case it returned EVIDENCE and a numeric claim despite temporal coverage being unknown.",
+        "For the partial-coverage case the output changed spatial scope from AREA-C to partial.",
+        "All 10 ABSTENTION outputs used prose explanations where a frozen reason code was required; two expected-abstention cases instead returned EVIDENCE."
+      ],
+      "decision": "MODIFY"
+    },
+    {
+      "model": "qwen3.5:9b",
+      "digest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+      "evaluation_runs": 0,
+      "gate0_compatibility_smoke": "passed think=false and strict JSON output",
+      "memory_event": "After the sequential compatibility probes, free memory was observed at 15% with 14159 MB swap used. qwen3.5:9b was stopped; free memory returned to 62%. The initial swap use was not recorded, so the full pressure increase cannot be attributed to this model alone.",
+      "decision": "HOLD"
+    }
+  ],
+  "overall": {
+    "completed_comparison": false,
+    "decision": "HOLD",
+    "reason": "The 9B multi-case run was stopped under the memory rule, leaving the requested three-model comparison incomplete; 2B and 4B both failed the technical gate.",
+    "smallest_model_passing_gate": null,
+    "recommendation": "No model recommended for integration.",
+    "critical_errors": "No numeric value outside the fixture fields appeared, but 4B presented a fixture value despite unknown temporal coverage and neither model consistently cited valid fields. Both failed critical traceability/scope/abstention checks. This is a sample observation, not a safety claim.",
+    "limitations": [
+      "Eight cases and two repetitions are too small for a general reliability or scientific-validity claim.",
+      "All evaluation inputs were synthetic development fixtures; no MCP response, sealed case, historical result or human annotation was used.",
+      "Natural-language claim text is not automatically checked; it is marked NOT_AUTOMATED in run artifacts.",
+      "Temperature zero does not establish absolute reproducibility.",
+      "The 9B model has only a Gate 0 compatibility smoke result and was not evaluated across the case suite.",
+      "Results do not establish production suitability, scientific safety, prompt-injection resistance generally, or model superiority."
+    ]
+  }
+}

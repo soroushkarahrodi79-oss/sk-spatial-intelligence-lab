@@ -23,6 +23,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Local Spatial Intelligence adapter tests (offline, no Ollama)
+        run: npm run test:local-si
       - name: Madrid Visual Intelligence geometry tests
         run: node --test research/visual-intelligence/test/*.test.mjs
       - name: Spatial Evidence Fidelity Framework tests (offline, synthetic)

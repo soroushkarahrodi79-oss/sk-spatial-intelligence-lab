@@ -46,7 +46,9 @@
     "test:studio-browser": "node scripts/studio-browser-check.mjs",
     "test:studio-question": "node --test tests/studio-question.test.mjs tests/studio-ambito-licences.test.mjs",
     "test:studio-question-browser": "node scripts/studio-question-browser-check.mjs",
-    "test:studio-v03-browser": "node scripts/studio-v03-browser-check.mjs"
+    "test:studio-v03-browser": "node scripts/studio-v03-browser-check.mjs",
+    "test:local-si": "node --test research/local-spatial-intelligence/test/*.test.mjs",
+    "run:local-si": "node research/local-spatial-intelligence/run.mjs"
   },
   "devDependencies": {
     "ajv": "8.20.0",

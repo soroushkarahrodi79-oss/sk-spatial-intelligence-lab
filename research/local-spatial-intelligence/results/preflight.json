@@ -1,0 +1,94 @@
+{
+  "recorded_date": "2026-12-07",
+  "gate": "0",
+  "status": "COMPATIBLE_WITH_RESOURCE_INCIDENT",
+  "endpoint": "http://127.0.0.1:11434",
+  "ollama_version": "0.40.21",
+  "cloud_setting": {
+    "check": "launchctl getenv OLLAMA_NO_CLOUD",
+    "value": "1"
+  },
+  "hardware_context": {
+    "device": "MacBook Air Apple M5 (owner-provided)",
+    "unified_memory_gb": 16,
+    "ollama_runner": "MLX",
+    "gpu_share": "100% observed for the loaded 9B model in ollama ps"
+  },
+  "network": {
+    "listener": "ollama listening on 127.0.0.1:11434",
+    "proxy_observation": "scutil --proxy showed no HTTP proxy configuration",
+    "outbound_model_requests": "none; only loopback API requests were made"
+  },
+  "models": [
+    {
+      "name": "qwen3.5:2b",
+      "digest": "dfaf2605162e689c8cac330dc4a190c4c50ad30aa47814a8fe9b79fa5127e97e",
+      "size_bytes": 3117475695,
+      "runner": "mlx",
+      "compatibility": {
+        "api_chat_http": 200,
+        "think_false": "accepted; no thinking field returned",
+        "strict_json_schema": "accepted; returned JSON passed schema smoke check",
+        "wall_ms": 3525,
+        "load_ms": 2222,
+        "prompt_eval_ms": 51,
+        "generation_ms": 704,
+        "prompt_tokens": 22,
+        "generated_tokens": 28
+      }
+    },
+    {
+      "name": "qwen3.5:4b",
+      "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+      "size_bytes": 3973305013,
+      "runner": "mlx",
+      "compatibility": {
+        "api_chat_http": 200,
+        "think_false": "accepted; no thinking field returned",
+        "strict_json_schema": "accepted; returned JSON passed schema smoke check",
+        "wall_ms": 3143,
+        "load_ms": 2042,
+        "prompt_eval_ms": 51,
+        "generation_ms": 1026,
+        "prompt_tokens": 22,
+        "generated_tokens": 28
+      }
+    },
+    {
+      "name": "qwen3.5:9b",
+      "digest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+      "size_bytes": 7639229431,
+      "runner": "mlx",
+      "compatibility": {
+        "api_chat_http": 200,
+        "think_false": "accepted; no thinking field returned",
+        "strict_json_schema": "accepted; returned JSON passed schema smoke check",
+        "wall_ms": 5288,
+        "load_ms": 3764,
+        "prompt_eval_ms": 144,
+        "generation_ms": 1360,
+        "prompt_tokens": 22,
+        "generated_tokens": 28
+      }
+    }
+  ],
+  "memory": {
+    "initial_free_percent_before_probes": 51,
+    "after_sequential_2b_4b_9b_compatibility_probes": {
+      "free_percent": 15,
+      "swap_used_mb": 14159,
+      "action": "stopped qwen3.5:9b with ollama stop and excluded it from the multi-case evaluation"
+    },
+    "after_stop": {
+      "loaded_models": [],
+      "free_percent": 62,
+      "swap_used_mb": 13961.62
+    },
+    "initial_swap_usage_was_not_captured": true
+  },
+  "limitations": [
+    "The compatibility smoke prompts were not any of the eight evaluation cases.",
+    "One successful structured response per model establishes API option compatibility only.",
+    "The 9B model was excluded from multi-case evaluation after the observed memory-pressure stop rule."
+  ]
+}
