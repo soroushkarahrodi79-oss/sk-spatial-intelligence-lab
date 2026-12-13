@@ -12,6 +12,7 @@ import { POINTER_BASE, RECORD_SCHEMA, buildExportRecord, callEntries, exportFile
 import { KIND, REASON_GLOSS, allItems, buildReading, buildView, callRecord, getPointer, mcpPointer } from "../studio/public/evidence-view.mjs";
 
 const LENS_ROOT = process.env.MADRID_LENS_ROOT;
+const ACTIVE_LENS_PIN = JSON.parse(readFileSync(new URL("../mcp/madrid-evidence/lens-pin-v0.5.1.json", import.meta.url), "utf8"));
 const PILOT = { lon: -3.692207, lat: 40.446612 }; // API.06.03
 const NO_AMBITO = { lon: -3.692, lat: 40.446 };
 const COUNTED = { lon: -3.59584, lat: 40.479987 }; // AOE.00.02-RP
@@ -150,7 +151,7 @@ test("export record and compact reading over the real MCP", { skip: !LENS_ROOT &
       assert.match(record.mcp.verification.serverInfo.version, /^0\.5\.\d+$/);
       assert.equal(record.mcp.verification.tools.length, 5);
       assert.equal(record.mcp.compatibility.ok, true);
-      assert.equal(record.lens.pinnedCommit, "aa5da4d5b67bcafa6789a954355a8780df7a3799");
+      assert.equal(record.lens.pinnedCommit, ACTIVE_LENS_PIN.commit);
       assert.equal(record.lens.verifiedAtStartup.files.length, 12);
       for (const f of record.lens.verifiedAtStartup.files) assert.match(f.sha256, /^[0-9a-f]{64}$/);
       const okCalls = callEntries(response).filter((e) => e.record.status === "OK");
