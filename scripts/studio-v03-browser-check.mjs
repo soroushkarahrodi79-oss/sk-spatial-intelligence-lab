@@ -50,7 +50,7 @@ try {
   const { page, errors } = await newPage({ width: 1440, height: 1000 });
   const mcpStatus = await page.textContent(".mcp-status");
   assert.ok(mcpStatus.includes(`MCP verificado · Lens ${ACTIVE_LENS_PIN.commit.slice(0, 7)} · servidor `), mcpStatus);
-  assert.match(mcpStatus, /servidor 0\\.5\\.\\d+/);
+  assert.ok(mcpStatus.includes("servidor 0.5."), mcpStatus);
   assert.match(await page.textContent("h1"), /v0\.3/);
   assert.equal(await page.isDisabled("#export"), true, "nothing to export before a response");
   assert.equal(await page.locator("#guided-list .chip").count(), 5);
