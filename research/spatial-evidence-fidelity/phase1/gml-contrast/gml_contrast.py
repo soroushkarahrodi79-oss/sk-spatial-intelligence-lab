@@ -175,6 +175,9 @@ def main():
     (work / "in.json").write_text(json.dumps({"probes": [{"lon": p["lon"], "lat": p["lat"]} for p in probes], "codes": codes}))
     subprocess.run([a.node, str(HERE / "gml_replay.mjs"), a.server, a.lens_root, str(work / "in.json"), str(work / "out.json")], check=True)
     mcp = json.loads((work / "out.json").read_text())
+    for key, sent in (("points", probes), ("licences", codes)):
+        if len(mcp[key]) != len(sent):
+            sys.exit(f"MCP replay returned {len(mcp[key])} {key} for {len(sent)} queries")
 
     mismatch, ambiguous, tally = [], [], collections.Counter()
     for p, got in zip(probes, mcp["points"]):

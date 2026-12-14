@@ -18,6 +18,10 @@
 - **Solapes:** 502 contactos de borde; un solo par con área positiva, APE.02.27 / APR.02.15/M (0,0215 m²), dentro de la tolerancia. Ningún solape real, así que devolver el primer ámbito no produce hoy una respuesta ambigua fuera de la banda. El contrato no se ha cambiado.
 - **Banda de 10 m:** un registro entre 9,95 y 10,05 m (API.14.03, 9,962 m); ambos lados lo cuentan.
 
+## Qué demuestra el control
+
+Es una **regresión histórica**, no un experimento que aísle el cambio geométrico. Usa la combinación anterior completa: otro commit del servidor MCP (`a2db246`, con su propia instalación) y Lens `aa5da4d`. Entre `a2db246` y `e237c0b`, en `mcp/madrid-evidence/` solo cambian el README y el pin; entre los dos Lens cambian, en los archivos fijados, la geometría, el artefacto de licencias derivado de ella y `source_registry.json`. El control muestra que el contraste detecta el estado defectuoso conocido.
+
 ## GML y comparabilidad
 
 Registro en [`gml-provenance.json`](gml-provenance.json). El GML (10 554 658 bytes) no está en git. Sustituyendo su `timeStamp` por `2026-12-13T20:37:24Z` se obtiene el SHA-256 `ab2dd3ef…` que Lens registró como entrada de su construcción: la comparación usa el mismo contenido.
