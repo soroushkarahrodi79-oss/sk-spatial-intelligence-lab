@@ -1,0 +1,638 @@
+{
+  "gate": 0,
+  "decision": "MODIFY",
+  "issue": 51,
+  "checked_on": "2026-12-10",
+  "imagery": {
+    "catalog": "https://geoportal.madrid.es/IDEAM_WBGEOPORTAL/dataset.iam?id=SPA_28079_SERVICIO_ORTOFOTO_2025_10_20_VC",
+    "lineage": "https://idem.comunidad.madrid/catalogocartografia/srv/api/records/SPA_28079_SERVICIO_ORTOFOTO_2025_10_20_VC",
+    "linked_flight": "https://geoportal.madrid.es/IDEAM_WBGEOPORTAL/dataset.iam?id=SPA_28079_SERIE_ORTOFOTO_2025_09_NAD_VC",
+    "edition_layer": "ORTO_2025_10_20",
+    "capture_reported": [
+      "2025-09-11",
+      "2025-10-15"
+    ],
+    "catalog_creation_or_revision": "2025-10-15",
+    "capture_per_window": null,
+    "conflicting_lineage": {
+      "flight_year": 2026,
+      "orthorectification": "2025-08-01",
+      "mosaic": "2026-08-06",
+      "metadata_stamp": "2026-08-11"
+    },
+    "catalog_gsd_m": 0.1,
+    "catalog_crs": "EPSG:25830",
+    "request_crs": "EPSG:3857",
+    "native_pixels_independently_verified": false,
+    "license_terms": "https://datos.madrid.es/pages/condiciones-generales-ayuntamiento-de-madrid",
+    "credits": "Ayuntamiento de Madrid, Comunidad de Madrid, IGN y CNIG (AGE)",
+    "capabilities_url": "https://servpub.madrid.es/georaster/ORTOFOTOS_COMPLETAS/ORTO_2025_10_20/ows?service=WMS&version=1.3.0&request=GetCapabilities",
+    "capabilities_bytes": 6670,
+    "capabilities_sha256": "60a139927438182a27c46b7eaf8a266f60b96d684131174d451282fdccfef0cc",
+    "native_crs_probes": [
+      {
+        "parameters": "EPSG:25830, 2090 × 1260, GeoTIFF, 0.10 m/px, estilo predeterminado",
+        "body_sha256": "7025e873c15b628264f057370755481e2e7fc60b6f1225a3b568528a2af6d692",
+        "http": 200,
+        "result": "XML ServiceException: Error rendering coverage on the fast path (290000 × 310000)"
+      },
+      {
+        "parameters": "EPSG:25830, 2090 × 1260, PNG, 0.10 m/px, estilo raster",
+        "body_sha256": "7025e873c15b628264f057370755481e2e7fc60b6f1225a3b568528a2af6d692",
+        "http": 200,
+        "result": "XML ServiceException: Error rendering coverage on the fast path (290000 × 310000)"
+      },
+      {
+        "parameters": "EPSG:25830, 1045 × 630, GeoTIFF, 0.20 m/px, estilo raster",
+        "body_sha256": "1c4c28467b4afa40807b7fa21820a58844e143143e29c63da3c4577cd9307bb2",
+        "http": 200,
+        "result": "XML ServiceException: Error rendering coverage on the fast path (290000 × 310000)"
+      }
+    ],
+    "alternative": {
+      "catalog": "https://datos.gob.es/es/catalogo/a13002908-vuelo-fotogrametrico-de-la-comunidad-de-madrid-del-ano-2025-a-22cm",
+      "capabilities_url": "https://idem.comunidad.madrid/visor/release/vgcm/statics/capabilities/produccion/srvimagenes2_visorcartografia2.xml",
+      "capabilities_sha256": "350f6de5df4f7ae05b56154a897a7cc6fe83760226e60e0fc13b7944939dd70a",
+      "layer": "fotosAereas_2025-CT-25cm-ov-mos-rgb",
+      "license": "CC BY 4.0",
+      "tiles_used": 0
+    }
+  },
+  "vectors": {
+    "catalog": "https://geoportal.madrid.es/IDEAM_WBGEOPORTAL/dataset.iam?id=85497849-dgpe-eu-0001-87b3-fc8b28826a91",
+    "related_open_data": "https://datos.madrid.es/dataset/203200-0-desarrollo-ambitos",
+    "license_terms": "https://datos.madrid.es/pages/aviso-legal",
+    "credits": "Ayuntamiento de Madrid, Departamento de Análisis Urbano",
+    "edition": "2025-07-01",
+    "catalog_creation": "2025-11-13",
+    "crs": "EPSG:25830",
+    "layer": 12,
+    "published_features": 717,
+    "unique_published_codes": 717,
+    "selected_geometries": 5,
+    "query_url": "https://sigma.madrid.es/hosted/rest/services/ANALISIS_URBANO/Visor_Edificabilidad_julio2025/MapServer/12/query?f=json&where=AMB_TX_ETI+IN+%28%27APE.02.20%27%2C%27APR.02.15%2FM%27%2C%27APE.21.02%27%2C%27APE.19.09%27%2C%27APR.16.01%27%29&outFields=AMB_TX_ETI%2CAMB_ID&outSR=25830&returnGeometry=true",
+    "selected_response_sha256": "0d134c1f03490facf56c873dcf86187a6d3159c5c4096e67ff56a0b818048524"
+  },
+  "runtime": {
+    "hardware": "Apple M5 Mac17,4 arm64",
+    "unified_memory_bytes": 17179869184,
+    "ollama": "0.40.21",
+    "qgis": "3.44.16",
+    "gdal": "3.13.3",
+    "python": "3.12.11",
+    "numpy": "2.5.2",
+    "pillow": "12.3.0",
+    "model": "qwen3.5:2b",
+    "digest": "dfaf2605162e689c8cac330dc4a190c4c50ad30aa47814a8fe9b79fa5127e97e",
+    "weights_bytes": 3117475695,
+    "quantization": "mxfp8",
+    "license": "Apache-2.0",
+    "runner": "mlx",
+    "options": {
+      "temperature": 0,
+      "seed": 51,
+      "num_ctx": 4096,
+      "num_predict": 256,
+      "think": false
+    },
+    "prompt_and_schema": "gate0.py",
+    "repeat_inputs": [
+      "G01",
+      "G03"
+    ],
+    "preparation_script_sha256": "9e1f094c34d7a4003f95fcb2389c07d1ff283a66707f8aa0ae5d6e8bb0d4c4db"
+  },
+  "resources": {
+    "start_utc": "2026-12-10T12:37:23.997333+00:00",
+    "polls": 18,
+    "poll_period_seconds": 1,
+    "max_ollama_reported_size_bytes": 3381165378,
+    "system_free_percent": {
+      "before": 39,
+      "lowest_sample": 19,
+      "after": 33
+    },
+    "system_swap_used_mib": {
+      "before": 6053.38,
+      "after": 9118.81
+    },
+    "system_swapouts_pages": {
+      "before": 1435558,
+      "after": 1634818,
+      "page_size_bytes": 16384
+    },
+    "system_swap_attributable_to_model_in_isolation": false,
+    "total_request_seconds": 18.785,
+    "warm_latency_median_seconds": 2.3465,
+    "resource_log_sha256": "c91d15e2b6309b2320c37fceda49054a96adb66358afcfa995190805fc99c419",
+    "wms_geoTIFF_total_bytes": 116268648,
+    "cost_eur": 0
+  },
+  "cases": {
+    "G01": {
+      "code": "APE.02.20",
+      "amb_id": 139,
+      "bbox_25830": [
+        441189,
+        4471827,
+        441398,
+        4471953
+      ],
+      "geometry_valid": true,
+      "geometry_type": "POLYGON",
+      "geometry_area_m2": 17021.21,
+      "geometry_wkb_sha256": "98ce4fbf8123ed18bc532023b65de0c7ee5b2dbaa60de509780427ea7a4ff7d4",
+      "raster_url": "https://servpub.madrid.es/georaster/ORTOFOTOS_COMPLETAS/ORTO_2025_10_20/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTO_2025_10_20&STYLES=&CRS=EPSG%3A3857&BBOX=-411104%2C4923504%2C-410826%2C4923675&WIDTH=2090&HEIGHT=1286&FORMAT=image%2Fgeotiff&TRANSPARENT=TRUE",
+      "raster_dimensions": [
+        2090,
+        1286
+      ],
+      "raster_sha256": "a6c618646db67d7d410a02eb699089569e65300a73e9f7623682c3963d7597e3",
+      "raster_bytes": 10752640,
+      "raster_geotransform_3857": [
+        -411104,
+        0.13301435406698564,
+        0,
+        4923675,
+        0,
+        -0.13297045101088648
+      ],
+      "warp_dimensions": [
+        2090,
+        1260
+      ],
+      "warp_geotransform_25830": [
+        441189.0,
+        0.1,
+        0.0,
+        4471953.0,
+        0.0,
+        -0.1
+      ],
+      "polygon_pixels": 1702121,
+      "polygon_pixels_valid": 1702121,
+      "input_dimensions": [
+        896,
+        540
+      ],
+      "input_m_px": [
+        0.233259,
+        0.233333
+      ],
+      "input_sha256": "05057cc2394ec9b3488b5ceb771683af740bc3d59cd69add3ab8d8bfb16b3a82",
+      "raster_central_step_in_25830_m": [
+        0.101409,
+        0.10098
+      ],
+      "exploratory_image_check": "Cubiertas repetidas, patios y accesos visibles. La clase es plausible en la inspección exploratoria.",
+      "independent_reference_class": null
+    },
+    "G02": {
+      "code": "APR.02.15/M",
+      "amb_id": 675,
+      "bbox_25830": [
+        438740,
+        4472489,
+        439122,
+        4472836
+      ],
+      "geometry_valid": true,
+      "geometry_type": "MULTIPOLYGON",
+      "geometry_area_m2": 13913.02,
+      "geometry_wkb_sha256": "cfd6258d663788c38e22bec5df15ce5448b790cb1d3a31114ff67500a7fafa0d",
+      "raster_url": "https://servpub.madrid.es/georaster/ORTOFOTOS_COMPLETAS/ORTO_2025_10_20/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTO_2025_10_20&STYLES=&CRS=EPSG%3A3857&BBOX=-414326%2C4924350%2C-413818%2C4924814&WIDTH=3821&HEIGHT=3490&FORMAT=image%2Fgeotiff&TRANSPARENT=TRUE",
+      "raster_dimensions": [
+        3821,
+        3490
+      ],
+      "raster_sha256": "2f6f57dcb45a03bd18670f93190a873c82926e89c0f5103459257978ef4e30b9",
+      "raster_bytes": 53345048,
+      "raster_geotransform_3857": [
+        -414326,
+        0.13294948966239203,
+        0,
+        4924814,
+        0,
+        -0.1329512893982808
+      ],
+      "warp_dimensions": [
+        3820,
+        3470
+      ],
+      "warp_geotransform_25830": [
+        438740.0,
+        0.1,
+        0.0,
+        4472836.0,
+        0.0,
+        -0.1
+      ],
+      "polygon_pixels": 1391315,
+      "polygon_pixels_valid": 1391315,
+      "input_dimensions": [
+        896,
+        814
+      ],
+      "input_m_px": [
+        0.426339,
+        0.42629
+      ],
+      "input_sha256": "d69964b90e553726994f50f5f4eaf0ebafc0112bbdffb22d65d4190c162b220e",
+      "raster_central_step_in_25830_m": [
+        0.101349,
+        0.100956
+      ],
+      "exploratory_image_check": "Los dos componentes contienen conjuntos con cubiertas y patios. La clase es plausible. Fachadas y detalles arquitectónicos son indicios poco trazables en esta vista.",
+      "independent_reference_class": null
+    },
+    "G03": {
+      "code": "APE.21.02",
+      "amb_id": 370,
+      "bbox_25830": [
+        448791,
+        4478280,
+        449080,
+        4478483
+      ],
+      "geometry_valid": true,
+      "geometry_type": "POLYGON",
+      "geometry_area_m2": 25754.47,
+      "geometry_wkb_sha256": "4eb203b718815b3b781fc4819350f562b52f87a3eb64de2090a4c0eade1373ae",
+      "raster_url": "https://servpub.madrid.es/georaster/ORTOFOTOS_COMPLETAS/ORTO_2025_10_20/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTO_2025_10_20&STYLES=&CRS=EPSG%3A3857&BBOX=-401191%2C4932078%2C-400807%2C4932351&WIDTH=2890&HEIGHT=2055&FORMAT=image%2Fgeotiff&TRANSPARENT=TRUE",
+      "raster_dimensions": [
+        2890,
+        2055
+      ],
+      "raster_sha256": "d721b0d79d167d03e9d68e18c39a6f19ce9c1608f5c25322ddd7f9a3eaccd832",
+      "raster_bytes": 23758248,
+      "raster_geotransform_3857": [
+        -401191,
+        0.1328719723183391,
+        0,
+        4932351,
+        0,
+        -0.13284671532846715
+      ],
+      "warp_dimensions": [
+        2890,
+        2030
+      ],
+      "warp_geotransform_25830": [
+        448791.0,
+        0.1,
+        0.0,
+        4478483.0,
+        0.0,
+        -0.1
+      ],
+      "polygon_pixels": 2575457,
+      "polygon_pixels_valid": 2575457,
+      "input_dimensions": [
+        896,
+        629
+      ],
+      "input_m_px": [
+        0.322545,
+        0.322734
+      ],
+      "input_sha256": "bb5a73b2025bcd4c2a9ad75e209c89497251525cdc82aec6a47457bd9841dbba",
+      "raster_central_step_in_25830_m": [
+        0.101211,
+        0.100798
+      ],
+      "exploratory_image_check": "Viales internos, copas y sombras extensas, claros y pequeñas estructuras dispersas. El predominio y la visibilidad exigidos quedan inciertos. Candidato a revisión.",
+      "independent_reference_class": null
+    },
+    "G04": {
+      "code": "APE.19.09",
+      "amb_id": 382,
+      "bbox_25830": [
+        448778,
+        4472951,
+        448884,
+        4473087
+      ],
+      "geometry_valid": true,
+      "geometry_type": "POLYGON",
+      "geometry_area_m2": 5759.68,
+      "geometry_wkb_sha256": "454db10c616c526c86b12b8c944c7b517ef6df87cab3d2278dcb4a070ed41114",
+      "raster_url": "https://servpub.madrid.es/georaster/ORTOFOTOS_COMPLETAS/ORTO_2025_10_20/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTO_2025_10_20&STYLES=&CRS=EPSG%3A3857&BBOX=-401160%2C4925057%2C-401017%2C4925240&WIDTH=1060&HEIGHT=1357&FORMAT=image%2Fgeotiff&TRANSPARENT=TRUE",
+      "raster_dimensions": [
+        1060,
+        1357
+      ],
+      "raster_sha256": "bf189d8015a717f9597a756b9866c5622f7df00e53df5473ec27257e0a0d846f",
+      "raster_bytes": 5755432,
+      "raster_geotransform_3857": [
+        -401160,
+        0.1349056603773585,
+        0,
+        4925240,
+        0,
+        -0.1348563006632277
+      ],
+      "warp_dimensions": [
+        1060,
+        1360
+      ],
+      "warp_geotransform_25830": [
+        448778.0,
+        0.1,
+        0.0,
+        4473087.0,
+        0.0,
+        -0.1
+      ],
+      "polygon_pixels": 575939,
+      "polygon_pixels_valid": 575939,
+      "input_dimensions": [
+        698,
+        896
+      ],
+      "input_m_px": [
+        0.151862,
+        0.151786
+      ],
+      "input_sha256": "4625512049edc4a9ebda9e318ea81fd38c85c35750b598594f12d33feff20ac3",
+      "raster_central_step_in_25830_m": [
+        0.102833,
+        0.102396
+      ],
+      "exploratory_image_check": "Predominan una superficie clara de tierra y rodadas o surcos aparentes. El pavimento se concentra en los bordes y no respalda por sí solo urbanización dominante. Obra frente a terreno removido sigue incierto.",
+      "independent_reference_class": null
+    },
+    "G05": {
+      "code": "APR.16.01",
+      "amb_id": 794,
+      "bbox_25830": [
+        446819,
+        4480693,
+        446943,
+        4481164
+      ],
+      "geometry_valid": true,
+      "geometry_type": "POLYGON",
+      "geometry_area_m2": 19658.14,
+      "geometry_wkb_sha256": "5d840b97ee462aff9b5a8f18093bcaf8a8f6fdc1069c89664427ea197bb75116",
+      "raster_url": "https://servpub.madrid.es/georaster/ORTOFOTOS_COMPLETAS/ORTO_2025_10_20/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTO_2025_10_20&STYLES=&CRS=EPSG%3A3857&BBOX=-403805%2C4935240%2C-403635%2C4935866&WIDTH=1240&HEIGHT=4567&FORMAT=image%2Fgeotiff&TRANSPARENT=TRUE",
+      "raster_dimensions": [
+        1240,
+        4567
+      ],
+      "raster_sha256": "706dbb0d96cfb2acf7e8a5bf3cb69b32332a43741d6c63c7bc9188557be46c8c",
+      "raster_bytes": 22657280,
+      "raster_geotransform_3857": [
+        -403805,
+        0.13709677419354838,
+        0,
+        4935866,
+        0,
+        -0.13707028684037662
+      ],
+      "warp_dimensions": [
+        1240,
+        4710
+      ],
+      "warp_geotransform_25830": [
+        446819.0,
+        0.1,
+        0.0,
+        4481164.0,
+        0.0,
+        -0.1
+      ],
+      "polygon_pixels": 1965814,
+      "polygon_pixels_valid": 1965814,
+      "input_dimensions": [
+        236,
+        896
+      ],
+      "input_m_px": [
+        0.525424,
+        0.52567
+      ],
+      "input_sha256": "6a700ccb6a4cf01c593d6319e36b01981daad55fe9eb5a32ece60bddd9fea9a2",
+      "raster_central_step_in_25830_m": [
+        0.104394,
+        0.103968
+      ],
+      "exploratory_image_check": "Bandas edificadas con accesos y dos áreas abiertas visibles. La respuesta no explica el predominio de la clase sin edificar dentro del polígono.",
+      "independent_reference_class": null
+    }
+  },
+  "runs": [
+    {
+      "object_id": "G01",
+      "run": 1,
+      "raw_file": "01-G01.json",
+      "ollama": {
+        "done": true,
+        "done_reason": "stop",
+        "load_duration": 1727402208,
+        "total_duration": 4748740958,
+        "prompt_eval_count": 898,
+        "prompt_eval_duration": 1341462709,
+        "eval_count": 75,
+        "eval_duration": 1628793208
+      },
+      "status": "classified",
+      "prediction": {
+        "object_id": "G01",
+        "class": "BUILT_VISIBLE",
+        "visual_cues": [
+          "Edificios con tejados visibles y patios integrados",
+          "Accesos y calles pavimentadas dentro del polígono"
+        ],
+        "abstention_reason": ""
+      },
+      "wall_seconds": 4.758,
+      "raw_sha256": "ebb070d8d36622b1f6d145574911b9a875e1b33a3b4b19a975aa57fa84fcd8db",
+      "input_sha256": "05057cc2394ec9b3488b5ceb771683af740bc3d59cd69add3ab8d8bfb16b3a82",
+      "raw_model_content": "{\n  \"object_id\": \"G01\",\n  \"class\": \"BUILT_VISIBLE\",\n  \"visual_cues\": [\n    \"Edificios con tejados visibles y patios integrados\",\n    \"Accesos y calles pavimentadas dentro del polígono\"\n  ],\n  \"abstention_reason\": \"\"\n}"
+    },
+    {
+      "object_id": "G02",
+      "run": 2,
+      "raw_file": "02-G02.json",
+      "ollama": {
+        "done": true,
+        "done_reason": "stop",
+        "load_duration": 2604917,
+        "total_duration": 2545017292,
+        "prompt_eval_count": 1122,
+        "prompt_eval_duration": 630417959,
+        "eval_count": 88,
+        "eval_duration": 1883565833
+      },
+      "status": "classified",
+      "prediction": {
+        "object_id": "G02",
+        "class": "BUILT_VISIBLE",
+        "visual_cues": [
+          "Edificios terminados con fachadas visibles y patios integrados",
+          "Accesos y estructuras de construcción claramente definidas",
+          "Detalles arquitectónicos en el tejido urbano"
+        ],
+        "abstention_reason": ""
+      },
+      "wall_seconds": 2.55,
+      "raw_sha256": "f62c395fa1faf41e6ca667ee4f84727d5876ded7b3fdcfdf37fc211fee9f75a9",
+      "input_sha256": "d69964b90e553726994f50f5f4eaf0ebafc0112bbdffb22d65d4190c162b220e",
+      "raw_model_content": "{\n  \"object_id\": \"G02\",\n  \"class\": \"BUILT_VISIBLE\",\n  \"visual_cues\": [\n    \"Edificios terminados con fachadas visibles y patios integrados\",\n    \"Accesos y estructuras de construcción claramente definidas\",\n    \"Detalles arquitectónicos en el tejido urbano\"\n  ],\n  \"abstention_reason\": \"\"\n}"
+    },
+    {
+      "object_id": "G03",
+      "run": 3,
+      "raw_file": "03-G03.json",
+      "ollama": {
+        "done": true,
+        "done_reason": "stop",
+        "load_duration": 4879250,
+        "total_duration": 2381645708,
+        "prompt_eval_count": 982,
+        "prompt_eval_duration": 591314708,
+        "eval_count": 80,
+        "eval_duration": 1749447667
+      },
+      "status": "classified",
+      "prediction": {
+        "object_id": "G03",
+        "class": "URBANIZED_UNBUILT_VISIBLE",
+        "visual_cues": [
+          "viales pavimentados visibles",
+          "accesos de vehículos alineados",
+          "patios y parcelas acondicionadas"
+        ],
+        "abstention_reason": ""
+      },
+      "wall_seconds": 2.39,
+      "raw_sha256": "6524ba9582af588e03fda8aea5461f7af0c3ee28a6ef1ab20c81337cc9dcc2dc",
+      "input_sha256": "bb5a73b2025bcd4c2a9ad75e209c89497251525cdc82aec6a47457bd9841dbba",
+      "raw_model_content": "{\n  \"object_id\": \"G03\",\n  \"class\": \"URBANIZED_UNBUILT_VISIBLE\",\n  \"visual_cues\": [\n    \"viales pavimentados visibles\",\n    \"accesos de vehículos alineados\",\n    \"patios y parcelas acondicionadas\"\n  ],\n  \"abstention_reason\": \"\"\n}"
+    },
+    {
+      "object_id": "G04",
+      "run": 4,
+      "raw_file": "04-G04.json",
+      "ollama": {
+        "done": true,
+        "done_reason": "stop",
+        "load_duration": 2973291,
+        "total_duration": 2479201916,
+        "prompt_eval_count": 1038,
+        "prompt_eval_duration": 638072875,
+        "eval_count": 84,
+        "eval_duration": 1803948959
+      },
+      "status": "classified",
+      "prediction": {
+        "object_id": "G04",
+        "class": "URBANIZED_UNBUILT_VISIBLE",
+        "visual_cues": [
+          "viales pavimentados visibles en la parte inferior",
+          "accesos y bordillos de concreto",
+          "parcelas acondicionadas con pavimento"
+        ],
+        "abstention_reason": ""
+      },
+      "wall_seconds": 2.486,
+      "raw_sha256": "367d8c7e53b792eb5c709808af5a743679c2842ded6021839260160e3fe19f17",
+      "input_sha256": "4625512049edc4a9ebda9e318ea81fd38c85c35750b598594f12d33feff20ac3",
+      "raw_model_content": "{\n  \"object_id\": \"G04\",\n  \"class\": \"URBANIZED_UNBUILT_VISIBLE\",\n  \"visual_cues\": [\n    \"viales pavimentados visibles en la parte inferior\",\n    \"accesos y bordillos de concreto\",\n    \"parcelas acondicionadas con pavimento\"\n  ],\n  \"abstention_reason\": \"\"\n}"
+    },
+    {
+      "object_id": "G05",
+      "run": 5,
+      "raw_file": "05-G05.json",
+      "ollama": {
+        "done": true,
+        "done_reason": "stop",
+        "load_duration": 1561125,
+        "total_duration": 2169464250,
+        "prompt_eval_count": 618,
+        "prompt_eval_duration": 483590708,
+        "eval_count": 78,
+        "eval_duration": 1669022125
+      },
+      "status": "classified",
+      "prediction": {
+        "object_id": "G05",
+        "class": "URBANIZED_UNBUILT_VISIBLE",
+        "visual_cues": [
+          "viales pavimentados visibles",
+          "accesos de vehículos",
+          "parcelas acondicionadas con edificaciones"
+        ],
+        "abstention_reason": ""
+      },
+      "wall_seconds": 2.173,
+      "raw_sha256": "26818ce4d7b10bbffddcc2e513660539dcf7f01d0cc7a8ef3598b1cc1acf050b",
+      "input_sha256": "6a700ccb6a4cf01c593d6319e36b01981daad55fe9eb5a32ece60bddd9fea9a2",
+      "raw_model_content": "{\n  \"object_id\": \"G05\",\n  \"class\": \"URBANIZED_UNBUILT_VISIBLE\",\n  \"visual_cues\": [\n    \"viales pavimentados visibles\",\n    \"accesos de vehículos\",\n    \"parcelas acondicionadas con edificaciones\"\n  ],\n  \"abstention_reason\": \"\"\n}"
+    },
+    {
+      "object_id": "G01",
+      "run": 6,
+      "raw_file": "06-G01.json",
+      "ollama": {
+        "done": true,
+        "done_reason": "stop",
+        "load_duration": 4347291,
+        "total_duration": 2117307875,
+        "prompt_eval_count": 898,
+        "prompt_eval_duration": 453679083,
+        "eval_count": 75,
+        "eval_duration": 1630295500
+      },
+      "status": "classified",
+      "prediction": {
+        "object_id": "G01",
+        "class": "BUILT_VISIBLE",
+        "visual_cues": [
+          "Edificios con tejados visibles y patios integrados",
+          "Accesos y calles pavimentadas dentro del polígono"
+        ],
+        "abstention_reason": ""
+      },
+      "wall_seconds": 2.125,
+      "raw_sha256": "d11fa551bec544fe3cf14d2aca9370474c8f8b1244579d8d4cdd59e1ef241d31",
+      "input_sha256": "05057cc2394ec9b3488b5ceb771683af740bc3d59cd69add3ab8d8bfb16b3a82",
+      "raw_model_content": "{\n  \"object_id\": \"G01\",\n  \"class\": \"BUILT_VISIBLE\",\n  \"visual_cues\": [\n    \"Edificios con tejados visibles y patios integrados\",\n    \"Accesos y calles pavimentadas dentro del polígono\"\n  ],\n  \"abstention_reason\": \"\"\n}"
+    },
+    {
+      "object_id": "G03",
+      "run": 7,
+      "raw_file": "07-G03.json",
+      "ollama": {
+        "done": true,
+        "done_reason": "stop",
+        "load_duration": 4482417,
+        "total_duration": 2295023125,
+        "prompt_eval_count": 982,
+        "prompt_eval_duration": 520694417,
+        "eval_count": 80,
+        "eval_duration": 1739761334
+      },
+      "status": "classified",
+      "prediction": {
+        "object_id": "G03",
+        "class": "URBANIZED_UNBUILT_VISIBLE",
+        "visual_cues": [
+          "viales pavimentados visibles",
+          "accesos de vehículos alineados",
+          "patios y parcelas acondicionadas"
+        ],
+        "abstention_reason": ""
+      },
+      "wall_seconds": 2.303,
+      "raw_sha256": "2066056e4907bb328f7db8acbf6ca7499aee8305d690f44e7976ea9adb404faa",
+      "input_sha256": "bb5a73b2025bcd4c2a9ad75e209c89497251525cdc82aec6a47457bd9841dbba",
+      "raw_model_content": "{\n  \"object_id\": \"G03\",\n  \"class\": \"URBANIZED_UNBUILT_VISIBLE\",\n  \"visual_cues\": [\n    \"viales pavimentados visibles\",\n    \"accesos de vehículos alineados\",\n    \"patios y parcelas acondicionadas\"\n  ],\n  \"abstention_reason\": \"\"\n}"
+    }
+  ],
+  "repeat_agreement": {
+    "classes_equal": 2,
+    "raw_model_content_equal": 2,
+    "paired_cases": 2
+  }
+}
