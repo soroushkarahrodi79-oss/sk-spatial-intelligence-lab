@@ -1,0 +1,460 @@
+{
+ "server_version": "0.5.1",
+ "lens_commit": "aa5da4d5b67bcafa6789a954355a8780df7a3799",
+ "gml_sha256_without_timestamp": "402d32a031a2514f2ff6f13a4c6e2813faa0b3ac89b00995ee3f81d1a2c8e644",
+ "engines": {
+  "gdal": "3.12.4",
+  "geos": "3.14.1",
+  "proj": "9.8.1"
+ },
+ "criteria": {
+  "1_codes_parts_holes_valid": false,
+  "2_hausdorff": true,
+  "3_points": false,
+  "4_licences": false
+ },
+ "census": {
+  "gml_features": 765,
+  "reference_ambitos": 724,
+  "artifact_ambitos": 724,
+  "only_reference": [],
+  "only_artifact": [],
+  "reference_parts": 778,
+  "reference_holes": 30,
+  "parts_or_holes_mismatch": [
+   "AOE.00.08",
+   "AOE.00.11-RP",
+   "APE.01.07/M",
+   "APE.01.10",
+   "APE.02.05",
+   "APE.02.17",
+   "APE.02.26",
+   "APE.04.02",
+   "APE.04.11",
+   "APE.05.31",
+   "APE.06.02",
+   "APE.07.04",
+   "APE.08.21",
+   "APE.09.27",
+   "APE.11.04",
+   "APE.17.01",
+   "APE.19.11-RP",
+   "APE.20.13",
+   "APE.21.07/M",
+   "API.02.14",
+   "API.02.15",
+   "API.03.02",
+   "API.08.01",
+   "API.09.01",
+   "API.09.13",
+   "API.16.23",
+   "API.17.02",
+   "API.19.01",
+   "APR.01.02",
+   "APR.02.10",
+   "APR.02.15/M",
+   "APR.02.21",
+   "APR.06.04",
+   "APR.17.03",
+   "UZP.3.03",
+   "UZPp.03.01-RP"
+  ],
+  "invalid_reference": [],
+  "invalid_artifact": [
+   "AOE.00.08",
+   "AOE.00.11-RP",
+   "APE.01.07/M",
+   "APE.01.10",
+   "APE.02.05",
+   "APE.02.17",
+   "APE.02.26",
+   "APE.04.02",
+   "APE.04.11",
+   "APE.05.31",
+   "APE.06.02",
+   "APE.07.04",
+   "APE.08.21",
+   "APE.09.22",
+   "APE.09.27",
+   "APE.11.04",
+   "APE.12.01",
+   "APE.17.01",
+   "APE.17.04",
+   "APE.19.11-RP",
+   "APE.20.13",
+   "APE.21.07/M",
+   "API.02.14",
+   "API.02.15",
+   "API.03.02",
+   "API.08.01",
+   "API.09.01",
+   "API.09.13",
+   "API.09.14-M",
+   "API.16.23",
+   "API.17.02",
+   "API.19.01",
+   "APR.01.02",
+   "APR.02.10",
+   "APR.02.15/M",
+   "APR.02.21",
+   "APR.06.04",
+   "APR.17.03",
+   "UZP.3.03",
+   "UZPp.03.01-RP"
+  ],
+  "hausdorff_max_m": 0.0069,
+  "hausdorff_over_tolerance": [],
+  "symmetric_difference_total_m2": 2570.69
+ },
+ "overlaps": {
+  "edge_contacts": 502,
+  "slivers_within_tolerance": [
+   {
+    "pair": [
+     "APE.02.27",
+     "APR.02.15/M"
+    ],
+    "area_m2": 0.0215
+   }
+  ],
+  "real": []
+ },
+ "points": {
+  "probes": 23100,
+  "scored_by_kind": {
+   "bbox": 2895,
+   "edge0.1": 6464,
+   "edge1": 6464,
+   "edge10": 6461,
+   "hole": 30,
+   "in_band_not_scored": 4,
+   "outside_municipality": 4,
+   "part": 778
+  },
+  "mismatches": 950,
+  "mismatch_codes": [
+   "AOE.00.08",
+   "AOE.00.11-RP",
+   "APE.01.07/M",
+   "APE.01.10",
+   "APE.02.05",
+   "APE.02.17",
+   "APE.02.26",
+   "APE.04.02",
+   "APE.04.11",
+   "APE.05.31",
+   "APE.06.02",
+   "APE.07.04",
+   "APE.08.21",
+   "APE.09.27",
+   "APE.11.04",
+   "APE.17.01",
+   "APE.19.11-RP",
+   "APE.20.13",
+   "APE.21.07/M",
+   "API.02.14",
+   "API.02.15",
+   "API.03.02",
+   "API.08.01",
+   "API.09.01",
+   "API.09.13",
+   "API.16.23",
+   "API.17.02",
+   "API.19.01",
+   "APR.01.02",
+   "APR.02.10",
+   "APR.02.15/M",
+   "APR.02.21",
+   "APR.06.04",
+   "APR.17.03",
+   "UZP.3.03",
+   "UZPp.03.01-RP"
+  ],
+  "mismatch_examples": [
+   {
+    "kind": "part",
+    "owner": "AOE.00.08",
+    "lon": -3.599198632,
+    "lat": 40.42463219,
+    "reference": [
+     "AOE.00.08"
+    ],
+    "mcp": null
+   },
+   {
+    "kind": "edge0.1",
+    "owner": "AOE.00.08",
+    "lon": -3.599220109,
+    "lat": 40.424552604,
+    "reference": [
+     "AOE.00.08"
+    ],
+    "mcp": null
+   },
+   {
+    "kind": "edge1",
+    "owner": "AOE.00.08",
+    "lon": -3.599221753,
+    "lat": 40.424560614,
+    "reference": [
+     "AOE.00.08"
+    ],
+    "mcp": null
+   },
+   {
+    "kind": "edge10",
+    "owner": "AOE.00.08",
+    "lon": -3.599238201,
+    "lat": 40.424640714,
+    "reference": [
+     "AOE.00.08"
+    ],
+    "mcp": null
+   },
+   {
+    "kind": "edge0.1",
+    "owner": "AOE.00.08",
+    "lon": -3.599253345,
+    "lat": 40.424689156,
+    "reference": [
+     "AOE.00.08"
+    ],
+    "mcp": null
+   },
+   {
+    "kind": "edge1",
+    "owner": "AOE.00.08",
+    "lon": -3.599251683,
+    "lat": 40.424681148,
+    "reference": [
+     "AOE.00.08"
+    ],
+    "mcp": null
+   },
+   {
+    "kind": "edge10",
+    "owner": "AOE.00.08",
+    "lon": -3.599235059,
+    "lat": 40.42460107,
+    "reference": [
+     "AOE.00.08"
+    ],
+    "mcp": null
+   },
+   {
+    "kind": "edge0.1",
+    "owner": "AOE.00.08",
+    "lon": -3.599370548,
+    "lat": 40.42461173,
+    "reference": [
+     "AOE.00.08"
+    ],
+    "mcp": null
+   },
+   {
+    "kind": "edge1",
+    "owner": "AOE.00.08",
+    "lon": -3.599360083,
+    "lat": 40.424610395,
+    "reference": [
+     "AOE.00.08"
+    ],
+    "mcp": null
+   },
+   {
+    "kind": "edge10",
+    "owner": "AOE.00.08",
+    "lon": -3.599255438,
+    "lat": 40.424597044,
+    "reference": [
+     "AOE.00.08"
+    ],
+    "mcp": null
+   },
+   {
+    "kind": "edge0.1",
+    "owner": "AOE.00.08",
+    "lon": -3.599025267,
+    "lat": 40.424650521,
+    "reference": [
+     "AOE.00.08"
+    ],
+    "mcp": null
+   },
+   {
+    "kind": "edge1",
+    "owner": "AOE.00.08",
+    "lon": -3.599035555,
+    "lat": 40.4246525,
+    "reference": [
+     "AOE.00.08"
+    ],
+    "mcp": null
+   },
+   {
+    "kind": "edge10",
+    "owner": "AOE.00.08",
+    "lon": -3.599138439,
+    "lat": 40.42467229,
+    "reference": [
+     "AOE.00.08"
+    ],
+    "mcp": null
+   },
+   {
+    "kind": "part",
+    "owner": "AOE.00.11-RP",
+    "lon": -3.634428174,
+    "lat": 40.334518395,
+    "reference": [
+     "AOE.00.11-RP"
+    ],
+    "mcp": null
+   },
+   {
+    "kind": "edge0.1",
+    "owner": "AOE.00.11-RP",
+    "lon": -3.632983497,
+    "lat": 40.334699314,
+    "reference": [
+     "AOE.00.11-RP"
+    ],
+    "mcp": null
+   }
+  ],
+  "ambiguous": 0,
+  "ambiguous_examples": [],
+  "probes_sha256": "c8ee190f19703103a99f86719ed592c67f7408f1976e1262601c2f31c4dcb742",
+  "answers_sha256": "580d447674e27ad7aca21dbbb6256abde7dfb626c6a08179423e372f0b1956e0"
+ },
+ "licences": {
+  "codes_queried": 724,
+  "published": 666,
+  "mcp_diffs": 8,
+  "mcp_diff_rows": [
+   {
+    "code": "APE.02.05",
+    "reference": [
+     "COUNTED",
+     1,
+     0
+    ],
+    "mcp": [
+     "ZERO_MATCHES",
+     0,
+     0
+    ]
+   },
+   {
+    "code": "APE.05.31",
+    "reference": [
+     "COUNTED",
+     11,
+     0
+    ],
+    "mcp": [
+     "COUNTED",
+     9,
+     0
+    ]
+   },
+   {
+    "code": "APE.09.27",
+    "reference": [
+     "COUNTED",
+     6,
+     3
+    ],
+    "mcp": [
+     "COUNTED",
+     2,
+     2
+    ]
+   },
+   {
+    "code": "API.02.14",
+    "reference": [
+     "COUNTED",
+     7,
+     2
+    ],
+    "mcp": [
+     "ZERO_MATCHES",
+     0,
+     0
+    ]
+   },
+   {
+    "code": "API.08.01",
+    "reference": [
+     "COUNTED",
+     15,
+     3
+    ],
+    "mcp": [
+     "COUNTED",
+     13,
+     2
+    ]
+   },
+   {
+    "code": "API.09.13",
+    "reference": [
+     "COUNTED",
+     4,
+     0
+    ],
+    "mcp": [
+     "COUNTED",
+     3,
+     0
+    ]
+   },
+   {
+    "code": "API.19.01",
+    "reference": [
+     "COUNTED",
+     2,
+     0
+    ],
+    "mcp": [
+     "COUNTED",
+     1,
+     0
+    ]
+   },
+   {
+    "code": "APR.17.03",
+    "reference": [
+     "COUNTED",
+     2,
+     0
+    ],
+    "mcp": [
+     "COUNTED",
+     1,
+     0
+    ]
+   }
+  ],
+  "groups_reference": {
+   "inside_published_ambito": 986,
+   "inside_not_published_ambito": 360,
+   "outside_all_ambitos": 4628
+  },
+  "groups_lens": {
+   "inside_published_ambito": 967,
+   "inside_not_published_ambito": 354,
+   "outside_all_ambitos": 4653
+  },
+  "within_10m_reference": 131,
+  "within_10m_lens": 127,
+  "multi_hit_records": 0,
+  "records_9_95_to_10_05_m": [
+   [
+    "API.14.03",
+    9.962
+   ]
+  ]
+ }
+}

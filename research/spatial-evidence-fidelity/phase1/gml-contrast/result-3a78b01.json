@@ -1,0 +1,89 @@
+{
+ "server_version": "0.5.1",
+ "lens_commit": "3a78b015be182aba0a691730d9bcc94257cf1830",
+ "gml_sha256_without_timestamp": "402d32a031a2514f2ff6f13a4c6e2813faa0b3ac89b00995ee3f81d1a2c8e644",
+ "engines": {
+  "gdal": "3.12.4",
+  "geos": "3.14.1",
+  "proj": "9.8.1"
+ },
+ "criteria": {
+  "1_codes_parts_holes_valid": true,
+  "2_hausdorff": true,
+  "3_points": true,
+  "4_licences": true
+ },
+ "census": {
+  "gml_features": 765,
+  "reference_ambitos": 724,
+  "artifact_ambitos": 724,
+  "only_reference": [],
+  "only_artifact": [],
+  "reference_parts": 778,
+  "reference_holes": 30,
+  "parts_or_holes_mismatch": [],
+  "invalid_reference": [],
+  "invalid_artifact": [],
+  "hausdorff_max_m": 0.0007,
+  "hausdorff_over_tolerance": [],
+  "symmetric_difference_total_m2": 256.6
+ },
+ "overlaps": {
+  "edge_contacts": 502,
+  "slivers_within_tolerance": [
+   {
+    "pair": [
+     "APE.02.27",
+     "APR.02.15/M"
+    ],
+    "area_m2": 0.0215
+   }
+  ],
+  "real": []
+ },
+ "points": {
+  "probes": 23100,
+  "scored_by_kind": {
+   "bbox": 2895,
+   "edge0.1": 6464,
+   "edge1": 6464,
+   "edge10": 6461,
+   "hole": 30,
+   "in_band_not_scored": 4,
+   "outside_municipality": 4,
+   "part": 778
+  },
+  "mismatches": 0,
+  "mismatch_codes": [],
+  "mismatch_examples": [],
+  "ambiguous": 0,
+  "ambiguous_examples": [],
+  "probes_sha256": "c8ee190f19703103a99f86719ed592c67f7408f1976e1262601c2f31c4dcb742",
+  "answers_sha256": "eba923d0dc82c37bd66f9e6306d471cf91f7b1e10ea96fa08762b057ad50421a"
+ },
+ "licences": {
+  "codes_queried": 724,
+  "published": 666,
+  "mcp_diffs": 0,
+  "mcp_diff_rows": [],
+  "groups_reference": {
+   "inside_published_ambito": 986,
+   "inside_not_published_ambito": 360,
+   "outside_all_ambitos": 4628
+  },
+  "groups_lens": {
+   "inside_published_ambito": 986,
+   "inside_not_published_ambito": 360,
+   "outside_all_ambitos": 4628
+  },
+  "within_10m_reference": 131,
+  "within_10m_lens": 131,
+  "multi_hit_records": 0,
+  "records_9_95_to_10_05_m": [
+   [
+    "API.14.03",
+    9.962
+   ]
+  ]
+ }
+}
