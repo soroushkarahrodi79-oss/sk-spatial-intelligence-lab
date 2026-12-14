@@ -22,7 +22,7 @@ const call = async (name, args) => {
 const points = [];
 for (const p of probes) {
   const r = await call("ambito_at_point", p);
-  points.push(r.kind === "EVIDENCE" ? r.value.ambitoCode : null);
+  points.push(r.kind === "EVIDENCE" ? r.value.ambitoCode : `ABSTENTION:${r.reason}`);
 }
 const licences = [];
 for (const code of codes) {

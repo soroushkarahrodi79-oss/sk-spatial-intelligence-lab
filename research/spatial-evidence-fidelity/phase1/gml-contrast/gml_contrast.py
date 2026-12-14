@@ -52,7 +52,9 @@ def main():
     a = ap.parse_args()
     fn = reused_functions()
     lens = pathlib.Path(a.lens_root) / "data" / "planning"
-    raw_count, ref = read_gml(pathlib.Path(a.gml))
+    work = pathlib.Path(tempfile.mkdtemp(prefix="gml-contrast-"))
+    shutil.copy(a.gml, work / "in.gml")
+    raw_count, ref = read_gml(work / "in.gml")
     art4326 = read_artifact(lens / "madrid_ambitos.geojson")
     art = {c: move(g, to25830) for c, g in art4326.items()}
 
@@ -64,11 +66,12 @@ def main():
         "only_reference": sorted(set(ref) - set(art)), "only_artifact": sorted(set(art) - set(ref)),
         "reference_parts": sum(shape_of(g)[0] for g in ref.values()), "reference_holes": sum(shape_of(g)[1] for g in ref.values()),
         "parts_or_holes_mismatch": [c for c in shared if shape_of(ref[c]) != shape_of(art[c])],
+        "holes_per_part_mismatch": [c for c in shared if sorted(len(p.interiors) for p in parts(ref[c])) != sorted(len(p.interiors) for p in parts(art[c]))],
         "invalid_reference": sorted(c for c, g in ref.items() if not g.is_valid),
         "invalid_artifact": sorted(c for c, g in art4326.items() if not g.is_valid),
         "hausdorff_max_m": round(max(haus.values()), 4),
         "hausdorff_over_tolerance": sorted([c, round(d, 3)] for c, d in haus.items() if d > TOL),
-        "symmetric_difference_total_m2": round(sum(shapely.make_valid(ref[c]).symmetric_difference(shapely.make_valid(art[c])).area for c in shared), 2),
+        "symmetric_difference_after_make_valid_m2": round(sum(shapely.make_valid(ref[c]).symmetric_difference(shapely.make_valid(art[c])).area for c in shared), 2),
     }
 
     # overlaps between reference ambitos
@@ -87,7 +90,8 @@ def main():
             thick = x.buffer(-SLIVER)
             rec = {"pair": [codes[i], codes[j]], "area_m2": round(x.area, 4)}
             if thick.is_empty:
-                slivers.append(rec)
+                pt = x.representative_point()
+                slivers.append({**rec, "point25830": [pt.x, pt.y]})
             else:
                 pt = thick.representative_point()
                 overlaps.append({**rec, "point25830": [pt.x, pt.y]})
@@ -123,7 +127,7 @@ def main():
         x0, y0, x1, y1 = ref[c].bounds
         for x, y in ((x0 - 25, y0 - 25), (x0 - 25, y1 + 25), (x1 + 25, y0 - 25), (x1 + 25, y1 + 25)):
             add("bbox", c, x, y)
-    for k, o in enumerate(overlaps):
+    for o in overlaps + slivers:
         add("overlap", "+".join(o["pair"]), *o.pop("point25830"))
     for lon, lat in ((-4.03, 39.86), (-3.36, 40.48), (-3.70, 40.66), (-3.95, 40.30)):
         probes.append({"kind": "outside_municipality", "owner": None, "lon": lon, "lat": lat})
@@ -135,7 +139,6 @@ def main():
         p["ref"] = [m["code"] for m in near(x, y, 0) if fn["contains"](m, x, y)]
         p["band"] = any(fn["bdist"](m, x, y) <= TOL for m in near(x, y, TOL))
 
-    work = pathlib.Path(tempfile.mkdtemp(prefix="gml-contrast-"))
     # licences: independent_ambito.py, unchanged, on the reference geometry
     refdir = work / "ref"; refdir.mkdir()
     for f in ("madrid_urban_licences.json", "madrid_ambito_state.json", "madrid_ambito_building_licences.json"):
@@ -146,6 +149,8 @@ def main():
     run = subprocess.run([sys.executable, "-I", str(INDEPENDENT), str(refdir)], capture_output=True, text=True, check=True,
                          env={**os.environ, "SEFF_ASSIGN_OUT": str(assign_path)})
     ind = json.loads(run.stdout)
+    if ind["n_entry_diffs"] > len(ind["entry_diffs"]):
+        sys.exit("independent_ambito.py truncated entry_diffs: expected licence counts cannot be rebuilt")
     artifact = json.loads((lens / "madrid_ambito_building_licences.json").read_text(encoding="utf-8"))
     state = json.loads((lens / "madrid_ambito_state.json").read_text(encoding="utf-8"))
     published = lambda c: state["ambitos"].get(c, {}).get("development_state", {}).get("availability") == "PUBLISHED"
@@ -178,7 +183,8 @@ def main():
             continue
         tally[p["kind"]] += 1
         row = {"kind": p["kind"], "owner": p["owner"], "lon": p["lon"], "lat": p["lat"], "reference": p["ref"], "mcp": got}
-        if (got is None and p["ref"]) or (got is not None and got not in p["ref"]):
+        ok = got in p["ref"] if p["ref"] else got == "ABSTENTION:NO_EVIDENCE_FOR_SCOPE"
+        if not ok:
             mismatch.append(row)
         elif len(p["ref"]) > 1:
             ambiguous.append(row)
@@ -197,19 +203,19 @@ def main():
     near10_ref, near10_lens = ind["inward_within_m"].get("10", 0), ind["lens_groups"]["inside_published_ambito_within_10m_of_boundary"]
 
     crit = {
-        "1_codes_parts_holes_valid": not (census["only_reference"] or census["only_artifact"] or census["parts_or_holes_mismatch"] or census["invalid_reference"] or census["invalid_artifact"]) and len(ref) == 724,
+        "1_codes_parts_holes_valid": not (census["only_reference"] or census["only_artifact"] or census["parts_or_holes_mismatch"] or census["holes_per_part_mismatch"] or census["invalid_reference"] or census["invalid_artifact"]) and len(ref) == 724,
         "2_hausdorff": not census["hausdorff_over_tolerance"],
         "3_points": not mismatch,
         "4_licences": not lic_diff and groups_ref == groups_lens and near10_ref == near10_lens,
     }
     result = {
-        "server_version": mcp["serverVersion"], "lens_commit": mcp["lensCommit"],
+        "server_version": mcp["serverVersion"], "server_commit": subprocess.run(["git", "-C", str(pathlib.Path(a.server).parent), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip(), "lens_commit": mcp["lensCommit"],
         "gml_sha256_without_timestamp": sha(re.sub(rb'timeStamp="[^"]*"', b'timeStamp=""', pathlib.Path(a.gml).read_bytes())),
         "engines": {"gdal": pyogrio.__gdal_version_string__, "geos": shapely.geos_version_string, "proj": pyproj.proj_version_str},
         "criteria": crit, "census": census,
         "overlaps": {"edge_contacts": contacts, "slivers_within_tolerance": slivers, "real": overlaps},
         "points": {"probes": len(probes), "scored_by_kind": dict(sorted(tally.items())),
-                   "mismatches": len(mismatch), "mismatch_codes": sorted({c for r in mismatch for c in r["reference"] + ([r["mcp"]] if r["mcp"] else [])}),
+                   "mismatches": len(mismatch), "mismatch_codes": sorted({c for r in mismatch for c in r["reference"] + ([r["mcp"]] if not r["mcp"].startswith("ABSTENTION:") else [])}),
                    "mismatch_examples": mismatch[:15], "ambiguous": len(ambiguous), "ambiguous_examples": ambiguous[:15],
                    "probes_sha256": sha(json.dumps(probes, sort_keys=True).encode()), "answers_sha256": sha(json.dumps(mcp["points"]).encode())},
         "licences": {"codes_queried": len(codes), "published": sum(map(published, codes)), "mcp_diffs": len(lic_diff), "mcp_diff_rows": lic_diff[:40],

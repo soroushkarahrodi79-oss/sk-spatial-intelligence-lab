@@ -1,5 +1,6 @@
 {
  "server_version": "0.5.1",
+ "server_commit": "a2db2465ed1b6633ae11dd773a164f2a9d286285",
  "lens_commit": "aa5da4d5b67bcafa6789a954355a8780df7a3799",
  "gml_sha256_without_timestamp": "402d32a031a2514f2ff6f13a4c6e2813faa0b3ac89b00995ee3f81d1a2c8e644",
  "engines": {
@@ -22,6 +23,44 @@
   "reference_parts": 778,
   "reference_holes": 30,
   "parts_or_holes_mismatch": [
+   "AOE.00.08",
+   "AOE.00.11-RP",
+   "APE.01.07/M",
+   "APE.01.10",
+   "APE.02.05",
+   "APE.02.17",
+   "APE.02.26",
+   "APE.04.02",
+   "APE.04.11",
+   "APE.05.31",
+   "APE.06.02",
+   "APE.07.04",
+   "APE.08.21",
+   "APE.09.27",
+   "APE.11.04",
+   "APE.17.01",
+   "APE.19.11-RP",
+   "APE.20.13",
+   "APE.21.07/M",
+   "API.02.14",
+   "API.02.15",
+   "API.03.02",
+   "API.08.01",
+   "API.09.01",
+   "API.09.13",
+   "API.16.23",
+   "API.17.02",
+   "API.19.01",
+   "APR.01.02",
+   "APR.02.10",
+   "APR.02.15/M",
+   "APR.02.21",
+   "APR.06.04",
+   "APR.17.03",
+   "UZP.3.03",
+   "UZPp.03.01-RP"
+  ],
+  "holes_per_part_mismatch": [
    "AOE.00.08",
    "AOE.00.11-RP",
    "APE.01.07/M",
@@ -104,7 +143,7 @@
   ],
   "hausdorff_max_m": 0.0069,
   "hausdorff_over_tolerance": [],
-  "symmetric_difference_total_m2": 2570.69
+  "symmetric_difference_after_make_valid_m2": 2570.69
  },
  "overlaps": {
   "edge_contacts": 502,
@@ -120,14 +159,14 @@
   "real": []
  },
  "points": {
-  "probes": 23100,
+  "probes": 23101,
   "scored_by_kind": {
    "bbox": 2895,
    "edge0.1": 6464,
    "edge1": 6464,
    "edge10": 6461,
    "hole": 30,
-   "in_band_not_scored": 4,
+   "in_band_not_scored": 5,
    "outside_municipality": 4,
    "part": 778
   },
@@ -179,7 +218,7 @@
     "reference": [
      "AOE.00.08"
     ],
-    "mcp": null
+    "mcp": "ABSTENTION:NO_EVIDENCE_FOR_SCOPE"
    },
    {
     "kind": "edge0.1",
@@ -189,7 +228,7 @@
     "reference": [
      "AOE.00.08"
     ],
-    "mcp": null
+    "mcp": "ABSTENTION:NO_EVIDENCE_FOR_SCOPE"
    },
    {
     "kind": "edge1",
@@ -199,7 +238,7 @@
     "reference": [
      "AOE.00.08"
     ],
-    "mcp": null
+    "mcp": "ABSTENTION:NO_EVIDENCE_FOR_SCOPE"
    },
    {
     "kind": "edge10",
@@ -209,7 +248,7 @@
     "reference": [
      "AOE.00.08"
     ],
-    "mcp": null
+    "mcp": "ABSTENTION:NO_EVIDENCE_FOR_SCOPE"
    },
    {
     "kind": "edge0.1",
@@ -219,7 +258,7 @@
     "reference": [
      "AOE.00.08"
     ],
-    "mcp": null
+    "mcp": "ABSTENTION:NO_EVIDENCE_FOR_SCOPE"
    },
    {
     "kind": "edge1",
@@ -229,7 +268,7 @@
     "reference": [
      "AOE.00.08"
     ],
-    "mcp": null
+    "mcp": "ABSTENTION:NO_EVIDENCE_FOR_SCOPE"
    },
    {
     "kind": "edge10",
@@ -239,7 +278,7 @@
     "reference": [
      "AOE.00.08"
     ],
-    "mcp": null
+    "mcp": "ABSTENTION:NO_EVIDENCE_FOR_SCOPE"
    },
    {
     "kind": "edge0.1",
@@ -249,7 +288,7 @@
     "reference": [
      "AOE.00.08"
     ],
-    "mcp": null
+    "mcp": "ABSTENTION:NO_EVIDENCE_FOR_SCOPE"
    },
    {
     "kind": "edge1",
@@ -259,7 +298,7 @@
     "reference": [
      "AOE.00.08"
     ],
-    "mcp": null
+    "mcp": "ABSTENTION:NO_EVIDENCE_FOR_SCOPE"
    },
    {
     "kind": "edge10",
@@ -269,7 +308,7 @@
     "reference": [
      "AOE.00.08"
     ],
-    "mcp": null
+    "mcp": "ABSTENTION:NO_EVIDENCE_FOR_SCOPE"
    },
    {
     "kind": "edge0.1",
@@ -279,7 +318,7 @@
     "reference": [
      "AOE.00.08"
     ],
-    "mcp": null
+    "mcp": "ABSTENTION:NO_EVIDENCE_FOR_SCOPE"
    },
    {
     "kind": "edge1",
@@ -289,7 +328,7 @@
     "reference": [
      "AOE.00.08"
     ],
-    "mcp": null
+    "mcp": "ABSTENTION:NO_EVIDENCE_FOR_SCOPE"
    },
    {
     "kind": "edge10",
@@ -299,7 +338,7 @@
     "reference": [
      "AOE.00.08"
     ],
-    "mcp": null
+    "mcp": "ABSTENTION:NO_EVIDENCE_FOR_SCOPE"
    },
    {
     "kind": "part",
@@ -309,7 +348,7 @@
     "reference": [
      "AOE.00.11-RP"
     ],
-    "mcp": null
+    "mcp": "ABSTENTION:NO_EVIDENCE_FOR_SCOPE"
    },
    {
     "kind": "edge0.1",
@@ -319,13 +358,13 @@
     "reference": [
      "AOE.00.11-RP"
     ],
-    "mcp": null
+    "mcp": "ABSTENTION:NO_EVIDENCE_FOR_SCOPE"
    }
   ],
   "ambiguous": 0,
   "ambiguous_examples": [],
-  "probes_sha256": "c8ee190f19703103a99f86719ed592c67f7408f1976e1262601c2f31c4dcb742",
-  "answers_sha256": "580d447674e27ad7aca21dbbb6256abde7dfb626c6a08179423e372f0b1956e0"
+  "probes_sha256": "692ddcb53bc15a4e402fd6bfa8bab3717f0c99350429fb3f778394cd51252eef",
+  "answers_sha256": "0127b7bad1acb675950a2b23883cf4959cb5d4400ad3f646139c319e3e33384b"
  },
  "licences": {
   "codes_queried": 724,
