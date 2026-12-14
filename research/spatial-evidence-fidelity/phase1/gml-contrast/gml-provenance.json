@@ -1,0 +1,12 @@
+{
+ "file": "ambitos_wfs_25830.gml",
+ "url": "see url.txt (identical to retrieval.request_url in Lens madrid_ambitos.meta.json)",
+ "retrieved_at": "2026-12-14T15:02:51Z",
+ "edition": null,
+ "edition_note": "Publisher declares no reference or edition date.",
+ "crs": "urn:ogc:def:crs:EPSG::25830",
+ "bytes": 10554658,
+ "sha256": "dfe6166afc34b733909d5c2bd759a6497e27820f6c93955dcc7ee24f38c13613",
+ "numberReturned": 765,
+ "comparability": "Replacing the root timeStamp with 2026-12-13T20:37:24Z reproduces SHA-256 ab2dd3ef8856614f537226033833c16a3f2925f6dce9c577870f0d8f179e7c82, the Lens pin 3a78b01 build input."
+}

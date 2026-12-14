@@ -1,0 +1,91 @@
+{
+ "server_version": "0.5.1",
+ "server_commit": "e237c0b3cb3e68ce6763577f72eb7f8c2a11c1b4",
+ "lens_commit": "3a78b015be182aba0a691730d9bcc94257cf1830",
+ "gml_sha256_without_timestamp": "402d32a031a2514f2ff6f13a4c6e2813faa0b3ac89b00995ee3f81d1a2c8e644",
+ "engines": {
+  "gdal": "3.12.4",
+  "geos": "3.14.1",
+  "proj": "9.8.1"
+ },
+ "criteria": {
+  "1_codes_parts_holes_valid": true,
+  "2_hausdorff": true,
+  "3_points": true,
+  "4_licences": true
+ },
+ "census": {
+  "gml_features": 765,
+  "reference_ambitos": 724,
+  "artifact_ambitos": 724,
+  "only_reference": [],
+  "only_artifact": [],
+  "reference_parts": 778,
+  "reference_holes": 30,
+  "parts_or_holes_mismatch": [],
+  "holes_per_part_mismatch": [],
+  "invalid_reference": [],
+  "invalid_artifact": [],
+  "hausdorff_max_m": 0.0007,
+  "hausdorff_over_tolerance": [],
+  "symmetric_difference_after_make_valid_m2": 256.6
+ },
+ "overlaps": {
+  "edge_contacts": 502,
+  "slivers_within_tolerance": [
+   {
+    "pair": [
+     "APE.02.27",
+     "APR.02.15/M"
+    ],
+    "area_m2": 0.0215
+   }
+  ],
+  "real": []
+ },
+ "points": {
+  "probes": 23101,
+  "scored_by_kind": {
+   "bbox": 2895,
+   "edge0.1": 6464,
+   "edge1": 6464,
+   "edge10": 6461,
+   "hole": 30,
+   "in_band_not_scored": 5,
+   "outside_municipality": 4,
+   "part": 778
+  },
+  "mismatches": 0,
+  "mismatch_codes": [],
+  "mismatch_examples": [],
+  "ambiguous": 0,
+  "ambiguous_examples": [],
+  "probes_sha256": "692ddcb53bc15a4e402fd6bfa8bab3717f0c99350429fb3f778394cd51252eef",
+  "answers_sha256": "9cf85c2df208fe0ef13009b84ece3fafd1387786d51af722ba880b8ef6c7a2df"
+ },
+ "licences": {
+  "codes_queried": 724,
+  "published": 666,
+  "mcp_diffs": 0,
+  "mcp_diff_rows": [],
+  "groups_reference": {
+   "inside_published_ambito": 986,
+   "inside_not_published_ambito": 360,
+   "outside_all_ambitos": 4628
+  },
+  "groups_lens": {
+   "inside_published_ambito": 986,
+   "inside_not_published_ambito": 360,
+   "outside_all_ambitos": 4628
+  },
+  "within_10m_reference": 131,
+  "within_10m_lens": 131,
+  "multi_hit_records": 0,
+  "records_9_95_to_10_05_m": [
+   [
+    "API.14.03",
+    9.962
+   ]
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 # Madrid Evidence MCP · POST-309C: repin a Lens corregido
 
-**Estado de esta rama:** pin y documentación preparados; integración y activación local pendientes.
+**Estado a 2026-12-14:** integrado en `main` por el PR #63 (`e237c0b`, CI en verde) y activo en el Claude Code del propietario. Las secciones siguientes conservan el texto escrito antes de integrar; ver «Actualización del 2026-12-14».
 
 ## Alcance
 
@@ -48,3 +48,9 @@ La CI todavía debe ejecutarse sobre esta rama. No se afirma que las pruebas hay
 ## Activación local
 
 El último inventario local informa que Claude Code sigue usando el runtime v0.5.0 con Lens `7dd6413`. Esta rama no modifica la configuración de usuario ni el runtime local. Tras integrar el pin y superar CI, debe crearse un runtime SK Lab detached en el commit final de integración y un clon Lens detached en `3a78b015be182aba0a691730d9bcc94257cf1830`, ejecutar las pruebas y solo entonces actualizar el registro de Claude Code. Se conserva el runtime anterior para rollback.
+
+## Actualización del 2026-12-14
+
+- **Activación:** el registro de usuario de Claude Code ejecuta `sk-lab-mcp-e237c0b` con `MADRID_LENS_ROOT` en Lens `3a78b01`.
+- **SHA-256 del GML:** la diferencia se explica por el atributo `timeStamp` de la respuesta WFS. Una descarga del 2026-12-14, con ese atributo sustituido por `2026-12-13T20:37:24Z`, reproduce `ab2dd3ef…`. La nota de `lens-pin-v0.5.1.json` no se modifica.
+- **Contraste con el GML:** ver [`gml-contrast`](../research/spatial-evidence-fidelity/phase1/gml-contrast/README.md).
