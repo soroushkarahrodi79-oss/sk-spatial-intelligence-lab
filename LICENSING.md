@@ -10,6 +10,8 @@ Scope: this repository, `soroushkarahrodi79-oss/sk-spatial-intelligence-lab`. Th
 | Original documentation and research text: reports, protocols, design notes, READMEs | `*.md` files written by the author, e.g. `docs/*.md`, `research/**/*.md`, `README.md` | `CC-BY-4.0` ([`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)) |
 | Synthetic test fixtures | `geoimpact-copilot/fixtures/` | `CC0-1.0`, as already declared in their README |
 
+Residual rule for other original files: executable or markup files (`.html`, `.css`, `.yml`, schemas) are MIT; original research content (`.csv`, `.json` outputs, templates, protocols) is CC BY 4.0. An SPDX identifier declared inside a file or its folder README prevails (for example `geoimpact-copilot/evaluation/README.md` declares CC0-1.0). Quotations from third-party sources inside original text keep the terms of their source.
+
 Suggested attribution for CC BY 4.0 material: "Soroush Karahrodi, SK Spatial Intelligence Lab, <URL of the file or release>, CC BY 4.0".
 
 ## Excluded from the licences above (no licence is granted here)
@@ -19,7 +21,6 @@ Suggested attribution for CC BY 4.0 material: "Soroush Karahrodi, SK Spatial Int
 - `data/sources/*.json` cards whose licence status is `pending` (`[X]`): they describe sources whose reuse terms have not been read in the official text.
 - `data/claim-excerpts.json`: verbatim lines of the pinned Lens files, not original text.
 - Frozen results and hashes whose upstream source layer or edition is unrecorded (`research/visual-intelligence/references/`, `research/visual-intelligence/outputs/`).
-- `backups/`: archived copies kept as a record, not re-licensed.
 - Data values derived from third-party open data inside original tables: the author's analysis is CC BY 4.0, the underlying data keeps its source's terms.
 
 ## Exceptions: not covered by the licences above

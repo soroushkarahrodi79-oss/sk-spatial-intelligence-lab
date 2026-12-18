@@ -51,4 +51,4 @@ This project is maintained by one person. **No response-time, support, maintenan
 
 ## License
 
-Code is MIT and original documentation is CC BY 4.0; see [LICENSING.md](LICENSING.md). By opening a pull request you agree that your contribution is released under those same terms (inbound = outbound).
+Code is MIT and original documentation is CC BY 4.0; see [LICENSING.md](LICENSING.md).
