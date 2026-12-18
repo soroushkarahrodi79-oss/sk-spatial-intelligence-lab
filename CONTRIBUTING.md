@@ -51,4 +51,4 @@ This project is maintained by one person. **No response-time, support, maintenan
 
 ## License
 
-No license file is currently published for this repository, so all rights are reserved by default until one is added; see [issue #54](https://github.com/soroushkarahrodi79-oss/sk-spatial-intelligence-lab/issues/54).
+Code is MIT and original documentation is CC BY 4.0; see [LICENSING.md](LICENSING.md).

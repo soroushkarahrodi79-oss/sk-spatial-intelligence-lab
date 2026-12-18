@@ -47,7 +47,7 @@ function initMap() {
   const tilesDown = () => ($("tiles-note").hidden = false);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
-    attribution: "© colaboradores de OpenStreetMap",
+    attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a>',
   })
     .on("tileload", () => {
       tileLoaded = true;
