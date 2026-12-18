@@ -44,26 +44,13 @@ jobs:
         env:
           MADRID_LENS_ROOT: ${{ github.workspace }}/lens-pinned
       # The v0.4cmp and Stage 2 locks compare server.mjs and lens-adapter.mjs with the tree they are
-      # checked in. Since v0.5 changes both, those checks run, unmodified, in a worktree of the last
-      # commit that serves the locked v0.4 server; the locks themselves are never regenerated. The
-      # next step proves that every historical evaluation file is still byte-identical in this tree.
-      - name: Historical evaluation locks (v0.4cmp, Stage 2) at their locked commit
-        env:
-          HISTORICAL_LOCK_COMMIT: 760b2f683be0e78fe364ba0548c793f74da8f4a6
+      # checked in. Since v0.5 changes both, scripts/historical-locks.mjs runs them, unmodified, in a
+      # worktree of the last commit that serves the locked v0.4 server, then proves every historical
+      # evaluation file is still byte-identical in this tree. The locks are never regenerated.
+      - name: Historical evaluation locks (npm run test:historical)
         run: |
-          git fetch --no-tags --depth=1 origin "$HISTORICAL_LOCK_COMMIT"
-          git worktree add --detach "$RUNNER_TEMP/historical-locks" "$HISTORICAL_LOCK_COMMIT"
-          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/historical-locks/node_modules"
-          cd "$RUNNER_TEMP/historical-locks"
-          node --test tests/madrid-evidence-eval-v04cmp.test.mjs
-          node mcp/madrid-evidence/eval/eval-stage2.mjs check
-      - name: Historical evaluation files unchanged since the locked commit
-        env:
-          HISTORICAL_LOCK_COMMIT: 760b2f683be0e78fe364ba0548c793f74da8f4a6
-        run: |
-          git diff --exit-code --stat "$HISTORICAL_LOCK_COMMIT" -- \
-            mcp/madrid-evidence/eval mcp/madrid-evidence/lens-pin.json \
-            mcp/madrid-evidence/lens-pin-licences.json package-lock.json
+          git fetch --no-tags --depth=1 origin 760b2f683be0e78fe364ba0548c793f74da8f4a6
+          npm run test:historical
       # Suite 3: needs network (published links and traced sources).
       - name: Online suite (npm run test:online)
         run: npm run test:online
