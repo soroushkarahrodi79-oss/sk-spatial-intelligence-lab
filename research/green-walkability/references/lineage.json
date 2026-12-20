@@ -10,7 +10,7 @@
     "baseCommit": "5f5f2b4",
     "baseRef": "origin/main",
     "ramaDeTrabajo": "claude/green-walkability-v1",
-    "checkout": "Workspace/SK Lab/sk-spatial-intelligence-lab, limpio antes de crear la rama; no se modifico main ni ninguna otra rama."
+    "checkout": "Checkout limpio del repositorio antes de crear la rama; no se modifico main ni ninguna otra rama. Las rutas de artefactosExternos se dan relativas al directorio personal (~) y las resuelve verify_integrity.py."
   },
   "fuentes": {
     "lidar": {
@@ -52,168 +52,168 @@
   },
   "artefactosExternos": {
     "lidar/PNOA_2024_MAD_440-4475": {
-      "ruta": "/Users/soroushkarahrodi/Downloads/PNOA_2024_MAD_440-4475_H30_NPC02.LAZ",
+      "ruta": "~/Downloads/PNOA_2024_MAD_440-4475_H30_NPC02.LAZ",
       "descripcion": "Tesela LAZ 1.4 formato 8 de PNOA-LiDAR 3ª cobertura, 1x1 km, EPSG:25830, hoja 440-4475",
       "sha256": "d612c2b3d516f06a46a5ee5c7501381ffd409686095bd00bb173e09a40d1360b",
       "bytes": 72763835,
       "motivoExclusion": "dato bruto pesado: no se incorpora al repositorio"
     },
     "lidar/PNOA_2024_MAD_441-4474": {
-      "ruta": "/Users/soroushkarahrodi/Downloads/PNOA_2024_MAD_441-4474_H30_NPC02.LAZ",
+      "ruta": "~/Downloads/PNOA_2024_MAD_441-4474_H30_NPC02.LAZ",
       "descripcion": "Tesela LAZ 1.4 formato 8 de PNOA-LiDAR 3ª cobertura, 1x1 km, EPSG:25830, hoja 441-4474",
       "sha256": "51c6163f846041b3108c6c85ab67a1e985d31a4702b0f9be930ce8222b47250e",
       "bytes": 96703207,
       "motivoExclusion": "dato bruto pesado: no se incorpora al repositorio"
     },
     "lidar/PNOA_2024_MAD_441-4475": {
-      "ruta": "/Users/soroushkarahrodi/Downloads/PNOA_2024_MAD_441-4475_H30_NPC02.LAZ",
+      "ruta": "~/Downloads/PNOA_2024_MAD_441-4475_H30_NPC02.LAZ",
       "descripcion": "Tesela LAZ 1.4 formato 8 de PNOA-LiDAR 3ª cobertura, 1x1 km, EPSG:25830, hoja 441-4475",
       "sha256": "fa43cf804aca333d74e6584cdb16284d524779caed5b55c8c2a774f277e6cd05",
       "bytes": 70150647,
       "motivoExclusion": "dato bruto pesado: no se incorpora al repositorio"
     },
     "red/gate2a1_red_congelada": {
-      "ruta": "/Users/soroushkarahrodi/processing/madrid_green_walkability_gate2a.gpkg",
+      "ruta": "~/processing/madrid_green_walkability_gate2a.gpkg",
       "descripcion": "GeoPackage de Gate 2A con la red peatonal explícita congelada (1 012 tramos OSM) y la ruta mínima de 1 134,5929 m",
       "sha256": "f29cd9c49531e62b4012824ff21dbc7a0d0da3294018b9ba38eff67bd193c746",
       "bytes": 1994752,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "referencia/canopy_2b_150_puntos": {
-      "ruta": "/Users/soroushkarahrodi/processing/referencia_manual_canopy_2b.gpkg",
+      "ruta": "~/processing/referencia_manual_canopy_2b.gpkg",
       "descripcion": "150 puntos de referencia fotointerpretados sobre ortofotografía 2025; 142 inequívocos usados en 2C.1 y 2D.2",
       "sha256": "77778ee3907208d2f66209d7fa52fe3c77f5b7012e27dad51124f0379fb0dbdd",
       "bytes": 196608,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "proyecto/madrid_green_walkability": {
-      "ruta": "/Users/soroushkarahrodi/processing/madrid_green_walkability.gpkg",
+      "ruta": "~/processing/madrid_green_walkability.gpkg",
       "descripcion": "GeoPackage base del proyecto piloto",
       "sha256": "cc73127bbf0c3f42576bb595a1314883ccb9577cbcb2faed6a71ecca4b6de65f",
       "bytes": 3690496,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "mascaras2d2/U01_original": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate2d1/run2/U01/U01_mascara_original.tif",
+      "ruta": "~/Workspace/gate2d1/run2/U01/U01_mascara_original.tif",
       "descripcion": "Máscara de vegetación alta LiDAR de la parcela U01, versión original (Gate 2D.2)",
       "sha256": "446f4d947e330a92e2f975a5d5783e09cb5e16b542f015f9eddd5e5b741c37a5",
       "bytes": 1292,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "mascaras2d2/U01_cerrada": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate2d1/run2/U01/U01_mascara_cerrada.tif",
+      "ruta": "~/Workspace/gate2d1/run2/U01/U01_mascara_cerrada.tif",
       "descripcion": "Máscara de vegetación alta LiDAR de la parcela U01, versión cerrada (Gate 2D.2)",
       "sha256": "a6f9fd01a25ef9ab10dc5b90cf0fad2f64ff374cd75ca439a50521355d1021c6",
       "bytes": 1048,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "mascaras2c1/U01_cobertura_arborea": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate2c1/evaluacion/U01/U01_cobertura_arborea.tif",
+      "ruta": "~/Workspace/gate2c1/evaluacion/U01/U01_cobertura_arborea.tif",
       "descripcion": "Máscara DeepForest+SAM 3 de la parcela U01 (Gate 2C.1, NO-GO)",
       "sha256": "97aee31f8569a51045c0a79da870e533a01b5f61e2244815ed3c1cdca744a3f9",
       "bytes": 51148,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "mascaras2d2/B01_original": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate2d1/run2/B01/B01_mascara_original.tif",
+      "ruta": "~/Workspace/gate2d1/run2/B01/B01_mascara_original.tif",
       "descripcion": "Máscara de vegetación alta LiDAR de la parcela B01, versión original (Gate 2D.2)",
       "sha256": "8ab90b8085b039a326301f6b609910f316003010c468aa12a74b9bf191617b8f",
       "bytes": 2119,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "mascaras2d2/B01_cerrada": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate2d1/run2/B01/B01_mascara_cerrada.tif",
+      "ruta": "~/Workspace/gate2d1/run2/B01/B01_mascara_cerrada.tif",
       "descripcion": "Máscara de vegetación alta LiDAR de la parcela B01, versión cerrada (Gate 2D.2)",
       "sha256": "b2e143f4b78a2bb66e49ac9ed15adfeb4d27300468524607082f22229e84dbd8",
       "bytes": 1707,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "mascaras2c1/B01_cobertura_arborea": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate2c1/evaluacion/B01/B01_cobertura_arborea.tif",
+      "ruta": "~/Workspace/gate2c1/evaluacion/B01/B01_cobertura_arborea.tif",
       "descripcion": "Máscara DeepForest+SAM 3 de la parcela B01 (Gate 2C.1, NO-GO)",
       "sha256": "6570c63831adbb0863554bd5676bfe9b2023a3a21e76ee370053f7e3adfeefb0",
       "bytes": 57545,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "mascaras2d2/P01_original": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate2d1/run2/P01/P01_mascara_original.tif",
+      "ruta": "~/Workspace/gate2d1/run2/P01/P01_mascara_original.tif",
       "descripcion": "Máscara de vegetación alta LiDAR de la parcela P01, versión original (Gate 2D.2)",
       "sha256": "00270f46e95e4a54744bf0fa9f1151017052da4d897180dbf38c2f3338b0aa8a",
       "bytes": 2595,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "mascaras2d2/P01_cerrada": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate2d1/run2/P01/P01_mascara_cerrada.tif",
+      "ruta": "~/Workspace/gate2d1/run2/P01/P01_mascara_cerrada.tif",
       "descripcion": "Máscara de vegetación alta LiDAR de la parcela P01, versión cerrada (Gate 2D.2)",
       "sha256": "0a2d113ed8d85d954c3142d6f88d021cd75802f82f6e29cfced2126dd98f7474",
       "bytes": 1870,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "mascaras2c1/P01_cobertura_arborea": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate2c1/evaluacion/P01/P01_cobertura_arborea.tif",
+      "ruta": "~/Workspace/gate2c1/evaluacion/P01/P01_cobertura_arborea.tif",
       "descripcion": "Máscara DeepForest+SAM 3 de la parcela P01 (Gate 2C.1, NO-GO)",
       "sha256": "6268d3fe29053a5361272ffb4c1d78a8a1de266fbbe17fa67376c27a02142759",
       "bytes": 64261,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "mascaras3a/mascara_vegetacion_alta_original_LiDAR2024": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate3a/salida/mascara_vegetacion_alta_original_LiDAR2024.tif",
+      "ruta": "~/Workspace/gate3a/salida/mascara_vegetacion_alta_original_LiDAR2024.tif",
       "descripcion": "Ráster mascara_vegetacion_alta_original_LiDAR2024 del mosaico de Gate 3A (400 000 celdas de 1 m)",
       "sha256": "155f1821440173ac45b5094caa8c624798e39ad20c20e12de7f92c12db3843d4",
       "bytes": 32553,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "mascaras3a/mascara_vegetacion_alta_cerrada3x3_LiDAR2024": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate3a/salida/mascara_vegetacion_alta_cerrada3x3_LiDAR2024.tif",
+      "ruta": "~/Workspace/gate3a/salida/mascara_vegetacion_alta_cerrada3x3_LiDAR2024.tif",
       "descripcion": "Ráster mascara_vegetacion_alta_cerrada3x3_LiDAR2024 del mosaico de Gate 3A (400 000 celdas de 1 m)",
       "sha256": "573f46fdd8b70ee27fa743d3292a3b49e5fba15a8baad280aaf2d69b569f6f24",
       "bytes": 28189,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "mascaras3a/celdas_anadidas_por_cierre": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate3a/salida/celdas_anadidas_por_cierre.tif",
+      "ruta": "~/Workspace/gate3a/salida/celdas_anadidas_por_cierre.tif",
       "descripcion": "Ráster celdas_anadidas_por_cierre del mosaico de Gate 3A (400 000 celdas de 1 m)",
       "sha256": "98bb2b9ff4511f1edaf6babb096a26d1b6ee0ede58e9e5a2722c7f8b82bfc40a",
       "bytes": 19032,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "mascaras3a/soporte_observacion_puntos_por_celda": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate3a/salida/soporte_observacion_puntos_por_celda.tif",
+      "ruta": "~/Workspace/gate3a/salida/soporte_observacion_puntos_por_celda.tif",
       "descripcion": "Ráster soporte_observacion_puntos_por_celda del mosaico de Gate 3A (400 000 celdas de 1 m)",
       "sha256": "c88371f1bcb071c73c2cd57b38ec3087bc26afb5ebecce5618e4a6c475cd549d",
       "bytes": 279380,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "gate3a/vegetacion_alta_gpkg": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate3a/salida/gate3a_vegetacion_alta_LiDAR2024.gpkg",
+      "ruta": "~/Workspace/gate3a/salida/gate3a_vegetacion_alta_LiDAR2024.gpkg",
       "descripcion": "GeoPackage de Gate 3A con la red enriquecida y la vegetación alta",
       "sha256": "233c0ed7d7527310f0690281a961c725a9362c7602fe6fefd9481f6b78ea58bb",
       "bytes": 1413120,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "gate3b/rutas_gpkg": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate3b/salida/gate3b_rutas_vegetacion_alta_LiDAR2024.gpkg",
+      "ruta": "~/Workspace/gate3b/salida/gate3b_rutas_vegetacion_alta_LiDAR2024.gpkg",
       "descripcion": "GeoPackage de Gate 3B: 69 rutas, trazabilidad de aristas OSM, corredor disuelto y red utilizable",
       "sha256": "7f1b7eec185701d09276aa31ccdc73e7060d3bf79732bcde67a13b73626b5a58",
       "bytes": 1916928,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "gate3b/categoria_celdas_tif": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate3b/salida/categoria_celdas_3B.tif",
+      "ruta": "~/Workspace/gate3b/salida/categoria_celdas_3B.tif",
       "descripcion": "Ráster de categorías de celda A-E de Gate 3B",
       "sha256": "9acf5042909c0dc9a771e71900e42e6717a6c462a2dd3024ec5a0951dd9a4191",
       "bytes": 36835,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "gate3b/candidatas_todas_csv": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate3b/salida/candidatas_todas_3B.csv",
+      "ruta": "~/Workspace/gate3b/salida/candidatas_todas_3B.csv",
       "descripcion": "Enumeración completa de los 73 942 caminos simples dentro del presupuesto +30 %",
       "sha256": "30188e43e6b349c2f2ff430d6ac88285cea020147eed4b6df4917858e0c9003c",
       "bytes": 358418,
       "motivoExclusion": "producto derivado voluminoso o con geometría de terceros: no se incorpora, se registra su hash"
     },
     "gate3b/rutas_pkl": {
-      "ruta": "/Users/soroushkarahrodi/Workspace/gate3b/salida/rutas_3B.pkl",
+      "ruta": "~/Workspace/gate3b/salida/rutas_3B.pkl",
       "descripcion": "Estructuras intermedias de las rutas de Gate 3B (pickle; no es formato de archivo duradero)",
       "sha256": "53ba36fa7fcee13543dc66ba231bb8aa78899d9730f3caa25f3b4d03f9781577",
       "bytes": 2408627,
@@ -222,9 +222,10 @@
   },
   "archivosDelPaquete": {
     "DECISIONS.md": "260803ed2ea6aa1baaddd5c485f688b131ecef4a03a69bf79bbe3f3852bb071c",
-    "LICENSE_PROVENANCE.md": "f568cbfc95dfdca4ab1a98786e398945b7e39ae84600dc94e96d559d02afed2d",
+    "LICENSE_PROVENANCE.md": "9d049694c2e251a46e54356454f7d232cf0562b1acd96fccb51515f5215a52f6",
     "METHOD.md": "d57cc23c44bd5c397403b4f2a55920e4c1b6713866ca4cc1ecddcaee801a0e34",
-    "README.md": "3aabaf78299f380725cdf5450b5ddfe9ac72c8690bff635f0084fc467a935695",
+    "README.md": "ea726d577fda516565454102a74b6da4a279de41188891adb6a4bd36ab16d74c",
+    "REPRODUCTION.md": "adc910297ce2e8d446ffe4a529e597ed0fea5cd7231f019bf5606bda76f4e4eb",
     "SCIENTIFIC_LIMITATIONS.md": "2ba159ec895e707968e2947ff75f4950d19241098f019fdbc1e9ee7817dc47b3",
     "figures/gate4_madrid_green_walkability.pdf": "716cc88924dd96cf11546071bd37fdd45ef8b0744e608c358d8abc4792a324d6",
     "figures/gate4_madrid_green_walkability.png": "8c6815cff2b1c558f32fef62e8f05521709e9d7f284a7200114e75e9c52132eb",

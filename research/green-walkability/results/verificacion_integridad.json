@@ -1,7 +1,7 @@
 {
   "resumen": {
-    "total": 83,
-    "OK": 83,
+    "total": 84,
+    "OK": 84,
     "FAIL": 0,
     "NO_DISPONIBLE": 0
   },
@@ -17,8 +17,8 @@
       "ambito": "paquete",
       "elemento": "LICENSE_PROVENANCE.md",
       "estado": "OK",
-      "esperado": "f568cbfc95dfdca4ab1a98786e398945b7e39ae84600dc94e96d559d02afed2d",
-      "obtenido": "f568cbfc95dfdca4ab1a98786e398945b7e39ae84600dc94e96d559d02afed2d"
+      "esperado": "9d049694c2e251a46e54356454f7d232cf0562b1acd96fccb51515f5215a52f6",
+      "obtenido": "9d049694c2e251a46e54356454f7d232cf0562b1acd96fccb51515f5215a52f6"
     },
     {
       "ambito": "paquete",
@@ -31,8 +31,15 @@
       "ambito": "paquete",
       "elemento": "README.md",
       "estado": "OK",
-      "esperado": "3aabaf78299f380725cdf5450b5ddfe9ac72c8690bff635f0084fc467a935695",
-      "obtenido": "3aabaf78299f380725cdf5450b5ddfe9ac72c8690bff635f0084fc467a935695"
+      "esperado": "ea726d577fda516565454102a74b6da4a279de41188891adb6a4bd36ab16d74c",
+      "obtenido": "ea726d577fda516565454102a74b6da4a279de41188891adb6a4bd36ab16d74c"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "REPRODUCTION.md",
+      "estado": "OK",
+      "esperado": "adc910297ce2e8d446ffe4a529e597ed0fea5cd7231f019bf5606bda76f4e4eb",
+      "obtenido": "adc910297ce2e8d446ffe4a529e597ed0fea5cd7231f019bf5606bda76f4e4eb"
     },
     {
       "ambito": "paquete",

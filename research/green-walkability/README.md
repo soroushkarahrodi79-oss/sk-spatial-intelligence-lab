@@ -23,6 +23,7 @@ El hallazgo que el estudio destaca es el primero: **26,3 m adicionales de recorr
 ## Qué contiene
 
 - [`METHOD.md`](METHOD.md): el método congelado, de la nube de puntos a la comparación de itinerarios.
+- [`REPRODUCTION.md`](REPRODUCTION.md): guía mínima de reproducción externa: entorno, rutas locales, artefactos de entrada, orden de ejecución, resultados esperados y límites.
 - [`DECISIONS.md`](DECISIONS.md): el registro GO/NO-GO de las ocho puertas, incluido el NO-GO del método DeepForest + SAM 3.
 - [`SCIENTIFIC_LIMITATIONS.md`](SCIENTIFIC_LIMITATIONS.md): qué se puede y qué no se puede afirmar.
 - [`LICENSE_PROVENANCE.md`](LICENSE_PROVENANCE.md): procedencia, licencias y fórmulas de atribución obligatorias.

@@ -41,6 +41,15 @@ El código original es MIT y el texto original CC BY 4.0, conforme a [`LICENSING
 
 Los valores derivados que aparecen en [`results/`](results/) y en la lámina proceden de datos abiertos de terceros: el análisis es original, el dato subyacente mantiene la atribución de su fuente.
 
+## Revisión previa a la publicación (20 de diciembre de 2026)
+
+Se revisaron los 50 archivos del cambio antes de publicar la rama.
+
+- **Credenciales y tokens:** ninguno. La búsqueda de claves de API, tokens de acceso, contraseñas, cabeceras de autorización y cabeceras de clave privada no encontró coincidencias.
+- **Datos personales:** ninguno. La única coincidencia con un patrón de correo electrónico estaba dentro del flujo comprimido de fuentes del PDF (`0F@a.gp`) y es ruido binario, no una dirección.
+- **Rutas con el nombre de usuario:** los manifiestos (`references/lineage.json` y `results/verificacion_integridad.json`) usan ahora rutas relativas al directorio personal (`~/`), que `verify_integrity.py` resuelve. **Los scripts de `src/` conservan sus rutas absolutas**, por decisión expresa de no alterarlos: el código registrado debe ser el que produjo los resultados y sus hashes. Esas rutas revelan la disposición local de archivos del autor y su nombre de usuario de macOS; no contienen credenciales. Están listadas en [`REPRODUCTION.md`](REPRODUCTION.md).
+- **Restricciones de redistribución:** no se incorpora ningún archivo sujeto a ellas. Fuera quedan las tres teselas LAZ, los pesos de DeepForest y de SAM 3, los GeoPackages de red, referencia y rutas, y los rásteres de máscara. De lo que sí se incorpora: la lámina es obra producida a partir de PNOA-LiDAR y OpenStreetMap y lleva ambas atribuciones obligatorias; los resultados contienen valores derivados e identificadores de vía de OSM, **sin geometría ni coordenadas** (se comprobó: ninguna entrada contiene WKT ni listas de coordenadas).
+
 ## Dependencias
 
 No se añade ninguna dependencia al repositorio. Los scripts de investigación se ejecutaron en un entorno Python externo con numpy, scipy, rasterio, geopandas, pandas, networkx, shapely y matplotlib, más `pdal_wrench` de la distribución de QGIS para recortar las teselas. [`src/verify_integrity.py`](src/verify_integrity.py) usa únicamente la biblioteca estándar y no requiere ese entorno.
