@@ -1,0 +1,127 @@
+[
+ {
+  "check": "MIN distancia impresa = guardada",
+  "ok": true,
+  "detalle": "1134.5929 -> 1134.6"
+ },
+ {
+  "check": "MIN cobertura impresa = guardada",
+  "ok": true,
+  "detalle": "49.4975 -> 49.5"
+ },
+ {
+  "check": "MIN geometria = union de sus aristas trazadas",
+  "ok": true,
+  "detalle": "84 aristas"
+ },
+ {
+  "check": "MIN cada arista sobre la red 2A.1 congelada",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "MIN sin repeticion de aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F03 distancia impresa = guardada",
+  "ok": true,
+  "detalle": "1160.8974 -> 1160.9"
+ },
+ {
+  "check": "S10_F03 cobertura impresa = guardada",
+  "ok": true,
+  "detalle": "57.1622 -> 57.2"
+ },
+ {
+  "check": "S10_F03 desvio impreso = guardado",
+  "ok": true,
+  "detalle": "2.3184"
+ },
+ {
+  "check": "S10_F03 ganancia impresa = guardada",
+  "ok": true,
+  "detalle": "7.6648"
+ },
+ {
+  "check": "S10_F03 geometria = union de sus aristas trazadas",
+  "ok": true,
+  "detalle": "79 aristas"
+ },
+ {
+  "check": "S10_F03 cada arista sobre la red 2A.1 congelada",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F03 sin repeticion de aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F14_MEJOR distancia impresa = guardada",
+  "ok": true,
+  "detalle": "1239.6457 -> 1239.6"
+ },
+ {
+  "check": "S10_F14_MEJOR cobertura impresa = guardada",
+  "ok": true,
+  "detalle": "58.4505 -> 58.5"
+ },
+ {
+  "check": "S10_F14_MEJOR desvio impreso = guardado",
+  "ok": true,
+  "detalle": "9.2591"
+ },
+ {
+  "check": "S10_F14_MEJOR ganancia impresa = guardada",
+  "ok": true,
+  "detalle": "8.9530"
+ },
+ {
+  "check": "S10_F14_MEJOR geometria = union de sus aristas trazadas",
+  "ok": true,
+  "detalle": "81 aristas"
+ },
+ {
+  "check": "S10_F14_MEJOR cada arista sobre la red 2A.1 congelada",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F14_MEJOR sin repeticion de aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F22_MEJOR coincide con el resumen 3B",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F32_MEJOR coincide con el resumen 3B",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "ruta minima = 1134.5929 m de Gate 2A.1",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "leyenda: vias OSM y aristas por ruta",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "escaleras presentes en las tres rutas (22.5 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "celdas de cierre sin observacion = 0 m2 en los tres corredores",
+  "ok": true,
+  "detalle": ""
+ }
+]

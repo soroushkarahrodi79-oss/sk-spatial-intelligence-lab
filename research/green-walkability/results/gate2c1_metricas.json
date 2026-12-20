@@ -1,0 +1,54 @@
+{
+ "total": {
+  "n": 142,
+  "TP": 33,
+  "FN": 32,
+  "FP": 1,
+  "TN": 76,
+  "precision": 0.9705882352941176,
+  "sensibilidad": 0.5076923076923077,
+  "especificidad": 0.987012987012987,
+  "F1": 0.6666666666666666,
+  "exactitud_equilibrada": 0.7473526473526473
+ },
+ "U01": {
+  "n": 46,
+  "TP": 6,
+  "FN": 4,
+  "FP": 0,
+  "TN": 36,
+  "precision": 1.0,
+  "sensibilidad": 0.6,
+  "especificidad": 1.0,
+  "F1": 0.7499999999999999,
+  "exactitud_equilibrada": 0.8
+ },
+ "B01": {
+  "n": 48,
+  "TP": 12,
+  "FN": 13,
+  "FP": 0,
+  "TN": 23,
+  "precision": 1.0,
+  "sensibilidad": 0.48,
+  "especificidad": 1.0,
+  "F1": 0.6486486486486487,
+  "exactitud_equilibrada": 0.74
+ },
+ "P01": {
+  "n": 48,
+  "TP": 15,
+  "FN": 15,
+  "FP": 1,
+  "TN": 17,
+  "precision": 0.9375,
+  "sensibilidad": 0.5,
+  "especificidad": 0.9444444444444444,
+  "F1": 0.6521739130434783,
+  "exactitud_equilibrada": 0.7222222222222222
+ },
+ "excluidos": {
+  "incierto": 7,
+  "NULL": 1
+ }
+}
