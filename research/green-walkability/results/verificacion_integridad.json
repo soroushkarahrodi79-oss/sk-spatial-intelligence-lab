@@ -1,0 +1,591 @@
+{
+  "resumen": {
+    "total": 83,
+    "OK": 83,
+    "FAIL": 0,
+    "NO_DISPONIBLE": 0
+  },
+  "comprobaciones": [
+    {
+      "ambito": "paquete",
+      "elemento": "DECISIONS.md",
+      "estado": "OK",
+      "esperado": "260803ed2ea6aa1baaddd5c485f688b131ecef4a03a69bf79bbe3f3852bb071c",
+      "obtenido": "260803ed2ea6aa1baaddd5c485f688b131ecef4a03a69bf79bbe3f3852bb071c"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "LICENSE_PROVENANCE.md",
+      "estado": "OK",
+      "esperado": "6332b6f4aa1c9e1d4f364f05e36f0c8048690258b932fc9241adff83bba47eb8",
+      "obtenido": "6332b6f4aa1c9e1d4f364f05e36f0c8048690258b932fc9241adff83bba47eb8"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "METHOD.md",
+      "estado": "OK",
+      "esperado": "47e13d9f393253f7d4db5f13aec040cf4084ac7ab623318240b34d02d7badc30",
+      "obtenido": "47e13d9f393253f7d4db5f13aec040cf4084ac7ab623318240b34d02d7badc30"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "README.md",
+      "estado": "OK",
+      "esperado": "f87827cc68ef7956fe70d178dd73d6e2680b421c4f9dd40bd0cd64b8fa6994aa",
+      "obtenido": "f87827cc68ef7956fe70d178dd73d6e2680b421c4f9dd40bd0cd64b8fa6994aa"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "SCIENTIFIC_LIMITATIONS.md",
+      "estado": "OK",
+      "esperado": "2ba159ec895e707968e2947ff75f4950d19241098f019fdbc1e9ee7817dc47b3",
+      "obtenido": "2ba159ec895e707968e2947ff75f4950d19241098f019fdbc1e9ee7817dc47b3"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "figures/gate4_madrid_green_walkability.pdf",
+      "estado": "OK",
+      "esperado": "c4e5b99e322cab8adc9dc7613c02ce5fc3846efeedeaf872b194fcb376043895",
+      "obtenido": "c4e5b99e322cab8adc9dc7613c02ce5fc3846efeedeaf872b194fcb376043895"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "figures/gate4_madrid_green_walkability.png",
+      "estado": "OK",
+      "esperado": "b305180e47749548b75f69123e1a2b6c45d31df9fa1661bdc91d1a644b3ef7ed",
+      "obtenido": "b305180e47749548b75f69123e1a2b6c45d31df9fa1661bdc91d1a644b3ef7ed"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "results/gate2c1_metricas.json",
+      "estado": "OK",
+      "esperado": "e9cd1acd9ce7e452b42db5ccb0b452207055ae152651e686c496b98b632cae87",
+      "obtenido": "e9cd1acd9ce7e452b42db5ccb0b452207055ae152651e686c496b98b632cae87"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "results/gate2c1_sello_mascaras.json",
+      "estado": "OK",
+      "esperado": "c8c19145ad8054291baf4d1c95d331ab9d8184493ccd760eba6b66c020899289",
+      "obtenido": "c8c19145ad8054291baf4d1c95d331ab9d8184493ccd760eba6b66c020899289"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "results/gate2d2_metricas.json",
+      "estado": "OK",
+      "esperado": "a7416f7ea5a949d4fabb3ca55a41c637a50879e065c6116954ef0c0e6b2e872f",
+      "obtenido": "a7416f7ea5a949d4fabb3ca55a41c637a50879e065c6116954ef0c0e6b2e872f"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "results/gate2d2_sello_mascaras.json",
+      "estado": "OK",
+      "esperado": "5d7584da3d47370c11792bbcaf3d0c97ece1a78482b4dfaf53fdd2e83a43b4ae",
+      "obtenido": "5d7584da3d47370c11792bbcaf3d0c97ece1a78482b4dfaf53fdd2e83a43b4ae"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "results/gate3a_resumen.json",
+      "estado": "OK",
+      "esperado": "7a38de0da3e31e841a8d15a80f9a6a912e7c7a13531bcc9ccb0dba3043ac8a51",
+      "obtenido": "7a38de0da3e31e841a8d15a80f9a6a912e7c7a13531bcc9ccb0dba3043ac8a51"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "results/gate3a_sello_mascaras.json",
+      "estado": "OK",
+      "esperado": "11fd44927229daa07e045c204264bc46f70bfe3bbae8c92d4cccdcadfc621e58",
+      "obtenido": "11fd44927229daa07e045c204264bc46f70bfe3bbae8c92d4cccdcadfc621e58"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "results/gate3b_lambda_dijkstra.csv",
+      "estado": "OK",
+      "esperado": "3d70bd6548aa92c771402905335ef3c7b90e8f1f0975309e0a236ab3bea80c26",
+      "obtenido": "3d70bd6548aa92c771402905335ef3c7b90e8f1f0975309e0a236ab3bea80c26"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "results/gate3b_resumen.json",
+      "estado": "OK",
+      "esperado": "bafcf9214f7ef12f6c94ef93d6b8ae0e2ff7a160c625174627f87c04498bfacf",
+      "obtenido": "bafcf9214f7ef12f6c94ef93d6b8ae0e2ff7a160c625174627f87c04498bfacf"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "results/gate3b_rutas_resumen.csv",
+      "estado": "OK",
+      "esperado": "3a416e1edd0b3ef2b21e9fbf6fb8315ba4278e4dbef1b9b65addc425fa732d6c",
+      "obtenido": "3a416e1edd0b3ef2b21e9fbf6fb8315ba4278e4dbef1b9b65addc425fa732d6c"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "results/gate3b_verificacion.json",
+      "estado": "OK",
+      "esperado": "f72d105cdca23198bcc0aeeab775cd7f1063f851e1ca1e3aad85f7bca5c38ba2",
+      "obtenido": "f72d105cdca23198bcc0aeeab775cd7f1063f851e1ca1e3aad85f7bca5c38ba2"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "results/gate4_verificacion.json",
+      "estado": "OK",
+      "esperado": "7087aceff972fbd01c9d48f3ca4aaaa4adc562e18173abc347668daf2846c38a",
+      "obtenido": "7087aceff972fbd01c9d48f3ca4aaaa4adc562e18173abc347668daf2846c38a"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate2c1/00_fetch_parcels.py",
+      "estado": "OK",
+      "esperado": "3e097d528f0daf3003486406950dd4a21699e6273df692d9db4dfb689536ce44",
+      "obtenido": "3e097d528f0daf3003486406950dd4a21699e6273df692d9db4dfb689536ce44"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate2c1/01_fetch.py",
+      "estado": "OK",
+      "esperado": "2cac186fda3a5484adf3fcaf6ce1999acd37d2a280cd63d5bffaa6d100c9c7df",
+      "obtenido": "2cac186fda3a5484adf3fcaf6ce1999acd37d2a280cd63d5bffaa6d100c9c7df"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate2c1/02_deepforest.py",
+      "estado": "OK",
+      "esperado": "bd80395b36126e136e952da3a6ed96549463ec29fe823dac6060120c863fd0a5",
+      "obtenido": "bd80395b36126e136e952da3a6ed96549463ec29fe823dac6060120c863fd0a5"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate2c1/03_sam3.py",
+      "estado": "OK",
+      "esperado": "0e4801bfad3ec7939b19d0309bd4e538181dcb55018b0994d549c60d9afe599b",
+      "obtenido": "0e4801bfad3ec7939b19d0309bd4e538181dcb55018b0994d549c60d9afe599b"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate2c1/04_postprocess.py",
+      "estado": "OK",
+      "esperado": "7d3404229647e0d1f64189876a5f4d7d80d51ecf773f8cb9e0075aff7128505b",
+      "obtenido": "7d3404229647e0d1f64189876a5f4d7d80d51ecf773f8cb9e0075aff7128505b"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate2c1/05_phaseB.py",
+      "estado": "OK",
+      "esperado": "e424f53d6ed5df67338b158736b901a0d100df94a4b21e1766d5521fd94e76bc",
+      "obtenido": "e424f53d6ed5df67338b158736b901a0d100df94a4b21e1766d5521fd94e76bc"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate2c1/06_seal_and_evaluate.py",
+      "estado": "OK",
+      "esperado": "e1d2949e2281c24931f018a95f3f489c1987303983c09bc644a5d238725f940b",
+      "obtenido": "e1d2949e2281c24931f018a95f3f489c1987303983c09bc644a5d238725f940b"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate2d/gate2d1.py",
+      "estado": "OK",
+      "esperado": "3ea302d4715fb4d7aa19c63764072cb0a214fb7fc56c9359b8a61f380632cac1",
+      "obtenido": "3ea302d4715fb4d7aa19c63764072cb0a214fb7fc56c9359b8a61f380632cac1"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate2d/gate2d2_evaluate.py",
+      "estado": "OK",
+      "esperado": "0f80aff9b3668760ee81fa00cfa56d817603172f73b79988815c8b50cd313cfc",
+      "obtenido": "0f80aff9b3668760ee81fa00cfa56d817603172f73b79988815c8b50cd313cfc"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate2d/gate2d2_process.py",
+      "estado": "OK",
+      "esperado": "d618aa6357b454827b44c780bf38fd5a53e70221747f534920588c860aa636ca",
+      "obtenido": "d618aa6357b454827b44c780bf38fd5a53e70221747f534920588c860aa636ca"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate3a/01_budget.py",
+      "estado": "OK",
+      "esperado": "d7e1ba0bd0879897cea877cc8ffb7de9ec3662f2010f06bf9cb26ebc9ba64a69",
+      "obtenido": "d7e1ba0bd0879897cea877cc8ffb7de9ec3662f2010f06bf9cb26ebc9ba64a69"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate3a/02_edges.py",
+      "estado": "OK",
+      "esperado": "bb37dc5391cf039cd655a1aa887fd4d28a796cbb017f6b6a900029fb519160d9",
+      "obtenido": "bb37dc5391cf039cd655a1aa887fd4d28a796cbb017f6b6a900029fb519160d9"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate3a/03_run_blocks.py",
+      "estado": "OK",
+      "esperado": "d6f45e1f91d837d50913301f1e104c7c067259fe35ab05bab5f193a575205569",
+      "obtenido": "d6f45e1f91d837d50913301f1e104c7c067259fe35ab05bab5f193a575205569"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate3a/04_corridors.py",
+      "estado": "OK",
+      "esperado": "a7915880211bb91d5a867189f594e24de40a2fa0c38481b2145049f0f84fccc6",
+      "obtenido": "a7915880211bb91d5a867189f594e24de40a2fa0c38481b2145049f0f84fccc6"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate3a/lidar_method.py",
+      "estado": "OK",
+      "esperado": "b9342f0adbd7dbd56de8b2e5bb2ba04042b81519bac6c7eaf84c0a94a98f6029",
+      "obtenido": "b9342f0adbd7dbd56de8b2e5bb2ba04042b81519bac6c7eaf84c0a94a98f6029"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate3a/probe_graph.py",
+      "estado": "OK",
+      "esperado": "acfa373cf905598aac41bca20499d69f96a1063fd229a72bac8895f7af39e9d5",
+      "obtenido": "acfa373cf905598aac41bca20499d69f96a1063fd229a72bac8895f7af39e9d5"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate3b/05_cells_edges.py",
+      "estado": "OK",
+      "esperado": "e99ad66680657bd0d5b6f94b155bcb93f50770b6cc0cf3466fb111d284610926",
+      "obtenido": "e99ad66680657bd0d5b6f94b155bcb93f50770b6cc0cf3466fb111d284610926"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate3b/06_routes.py",
+      "estado": "OK",
+      "esperado": "dc325415535b594d2b5bf8af02b6e9ba6c4a6fc0a3fb8a96b243cc700a09ec5e",
+      "obtenido": "dc325415535b594d2b5bf8af02b6e9ba6c4a6fc0a3fb8a96b243cc700a09ec5e"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate3b/07_export.py",
+      "estado": "OK",
+      "esperado": "808aacde7ce91c19089ba7a8253fe0908c40e430dd58b40027a5c164f7df53b7",
+      "obtenido": "808aacde7ce91c19089ba7a8253fe0908c40e430dd58b40027a5c164f7df53b7"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate3b/08_verify.py",
+      "estado": "OK",
+      "esperado": "cb488b910fd55a4fcb952aefcd6e8ed29c1e1b6a49531bd40e5d3f440c4e4300",
+      "obtenido": "cb488b910fd55a4fcb952aefcd6e8ed29c1e1b6a49531bd40e5d3f440c4e4300"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate3b/09_lambda_table.py",
+      "estado": "OK",
+      "esperado": "b906e6f7c83c0ccfec778ce20022329598d4ec0ebc370a1a32f23480c71bbc6e",
+      "obtenido": "b906e6f7c83c0ccfec778ce20022329598d4ec0ebc370a1a32f23480c71bbc6e"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate3b/common.py",
+      "estado": "OK",
+      "esperado": "c1f9286ccbdffc0365cddd0b23c07b4780d013b2d5554e57aecbee3086cb2296",
+      "obtenido": "c1f9286ccbdffc0365cddd0b23c07b4780d013b2d5554e57aecbee3086cb2296"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate4/composicion_gate4.py",
+      "estado": "OK",
+      "esperado": "9f1646c39c268355d3cbf403e0e181dc2d2cf148d5ffb106ab86e9d37c653b03",
+      "obtenido": "9f1646c39c268355d3cbf403e0e181dc2d2cf148d5ffb106ab86e9d37c653b03"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/gate4/verificar_gate4.py",
+      "estado": "OK",
+      "esperado": "6c3dd71a7a3e2a15ecbdf9a955b8b29c55251309297a3254e2923020ffce3816",
+      "obtenido": "6c3dd71a7a3e2a15ecbdf9a955b8b29c55251309297a3254e2923020ffce3816"
+    },
+    {
+      "ambito": "paquete",
+      "elemento": "src/verify_integrity.py",
+      "estado": "OK",
+      "esperado": "895bc58117dbbb1174fb043f2e09782758f11df43f79527c8b3d5f114e932cb1",
+      "obtenido": "895bc58117dbbb1174fb043f2e09782758f11df43f79527c8b3d5f114e932cb1"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "gate3a/vegetacion_alta_gpkg",
+      "estado": "OK",
+      "esperado": "233c0ed7d7527310f0690281a961c725a9362c7602fe6fefd9481f6b78ea58bb",
+      "obtenido": "233c0ed7d7527310f0690281a961c725a9362c7602fe6fefd9481f6b78ea58bb"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "gate3b/candidatas_todas_csv",
+      "estado": "OK",
+      "esperado": "30188e43e6b349c2f2ff430d6ac88285cea020147eed4b6df4917858e0c9003c",
+      "obtenido": "30188e43e6b349c2f2ff430d6ac88285cea020147eed4b6df4917858e0c9003c"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "gate3b/categoria_celdas_tif",
+      "estado": "OK",
+      "esperado": "9acf5042909c0dc9a771e71900e42e6717a6c462a2dd3024ec5a0951dd9a4191",
+      "obtenido": "9acf5042909c0dc9a771e71900e42e6717a6c462a2dd3024ec5a0951dd9a4191"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "gate3b/rutas_gpkg",
+      "estado": "OK",
+      "esperado": "7f1b7eec185701d09276aa31ccdc73e7060d3bf79732bcde67a13b73626b5a58",
+      "obtenido": "7f1b7eec185701d09276aa31ccdc73e7060d3bf79732bcde67a13b73626b5a58"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "gate3b/rutas_pkl",
+      "estado": "OK",
+      "esperado": "53ba36fa7fcee13543dc66ba231bb8aa78899d9730f3caa25f3b4d03f9781577",
+      "obtenido": "53ba36fa7fcee13543dc66ba231bb8aa78899d9730f3caa25f3b4d03f9781577"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "lidar/PNOA_2024_MAD_440-4475",
+      "estado": "OK",
+      "esperado": "d612c2b3d516f06a46a5ee5c7501381ffd409686095bd00bb173e09a40d1360b",
+      "obtenido": "d612c2b3d516f06a46a5ee5c7501381ffd409686095bd00bb173e09a40d1360b"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "lidar/PNOA_2024_MAD_441-4474",
+      "estado": "OK",
+      "esperado": "51c6163f846041b3108c6c85ab67a1e985d31a4702b0f9be930ce8222b47250e",
+      "obtenido": "51c6163f846041b3108c6c85ab67a1e985d31a4702b0f9be930ce8222b47250e"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "lidar/PNOA_2024_MAD_441-4475",
+      "estado": "OK",
+      "esperado": "fa43cf804aca333d74e6584cdb16284d524779caed5b55c8c2a774f277e6cd05",
+      "obtenido": "fa43cf804aca333d74e6584cdb16284d524779caed5b55c8c2a774f277e6cd05"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "mascaras2c1/B01_cobertura_arborea",
+      "estado": "OK",
+      "esperado": "6570c63831adbb0863554bd5676bfe9b2023a3a21e76ee370053f7e3adfeefb0",
+      "obtenido": "6570c63831adbb0863554bd5676bfe9b2023a3a21e76ee370053f7e3adfeefb0"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "mascaras2c1/P01_cobertura_arborea",
+      "estado": "OK",
+      "esperado": "6268d3fe29053a5361272ffb4c1d78a8a1de266fbbe17fa67376c27a02142759",
+      "obtenido": "6268d3fe29053a5361272ffb4c1d78a8a1de266fbbe17fa67376c27a02142759"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "mascaras2c1/U01_cobertura_arborea",
+      "estado": "OK",
+      "esperado": "97aee31f8569a51045c0a79da870e533a01b5f61e2244815ed3c1cdca744a3f9",
+      "obtenido": "97aee31f8569a51045c0a79da870e533a01b5f61e2244815ed3c1cdca744a3f9"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "mascaras2d2/B01_cerrada",
+      "estado": "OK",
+      "esperado": "b2e143f4b78a2bb66e49ac9ed15adfeb4d27300468524607082f22229e84dbd8",
+      "obtenido": "b2e143f4b78a2bb66e49ac9ed15adfeb4d27300468524607082f22229e84dbd8"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "mascaras2d2/B01_original",
+      "estado": "OK",
+      "esperado": "8ab90b8085b039a326301f6b609910f316003010c468aa12a74b9bf191617b8f",
+      "obtenido": "8ab90b8085b039a326301f6b609910f316003010c468aa12a74b9bf191617b8f"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "mascaras2d2/P01_cerrada",
+      "estado": "OK",
+      "esperado": "0a2d113ed8d85d954c3142d6f88d021cd75802f82f6e29cfced2126dd98f7474",
+      "obtenido": "0a2d113ed8d85d954c3142d6f88d021cd75802f82f6e29cfced2126dd98f7474"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "mascaras2d2/P01_original",
+      "estado": "OK",
+      "esperado": "00270f46e95e4a54744bf0fa9f1151017052da4d897180dbf38c2f3338b0aa8a",
+      "obtenido": "00270f46e95e4a54744bf0fa9f1151017052da4d897180dbf38c2f3338b0aa8a"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "mascaras2d2/U01_cerrada",
+      "estado": "OK",
+      "esperado": "a6f9fd01a25ef9ab10dc5b90cf0fad2f64ff374cd75ca439a50521355d1021c6",
+      "obtenido": "a6f9fd01a25ef9ab10dc5b90cf0fad2f64ff374cd75ca439a50521355d1021c6"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "mascaras2d2/U01_original",
+      "estado": "OK",
+      "esperado": "446f4d947e330a92e2f975a5d5783e09cb5e16b542f015f9eddd5e5b741c37a5",
+      "obtenido": "446f4d947e330a92e2f975a5d5783e09cb5e16b542f015f9eddd5e5b741c37a5"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "mascaras3a/celdas_anadidas_por_cierre",
+      "estado": "OK",
+      "esperado": "98bb2b9ff4511f1edaf6babb096a26d1b6ee0ede58e9e5a2722c7f8b82bfc40a",
+      "obtenido": "98bb2b9ff4511f1edaf6babb096a26d1b6ee0ede58e9e5a2722c7f8b82bfc40a"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "mascaras3a/mascara_vegetacion_alta_cerrada3x3_LiDAR2024",
+      "estado": "OK",
+      "esperado": "573f46fdd8b70ee27fa743d3292a3b49e5fba15a8baad280aaf2d69b569f6f24",
+      "obtenido": "573f46fdd8b70ee27fa743d3292a3b49e5fba15a8baad280aaf2d69b569f6f24"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "mascaras3a/mascara_vegetacion_alta_original_LiDAR2024",
+      "estado": "OK",
+      "esperado": "155f1821440173ac45b5094caa8c624798e39ad20c20e12de7f92c12db3843d4",
+      "obtenido": "155f1821440173ac45b5094caa8c624798e39ad20c20e12de7f92c12db3843d4"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "mascaras3a/soporte_observacion_puntos_por_celda",
+      "estado": "OK",
+      "esperado": "c88371f1bcb071c73c2cd57b38ec3087bc26afb5ebecce5618e4a6c475cd549d",
+      "obtenido": "c88371f1bcb071c73c2cd57b38ec3087bc26afb5ebecce5618e4a6c475cd549d"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "proyecto/madrid_green_walkability",
+      "estado": "OK",
+      "esperado": "cc73127bbf0c3f42576bb595a1314883ccb9577cbcb2faed6a71ecca4b6de65f",
+      "obtenido": "cc73127bbf0c3f42576bb595a1314883ccb9577cbcb2faed6a71ecca4b6de65f"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "red/gate2a1_red_congelada",
+      "estado": "OK",
+      "esperado": "f29cd9c49531e62b4012824ff21dbc7a0d0da3294018b9ba38eff67bd193c746",
+      "obtenido": "f29cd9c49531e62b4012824ff21dbc7a0d0da3294018b9ba38eff67bd193c746"
+    },
+    {
+      "ambito": "externo",
+      "elemento": "referencia/canopy_2b_150_puntos",
+      "estado": "OK",
+      "esperado": "77778ee3907208d2f66209d7fa52fe3c77f5b7012e27dad51124f0379fb0dbdd",
+      "obtenido": "77778ee3907208d2f66209d7fa52fe3c77f5b7012e27dad51124f0379fb0dbdd"
+    },
+    {
+      "ambito": "sello",
+      "elemento": "sello 2D.2 / tesela 440-4475",
+      "estado": "OK",
+      "esperado": "d612c2b3d516f06a46a5ee5c7501381ffd409686095bd00bb173e09a40d1360b",
+      "obtenido": "d612c2b3d516f06a46a5ee5c7501381ffd409686095bd00bb173e09a40d1360b"
+    },
+    {
+      "ambito": "sello",
+      "elemento": "sello 2D.2 / tesela 441-4474",
+      "estado": "OK",
+      "esperado": "51c6163f846041b3108c6c85ab67a1e985d31a4702b0f9be930ce8222b47250e",
+      "obtenido": "51c6163f846041b3108c6c85ab67a1e985d31a4702b0f9be930ce8222b47250e"
+    },
+    {
+      "ambito": "sello",
+      "elemento": "sello 2D.2 / tesela 441-4475",
+      "estado": "OK",
+      "esperado": "fa43cf804aca333d74e6584cdb16284d524779caed5b55c8c2a774f277e6cd05",
+      "obtenido": "fa43cf804aca333d74e6584cdb16284d524779caed5b55c8c2a774f277e6cd05"
+    },
+    {
+      "ambito": "sello",
+      "elemento": "sello 2D.2 / U01/U01_mascara_original.tif",
+      "estado": "OK",
+      "esperado": "446f4d947e330a92e2f975a5d5783e09cb5e16b542f015f9eddd5e5b741c37a5",
+      "obtenido": "446f4d947e330a92e2f975a5d5783e09cb5e16b542f015f9eddd5e5b741c37a5"
+    },
+    {
+      "ambito": "sello",
+      "elemento": "sello 2D.2 / U01/U01_mascara_cerrada.tif",
+      "estado": "OK",
+      "esperado": "a6f9fd01a25ef9ab10dc5b90cf0fad2f64ff374cd75ca439a50521355d1021c6",
+      "obtenido": "a6f9fd01a25ef9ab10dc5b90cf0fad2f64ff374cd75ca439a50521355d1021c6"
+    },
+    {
+      "ambito": "sello",
+      "elemento": "sello 2D.2 / B01/B01_mascara_original.tif",
+      "estado": "OK",
+      "esperado": "8ab90b8085b039a326301f6b609910f316003010c468aa12a74b9bf191617b8f",
+      "obtenido": "8ab90b8085b039a326301f6b609910f316003010c468aa12a74b9bf191617b8f"
+    },
+    {
+      "ambito": "sello",
+      "elemento": "sello 2D.2 / B01/B01_mascara_cerrada.tif",
+      "estado": "OK",
+      "esperado": "b2e143f4b78a2bb66e49ac9ed15adfeb4d27300468524607082f22229e84dbd8",
+      "obtenido": "b2e143f4b78a2bb66e49ac9ed15adfeb4d27300468524607082f22229e84dbd8"
+    },
+    {
+      "ambito": "sello",
+      "elemento": "sello 2D.2 / P01/P01_mascara_original.tif",
+      "estado": "OK",
+      "esperado": "00270f46e95e4a54744bf0fa9f1151017052da4d897180dbf38c2f3338b0aa8a",
+      "obtenido": "00270f46e95e4a54744bf0fa9f1151017052da4d897180dbf38c2f3338b0aa8a"
+    },
+    {
+      "ambito": "sello",
+      "elemento": "sello 2D.2 / P01/P01_mascara_cerrada.tif",
+      "estado": "OK",
+      "esperado": "0a2d113ed8d85d954c3142d6f88d021cd75802f82f6e29cfced2126dd98f7474",
+      "obtenido": "0a2d113ed8d85d954c3142d6f88d021cd75802f82f6e29cfced2126dd98f7474"
+    },
+    {
+      "ambito": "sello",
+      "elemento": "sello 3A / celdas_anadidas_por_cierre.tif",
+      "estado": "OK",
+      "esperado": "98bb2b9ff4511f1edaf6babb096a26d1b6ee0ede58e9e5a2722c7f8b82bfc40a",
+      "obtenido": "98bb2b9ff4511f1edaf6babb096a26d1b6ee0ede58e9e5a2722c7f8b82bfc40a"
+    },
+    {
+      "ambito": "sello",
+      "elemento": "sello 3A / mascara_vegetacion_alta_cerrada3x3_LiDAR2024.tif",
+      "estado": "OK",
+      "esperado": "573f46fdd8b70ee27fa743d3292a3b49e5fba15a8baad280aaf2d69b569f6f24",
+      "obtenido": "573f46fdd8b70ee27fa743d3292a3b49e5fba15a8baad280aaf2d69b569f6f24"
+    },
+    {
+      "ambito": "sello",
+      "elemento": "sello 3A / mascara_vegetacion_alta_original_LiDAR2024.tif",
+      "estado": "OK",
+      "esperado": "155f1821440173ac45b5094caa8c624798e39ad20c20e12de7f92c12db3843d4",
+      "obtenido": "155f1821440173ac45b5094caa8c624798e39ad20c20e12de7f92c12db3843d4"
+    },
+    {
+      "ambito": "sello",
+      "elemento": "sello 3A / soporte_observacion_puntos_por_celda.tif",
+      "estado": "OK",
+      "esperado": "c88371f1bcb071c73c2cd57b38ec3087bc26afb5ebecce5618e4a6c475cd549d",
+      "obtenido": "c88371f1bcb071c73c2cd57b38ec3087bc26afb5ebecce5618e4a6c475cd549d"
+    },
+    {
+      "ambito": "sello",
+      "elemento": "sello 2C.1 / U01",
+      "estado": "OK",
+      "esperado": "97aee31f8569a51045c0a79da870e533a01b5f61e2244815ed3c1cdca744a3f9",
+      "obtenido": "97aee31f8569a51045c0a79da870e533a01b5f61e2244815ed3c1cdca744a3f9"
+    },
+    {
+      "ambito": "sello",
+      "elemento": "sello 2C.1 / B01",
+      "estado": "OK",
+      "esperado": "6570c63831adbb0863554bd5676bfe9b2023a3a21e76ee370053f7e3adfeefb0",
+      "obtenido": "6570c63831adbb0863554bd5676bfe9b2023a3a21e76ee370053f7e3adfeefb0"
+    },
+    {
+      "ambito": "sello",
+      "elemento": "sello 2C.1 / P01",
+      "estado": "OK",
+      "esperado": "6268d3fe29053a5361272ffb4c1d78a8a1de266fbbe17fa67376c27a02142759",
+      "obtenido": "6268d3fe29053a5361272ffb4c1d78a8a1de266fbbe17fa67376c27a02142759"
+    }
+  ]
+}

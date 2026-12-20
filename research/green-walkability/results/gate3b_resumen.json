@@ -1,0 +1,72 @@
+{
+ "dmin_m": 1134.5928923778822,
+ "presupuestos_m": {
+  "10": 1248.0521816156706,
+  "20": 1361.5114708534586,
+  "30": 1474.970760091247
+ },
+ "min": {
+  "cov_cerrada_conservadora_5": 0.49497450116353914,
+  "cov_cerrada_sobre_observado_5": 0.49517881319552226,
+  "cov_original_conservadora_5": 0.4734091421718297,
+  "cov_original_sobre_observado_5": 0.47360455260927475,
+  "cov_cerrada_conservadora_3": 0.48385114248236516,
+  "cov_cerrada_sobre_observado_3": 0.4839932100747809,
+  "cov_original_conservadora_3": 0.46254253923699973,
+  "cov_original_sobre_observado_3": 0.46267835023168324,
+  "cov_cerrada_conservadora_10": 0.4741896494890671,
+  "cov_cerrada_sobre_observado_10": 0.47489277883692205,
+  "cov_original_conservadora_10": 0.4524887375013735,
+  "cov_original_sobre_observado_10": 0.4531596886941164,
+  "dist_m": 1134.592892377882
+ },
+ "escenarios": {
+  "10": {
+   "presupuesto_m": 1248.0521816156706,
+   "candidatas_factibles": 303,
+   "tam_frente": 14,
+   "mejor_cobertura_encontrada": 0.5845045518384173,
+   "dist_mejor_m": 1239.6456822088776,
+   "ganancia_pp": 8.953005067487819,
+   "metros_adicionales": 105.05278983099538,
+   "mejor_heuristica_sola_cob": 0.5845045518384173,
+   "mejor_heuristica_sola_dist": 1239.6456822088776,
+   "mejor_exhaustivo_cob_exacta": 0.5845028442100371,
+   "caminos_simples_factibles_enumerados": 317
+  },
+  "20": {
+   "presupuesto_m": 1361.5114708534586,
+   "candidatas_factibles": 542,
+   "tam_frente": 22,
+   "mejor_cobertura_encontrada": 0.599152620855714,
+   "dist_mejor_m": 1357.1696557910966,
+   "ganancia_pp": 10.417811969217484,
+   "metros_adicionales": 222.5767634132144,
+   "mejor_heuristica_sola_cob": 0.599152620855714,
+   "mejor_heuristica_sola_dist": 1357.1696557910966,
+   "mejor_exhaustivo_cob_exacta": 0.5991480100942282,
+   "caminos_simples_factibles_enumerados": 6659
+  },
+  "30": {
+   "presupuesto_m": 1474.970760091247,
+   "candidatas_factibles": 554,
+   "tam_frente": 32,
+   "mejor_cobertura_encontrada": 0.6082972635588749,
+   "dist_mejor_m": 1462.6402996212778,
+   "ganancia_pp": 11.332276239533579,
+   "metros_adicionales": 328.0474072433956,
+   "mejor_heuristica_sola_cob": 0.599152620855714,
+   "mejor_heuristica_sola_dist": 1357.1696557910966,
+   "mejor_exhaustivo_cob_exacta": 0.6082920446989684,
+   "caminos_simples_factibles_enumerados": 73942
+  }
+ },
+ "exhaustivo": {
+  "enumeracion_completa": true,
+  "caminos_simples_hasta_+30": 73942
+ },
+ "aristas_padre_eliminadas_osm": [
+  158854577,
+  1284706389
+ ]
+}

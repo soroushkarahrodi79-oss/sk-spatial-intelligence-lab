@@ -1,0 +1,200 @@
+{
+ "PRINCIPAL_cerrada": {
+  "total": {
+   "n": 142,
+   "TP": 57,
+   "FN": 8,
+   "FP": 8,
+   "TN": 69,
+   "precision": 0.8769230769230769,
+   "sensibilidad": 0.8769230769230769,
+   "especificidad": 0.8961038961038961,
+   "F1": 0.8769230769230769,
+   "exactitud_equilibrada": 0.8865134865134865
+  },
+  "U01": {
+   "n": 46,
+   "TP": 8,
+   "FN": 2,
+   "FP": 2,
+   "TN": 34,
+   "precision": 0.8,
+   "sensibilidad": 0.8,
+   "especificidad": 0.9444444444444444,
+   "F1": 0.8000000000000002,
+   "exactitud_equilibrada": 0.8722222222222222
+  },
+  "B01": {
+   "n": 48,
+   "TP": 21,
+   "FN": 4,
+   "FP": 3,
+   "TN": 20,
+   "precision": 0.875,
+   "sensibilidad": 0.84,
+   "especificidad": 0.8695652173913043,
+   "F1": 0.8571428571428572,
+   "exactitud_equilibrada": 0.8547826086956521
+  },
+  "P01": {
+   "n": 48,
+   "TP": 28,
+   "FN": 2,
+   "FP": 3,
+   "TN": 15,
+   "precision": 0.9032258064516129,
+   "sensibilidad": 0.9333333333333333,
+   "especificidad": 0.8333333333333334,
+   "F1": 0.9180327868852459,
+   "exactitud_equilibrada": 0.8833333333333333
+  },
+  "criterios": {
+   "sens>=0.75": true,
+   "prec>=0.75": true,
+   "BA>=0.80": true,
+   "parcelas_con_fallo_grave": [],
+   "GO_condicionado": true
+  }
+ },
+ "sensibilidad_original": {
+  "total": {
+   "n": 142,
+   "TP": 55,
+   "FN": 10,
+   "FP": 6,
+   "TN": 71,
+   "precision": 0.9016393442622951,
+   "sensibilidad": 0.8461538461538461,
+   "especificidad": 0.922077922077922,
+   "F1": 0.873015873015873,
+   "exactitud_equilibrada": 0.884115884115884
+  },
+  "U01": {
+   "n": 46,
+   "TP": 7,
+   "FN": 3,
+   "FP": 1,
+   "TN": 35,
+   "precision": 0.875,
+   "sensibilidad": 0.7,
+   "especificidad": 0.9722222222222222,
+   "F1": 0.7777777777777777,
+   "exactitud_equilibrada": 0.836111111111111
+  },
+  "B01": {
+   "n": 48,
+   "TP": 21,
+   "FN": 4,
+   "FP": 2,
+   "TN": 21,
+   "precision": 0.9130434782608695,
+   "sensibilidad": 0.84,
+   "especificidad": 0.9130434782608695,
+   "F1": 0.8749999999999999,
+   "exactitud_equilibrada": 0.8765217391304347
+  },
+  "P01": {
+   "n": 48,
+   "TP": 27,
+   "FN": 3,
+   "FP": 3,
+   "TN": 15,
+   "precision": 0.9,
+   "sensibilidad": 0.9,
+   "especificidad": 0.8333333333333334,
+   "F1": 0.9,
+   "exactitud_equilibrada": 0.8666666666666667
+  },
+  "criterios": {
+   "sens>=0.75": true,
+   "prec>=0.75": true,
+   "BA>=0.80": true,
+   "parcelas_con_fallo_grave": [],
+   "GO_condicionado": true
+  }
+ },
+ "diagnostico_descriptivo": {
+  "FN_cerrada": {
+   "n": 8,
+   "por_zona": {
+    "B01": 4,
+    "U01": 2,
+    "P01": 2
+   },
+   "dist_a_mascara_m": {
+    "count": 8.0,
+    "mean": 1.23,
+    "std": 0.36,
+    "min": 1.0,
+    "25%": 1.0,
+    "50%": 1.0,
+    "75%": 1.41,
+    "max": 2.0
+   },
+   "a_<=1m": 5,
+   "a_<=2m": 8,
+   "a_>5m": 0,
+   "celda_con_veg_baja_o_media_(maxHAG<3)": 3,
+   "celda_sin_ningun_punto_veg": 5,
+   "celda_con_clase6": 0
+  },
+  "FP_cerrada": {
+   "n": 8,
+   "ids": [
+    "U01-011",
+    "U01-020",
+    "B01-028",
+    "B01-046",
+    "B01-049",
+    "P01-040",
+    "P01-045",
+    "P01-047"
+   ],
+   "zona": [
+    "U01",
+    "U01",
+    "B01",
+    "B01",
+    "B01",
+    "P01",
+    "P01",
+    "P01"
+   ],
+   "n_class6_en_celda": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cnt_class5": [
+    0,
+    1,
+    1,
+    0,
+    8,
+    3,
+    1,
+    3
+   ],
+   "dist_orig_m": [
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "efecto_cierre_en_puntos": {
+   "cambian_0_a_1": 4,
+   "de_los_cuales_copa": 2,
+   "de_los_cuales_no_copa": 2
+  }
+ }
+}

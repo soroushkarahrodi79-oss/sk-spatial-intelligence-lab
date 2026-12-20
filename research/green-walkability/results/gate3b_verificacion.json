@@ -1,0 +1,4142 @@
+[
+ {
+  "check": "ruta m\u00ednima = 1134.5929 m",
+  "ok": true,
+  "detalle": "1134.5929"
+ },
+ {
+  "check": "MIN continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "MIN sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "85 nodos"
+ },
+ {
+  "check": "MIN geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "MIN longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1134.553 vs 1134.553"
+ },
+ {
+  "check": "MIN longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1134.5929 vs 1134.5929"
+ },
+ {
+  "check": "MIN origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "MIN trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "MIN cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.4951 vs 0.4950"
+ },
+ {
+  "check": "MIN corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "MIN categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "MIN corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11362 vs 17932 m2; solape eliminado 36.6 %"
+ },
+ {
+  "check": "S10_F01 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F01 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "85 nodos"
+ },
+ {
+  "check": "S10_F01 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F01 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1134.553 vs 1134.553"
+ },
+ {
+  "check": "S10_F01 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1134.5929 vs 1134.5929"
+ },
+ {
+  "check": "S10_F01 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F01 dentro del presupuesto +10 %",
+  "ok": true,
+  "detalle": "1134.6 \u2264 1248.1"
+ },
+ {
+  "check": "S10_F01 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F01 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.4951 vs 0.4950"
+ },
+ {
+  "check": "S10_F01 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S10_F01 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F01 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11362 vs 17932 m2; solape eliminado 36.6 %"
+ },
+ {
+  "check": "S10_F02 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F02 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "84 nodos"
+ },
+ {
+  "check": "S10_F02 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F02 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1143.297 vs 1143.297"
+ },
+ {
+  "check": "S10_F02 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1143.3372 vs 1143.3372"
+ },
+ {
+  "check": "S10_F02 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F02 dentro del presupuesto +10 %",
+  "ok": true,
+  "detalle": "1143.3 \u2264 1248.1"
+ },
+ {
+  "check": "S10_F02 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F02 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.4993 vs 0.4993"
+ },
+ {
+  "check": "S10_F02 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S10_F02 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F02 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11455 vs 17941 m2; solape eliminado 36.2 %"
+ },
+ {
+  "check": "S10_F03 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F03 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "80 nodos"
+ },
+ {
+  "check": "S10_F03 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F03 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1160.857 vs 1160.857"
+ },
+ {
+  "check": "S10_F03 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1160.8974 vs 1160.8974"
+ },
+ {
+  "check": "S10_F03 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F03 dentro del presupuesto +10 %",
+  "ok": true,
+  "detalle": "1160.9 \u2264 1248.1"
+ },
+ {
+  "check": "S10_F03 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F03 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5717 vs 0.5716"
+ },
+ {
+  "check": "S10_F03 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S10_F03 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F03 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11601 vs 17803 m2; solape eliminado 34.8 %"
+ },
+ {
+  "check": "S10_F04 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F04 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "80 nodos"
+ },
+ {
+  "check": "S10_F04 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F04 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1167.239 vs 1167.239"
+ },
+ {
+  "check": "S10_F04 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1167.2794 vs 1167.2794"
+ },
+ {
+  "check": "S10_F04 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F04 dentro del presupuesto +10 %",
+  "ok": true,
+  "detalle": "1167.3 \u2264 1248.1"
+ },
+ {
+  "check": "S10_F04 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F04 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5727 vs 0.5726"
+ },
+ {
+  "check": "S10_F04 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S10_F04 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F04 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11665 vs 17867 m2; solape eliminado 34.7 %"
+ },
+ {
+  "check": "S10_F05 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F05 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "79 nodos"
+ },
+ {
+  "check": "S10_F05 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F05 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1169.602 vs 1169.602"
+ },
+ {
+  "check": "S10_F05 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1169.6417 vs 1169.6417"
+ },
+ {
+  "check": "S10_F05 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F05 dentro del presupuesto +10 %",
+  "ok": true,
+  "detalle": "1169.6 \u2264 1248.1"
+ },
+ {
+  "check": "S10_F05 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F05 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5752 vs 0.5752"
+ },
+ {
+  "check": "S10_F05 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S10_F05 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F05 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11694 vs 17812 m2; solape eliminado 34.3 %"
+ },
+ {
+  "check": "S10_F06 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F06 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "79 nodos"
+ },
+ {
+  "check": "S10_F06 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F06 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1175.984 vs 1175.984"
+ },
+ {
+  "check": "S10_F06 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1176.0237 vs 1176.0237"
+ },
+ {
+  "check": "S10_F06 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F06 dentro del presupuesto +10 %",
+  "ok": true,
+  "detalle": "1176.0 \u2264 1248.1"
+ },
+ {
+  "check": "S10_F06 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F06 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5762 vs 0.5762"
+ },
+ {
+  "check": "S10_F06 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S10_F06 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F06 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11758 vs 17876 m2; solape eliminado 34.2 %"
+ },
+ {
+  "check": "S10_F07 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F07 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "81 nodos"
+ },
+ {
+  "check": "S10_F07 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F07 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1185.284 vs 1185.284"
+ },
+ {
+  "check": "S10_F07 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1185.3239 vs 1185.3239"
+ },
+ {
+  "check": "S10_F07 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F07 dentro del presupuesto +10 %",
+  "ok": true,
+  "detalle": "1185.3 \u2264 1248.1"
+ },
+ {
+  "check": "S10_F07 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F07 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5770 vs 0.5770"
+ },
+ {
+  "check": "S10_F07 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S10_F07 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F07 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11841 vs 18126 m2; solape eliminado 34.7 %"
+ },
+ {
+  "check": "S10_F08 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F08 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "81 nodos"
+ },
+ {
+  "check": "S10_F08 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F08 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1191.666 vs 1191.666"
+ },
+ {
+  "check": "S10_F08 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1191.7059 vs 1191.7059"
+ },
+ {
+  "check": "S10_F08 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F08 dentro del presupuesto +10 %",
+  "ok": true,
+  "detalle": "1191.7 \u2264 1248.1"
+ },
+ {
+  "check": "S10_F08 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F08 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5783 vs 0.5783"
+ },
+ {
+  "check": "S10_F08 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S10_F08 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F08 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11915 vs 18190 m2; solape eliminado 34.5 %"
+ },
+ {
+  "check": "S10_F09 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F09 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "81 nodos"
+ },
+ {
+  "check": "S10_F09 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F09 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1208.797 vs 1208.797"
+ },
+ {
+  "check": "S10_F09 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1208.8372 vs 1208.8372"
+ },
+ {
+  "check": "S10_F09 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F09 dentro del presupuesto +10 %",
+  "ok": true,
+  "detalle": "1208.8 \u2264 1248.1"
+ },
+ {
+  "check": "S10_F09 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F09 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5786 vs 0.5786"
+ },
+ {
+  "check": "S10_F09 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S10_F09 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F09 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12067 vs 18361 m2; solape eliminado 34.3 %"
+ },
+ {
+  "check": "S10_F10 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F10 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "81 nodos"
+ },
+ {
+  "check": "S10_F10 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F10 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1215.179 vs 1215.179"
+ },
+ {
+  "check": "S10_F10 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1215.2192 vs 1215.2192"
+ },
+ {
+  "check": "S10_F10 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F10 dentro del presupuesto +10 %",
+  "ok": true,
+  "detalle": "1215.2 \u2264 1248.1"
+ },
+ {
+  "check": "S10_F10 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F10 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5796 vs 0.5795"
+ },
+ {
+  "check": "S10_F10 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S10_F10 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F10 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12131 vs 18425 m2; solape eliminado 34.2 %"
+ },
+ {
+  "check": "S10_F11 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F11 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "80 nodos"
+ },
+ {
+  "check": "S10_F11 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F11 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1217.541 vs 1217.541"
+ },
+ {
+  "check": "S10_F11 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1217.5815 vs 1217.5815"
+ },
+ {
+  "check": "S10_F11 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F11 dentro del presupuesto +10 %",
+  "ok": true,
+  "detalle": "1217.6 \u2264 1248.1"
+ },
+ {
+  "check": "S10_F11 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F11 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5820 vs 0.5820"
+ },
+ {
+  "check": "S10_F11 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S10_F11 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F11 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12160 vs 18370 m2; solape eliminado 33.8 %"
+ },
+ {
+  "check": "S10_F12 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F12 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "80 nodos"
+ },
+ {
+  "check": "S10_F12 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F12 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1223.923 vs 1223.923"
+ },
+ {
+  "check": "S10_F12 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1223.9635 vs 1223.9635"
+ },
+ {
+  "check": "S10_F12 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F12 dentro del presupuesto +10 %",
+  "ok": true,
+  "detalle": "1224.0 \u2264 1248.1"
+ },
+ {
+  "check": "S10_F12 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F12 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5829 vs 0.5829"
+ },
+ {
+  "check": "S10_F12 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S10_F12 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F12 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12224 vs 18434 m2; solape eliminado 33.7 %"
+ },
+ {
+  "check": "S10_F13 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F13 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "82 nodos"
+ },
+ {
+  "check": "S10_F13 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F13 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1233.223 vs 1233.223"
+ },
+ {
+  "check": "S10_F13 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1233.2637 vs 1233.2637"
+ },
+ {
+  "check": "S10_F13 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F13 dentro del presupuesto +10 %",
+  "ok": true,
+  "detalle": "1233.3 \u2264 1248.1"
+ },
+ {
+  "check": "S10_F13 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F13 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5833 vs 0.5833"
+ },
+ {
+  "check": "S10_F13 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S10_F13 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F13 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12297 vs 18684 m2; solape eliminado 34.2 %"
+ },
+ {
+  "check": "S10_F14_MEJOR continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F14_MEJOR sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "82 nodos"
+ },
+ {
+  "check": "S10_F14_MEJOR geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F14_MEJOR longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1239.605 vs 1239.605"
+ },
+ {
+  "check": "S10_F14_MEJOR longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1239.6457 vs 1239.6457"
+ },
+ {
+  "check": "S10_F14_MEJOR origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F14_MEJOR dentro del presupuesto +10 %",
+  "ok": true,
+  "detalle": "1239.6 \u2264 1248.1"
+ },
+ {
+  "check": "S10_F14_MEJOR trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F14_MEJOR cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5845 vs 0.5845"
+ },
+ {
+  "check": "S10_F14_MEJOR corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S10_F14_MEJOR categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S10_F14_MEJOR corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12370 vs 18748 m2; solape eliminado 34.0 %"
+ },
+ {
+  "check": "S20_F01 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F01 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "85 nodos"
+ },
+ {
+  "check": "S20_F01 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F01 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1134.553 vs 1134.553"
+ },
+ {
+  "check": "S20_F01 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1134.5929 vs 1134.5929"
+ },
+ {
+  "check": "S20_F01 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F01 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1134.6 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F01 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F01 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.4951 vs 0.4950"
+ },
+ {
+  "check": "S20_F01 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F01 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F01 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11362 vs 17932 m2; solape eliminado 36.6 %"
+ },
+ {
+  "check": "S20_F02 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F02 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "84 nodos"
+ },
+ {
+  "check": "S20_F02 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F02 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1143.297 vs 1143.297"
+ },
+ {
+  "check": "S20_F02 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1143.3372 vs 1143.3372"
+ },
+ {
+  "check": "S20_F02 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F02 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1143.3 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F02 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F02 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.4993 vs 0.4993"
+ },
+ {
+  "check": "S20_F02 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F02 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F02 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11455 vs 17941 m2; solape eliminado 36.2 %"
+ },
+ {
+  "check": "S20_F03 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F03 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "80 nodos"
+ },
+ {
+  "check": "S20_F03 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F03 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1160.857 vs 1160.857"
+ },
+ {
+  "check": "S20_F03 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1160.8974 vs 1160.8974"
+ },
+ {
+  "check": "S20_F03 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F03 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1160.9 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F03 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F03 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5717 vs 0.5716"
+ },
+ {
+  "check": "S20_F03 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F03 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F03 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11601 vs 17803 m2; solape eliminado 34.8 %"
+ },
+ {
+  "check": "S20_F04 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F04 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "80 nodos"
+ },
+ {
+  "check": "S20_F04 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F04 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1167.239 vs 1167.239"
+ },
+ {
+  "check": "S20_F04 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1167.2794 vs 1167.2794"
+ },
+ {
+  "check": "S20_F04 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F04 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1167.3 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F04 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F04 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5727 vs 0.5726"
+ },
+ {
+  "check": "S20_F04 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F04 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F04 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11665 vs 17867 m2; solape eliminado 34.7 %"
+ },
+ {
+  "check": "S20_F05 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F05 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "79 nodos"
+ },
+ {
+  "check": "S20_F05 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F05 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1169.602 vs 1169.602"
+ },
+ {
+  "check": "S20_F05 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1169.6417 vs 1169.6417"
+ },
+ {
+  "check": "S20_F05 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F05 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1169.6 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F05 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F05 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5752 vs 0.5752"
+ },
+ {
+  "check": "S20_F05 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F05 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F05 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11694 vs 17812 m2; solape eliminado 34.3 %"
+ },
+ {
+  "check": "S20_F06 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F06 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "79 nodos"
+ },
+ {
+  "check": "S20_F06 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F06 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1175.984 vs 1175.984"
+ },
+ {
+  "check": "S20_F06 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1176.0237 vs 1176.0237"
+ },
+ {
+  "check": "S20_F06 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F06 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1176.0 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F06 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F06 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5762 vs 0.5762"
+ },
+ {
+  "check": "S20_F06 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F06 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F06 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11758 vs 17876 m2; solape eliminado 34.2 %"
+ },
+ {
+  "check": "S20_F07 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F07 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "81 nodos"
+ },
+ {
+  "check": "S20_F07 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F07 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1185.284 vs 1185.284"
+ },
+ {
+  "check": "S20_F07 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1185.3239 vs 1185.3239"
+ },
+ {
+  "check": "S20_F07 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F07 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1185.3 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F07 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F07 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5770 vs 0.5770"
+ },
+ {
+  "check": "S20_F07 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F07 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F07 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11841 vs 18126 m2; solape eliminado 34.7 %"
+ },
+ {
+  "check": "S20_F08 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F08 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "81 nodos"
+ },
+ {
+  "check": "S20_F08 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F08 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1191.666 vs 1191.666"
+ },
+ {
+  "check": "S20_F08 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1191.7059 vs 1191.7059"
+ },
+ {
+  "check": "S20_F08 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F08 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1191.7 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F08 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F08 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5783 vs 0.5783"
+ },
+ {
+  "check": "S20_F08 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F08 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F08 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11915 vs 18190 m2; solape eliminado 34.5 %"
+ },
+ {
+  "check": "S20_F09 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F09 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "81 nodos"
+ },
+ {
+  "check": "S20_F09 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F09 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1208.797 vs 1208.797"
+ },
+ {
+  "check": "S20_F09 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1208.8372 vs 1208.8372"
+ },
+ {
+  "check": "S20_F09 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F09 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1208.8 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F09 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F09 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5786 vs 0.5786"
+ },
+ {
+  "check": "S20_F09 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F09 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F09 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12067 vs 18361 m2; solape eliminado 34.3 %"
+ },
+ {
+  "check": "S20_F10 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F10 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "81 nodos"
+ },
+ {
+  "check": "S20_F10 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F10 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1215.179 vs 1215.179"
+ },
+ {
+  "check": "S20_F10 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1215.2192 vs 1215.2192"
+ },
+ {
+  "check": "S20_F10 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F10 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1215.2 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F10 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F10 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5796 vs 0.5795"
+ },
+ {
+  "check": "S20_F10 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F10 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F10 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12131 vs 18425 m2; solape eliminado 34.2 %"
+ },
+ {
+  "check": "S20_F11 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F11 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "80 nodos"
+ },
+ {
+  "check": "S20_F11 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F11 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1217.541 vs 1217.541"
+ },
+ {
+  "check": "S20_F11 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1217.5815 vs 1217.5815"
+ },
+ {
+  "check": "S20_F11 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F11 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1217.6 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F11 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F11 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5820 vs 0.5820"
+ },
+ {
+  "check": "S20_F11 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F11 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F11 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12160 vs 18370 m2; solape eliminado 33.8 %"
+ },
+ {
+  "check": "S20_F12 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F12 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "80 nodos"
+ },
+ {
+  "check": "S20_F12 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F12 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1223.923 vs 1223.923"
+ },
+ {
+  "check": "S20_F12 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1223.9635 vs 1223.9635"
+ },
+ {
+  "check": "S20_F12 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F12 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1224.0 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F12 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F12 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5829 vs 0.5829"
+ },
+ {
+  "check": "S20_F12 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F12 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F12 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12224 vs 18434 m2; solape eliminado 33.7 %"
+ },
+ {
+  "check": "S20_F13 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F13 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "82 nodos"
+ },
+ {
+  "check": "S20_F13 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F13 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1233.223 vs 1233.223"
+ },
+ {
+  "check": "S20_F13 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1233.2637 vs 1233.2637"
+ },
+ {
+  "check": "S20_F13 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F13 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1233.3 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F13 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F13 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5833 vs 0.5833"
+ },
+ {
+  "check": "S20_F13 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F13 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F13 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12297 vs 18684 m2; solape eliminado 34.2 %"
+ },
+ {
+  "check": "S20_F14 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F14 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "82 nodos"
+ },
+ {
+  "check": "S20_F14 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F14 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1239.605 vs 1239.605"
+ },
+ {
+  "check": "S20_F14 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1239.6457 vs 1239.6457"
+ },
+ {
+  "check": "S20_F14 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F14 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1239.6 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F14 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F14 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5845 vs 0.5845"
+ },
+ {
+  "check": "S20_F14 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F14 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F14 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12370 vs 18748 m2; solape eliminado 34.0 %"
+ },
+ {
+  "check": "S20_F15 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F15 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "87 nodos"
+ },
+ {
+  "check": "S20_F15 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F15 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1287.125 vs 1287.125"
+ },
+ {
+  "check": "S20_F15 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1287.1657 vs 1287.1657"
+ },
+ {
+  "check": "S20_F15 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F15 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1287.2 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F15 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F15 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5915 vs 0.5914"
+ },
+ {
+  "check": "S20_F15 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F15 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F15 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12821 vs 19615 m2; solape eliminado 34.6 %"
+ },
+ {
+  "check": "S20_F16 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F16 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "87 nodos"
+ },
+ {
+  "check": "S20_F16 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F16 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1293.508 vs 1293.508"
+ },
+ {
+  "check": "S20_F16 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1293.5477 vs 1293.5477"
+ },
+ {
+  "check": "S20_F16 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F16 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1293.5 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F16 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F16 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5923 vs 0.5923"
+ },
+ {
+  "check": "S20_F16 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F16 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F16 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12884 vs 19679 m2; solape eliminado 34.5 %"
+ },
+ {
+  "check": "S20_F17 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F17 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "89 nodos"
+ },
+ {
+  "check": "S20_F17 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F17 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1302.808 vs 1302.808"
+ },
+ {
+  "check": "S20_F17 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1302.8478 vs 1302.8478"
+ },
+ {
+  "check": "S20_F17 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F17 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1302.8 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F17 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F17 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5929 vs 0.5929"
+ },
+ {
+  "check": "S20_F17 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F17 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F17 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12968 vs 19928 m2; solape eliminado 34.9 %"
+ },
+ {
+  "check": "S20_F18 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F18 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "89 nodos"
+ },
+ {
+  "check": "S20_F18 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F18 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1309.190 vs 1309.190"
+ },
+ {
+  "check": "S20_F18 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1309.2299 vs 1309.2299"
+ },
+ {
+  "check": "S20_F18 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F18 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1309.2 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F18 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F18 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5940 vs 0.5940"
+ },
+ {
+  "check": "S20_F18 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F18 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F18 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "13041 vs 19992 m2; solape eliminado 34.8 %"
+ },
+ {
+  "check": "S20_F19 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F19 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "88 nodos"
+ },
+ {
+  "check": "S20_F19 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F19 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1335.065 vs 1335.065"
+ },
+ {
+  "check": "S20_F19 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1335.1055 vs 1335.1055"
+ },
+ {
+  "check": "S20_F19 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F19 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1335.1 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F19 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F19 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5971 vs 0.5971"
+ },
+ {
+  "check": "S20_F19 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F19 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F19 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "13287 vs 20173 m2; solape eliminado 34.1 %"
+ },
+ {
+  "check": "S20_F20 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F20 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "88 nodos"
+ },
+ {
+  "check": "S20_F20 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F20 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1341.447 vs 1341.447"
+ },
+ {
+  "check": "S20_F20 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1341.4875 vs 1341.4875"
+ },
+ {
+  "check": "S20_F20 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F20 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1341.5 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F20 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F20 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5979 vs 0.5978"
+ },
+ {
+  "check": "S20_F20 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F20 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F20 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "13350 vs 20236 m2; solape eliminado 34.0 %"
+ },
+ {
+  "check": "S20_F21 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F21 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "90 nodos"
+ },
+ {
+  "check": "S20_F21 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F21 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1350.747 vs 1350.747"
+ },
+ {
+  "check": "S20_F21 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1350.7876 vs 1350.7876"
+ },
+ {
+  "check": "S20_F21 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F21 dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1350.8 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F21 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F21 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5981 vs 0.5981"
+ },
+ {
+  "check": "S20_F21 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F21 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F21 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "13423 vs 20486 m2; solape eliminado 34.5 %"
+ },
+ {
+  "check": "S20_F22_MEJOR continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F22_MEJOR sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "90 nodos"
+ },
+ {
+  "check": "S20_F22_MEJOR geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F22_MEJOR longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1357.129 vs 1357.129"
+ },
+ {
+  "check": "S20_F22_MEJOR longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1357.1697 vs 1357.1697"
+ },
+ {
+  "check": "S20_F22_MEJOR origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F22_MEJOR dentro del presupuesto +20 %",
+  "ok": true,
+  "detalle": "1357.2 \u2264 1361.5"
+ },
+ {
+  "check": "S20_F22_MEJOR trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F22_MEJOR cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5992 vs 0.5992"
+ },
+ {
+  "check": "S20_F22_MEJOR corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S20_F22_MEJOR categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S20_F22_MEJOR corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "13496 vs 20550 m2; solape eliminado 34.3 %"
+ },
+ {
+  "check": "S30_F01 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F01 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "85 nodos"
+ },
+ {
+  "check": "S30_F01 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F01 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1134.553 vs 1134.553"
+ },
+ {
+  "check": "S30_F01 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1134.5929 vs 1134.5929"
+ },
+ {
+  "check": "S30_F01 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F01 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1134.6 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F01 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F01 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.4951 vs 0.4950"
+ },
+ {
+  "check": "S30_F01 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F01 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F01 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11362 vs 17932 m2; solape eliminado 36.6 %"
+ },
+ {
+  "check": "S30_F02 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F02 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "84 nodos"
+ },
+ {
+  "check": "S30_F02 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F02 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1143.297 vs 1143.297"
+ },
+ {
+  "check": "S30_F02 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1143.3372 vs 1143.3372"
+ },
+ {
+  "check": "S30_F02 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F02 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1143.3 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F02 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F02 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.4993 vs 0.4993"
+ },
+ {
+  "check": "S30_F02 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F02 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F02 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11455 vs 17941 m2; solape eliminado 36.2 %"
+ },
+ {
+  "check": "S30_F03 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F03 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "80 nodos"
+ },
+ {
+  "check": "S30_F03 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F03 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1160.857 vs 1160.857"
+ },
+ {
+  "check": "S30_F03 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1160.8974 vs 1160.8974"
+ },
+ {
+  "check": "S30_F03 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F03 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1160.9 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F03 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F03 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5717 vs 0.5716"
+ },
+ {
+  "check": "S30_F03 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F03 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F03 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11601 vs 17803 m2; solape eliminado 34.8 %"
+ },
+ {
+  "check": "S30_F04 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F04 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "80 nodos"
+ },
+ {
+  "check": "S30_F04 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F04 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1167.239 vs 1167.239"
+ },
+ {
+  "check": "S30_F04 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1167.2794 vs 1167.2794"
+ },
+ {
+  "check": "S30_F04 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F04 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1167.3 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F04 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F04 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5727 vs 0.5726"
+ },
+ {
+  "check": "S30_F04 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F04 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F04 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11665 vs 17867 m2; solape eliminado 34.7 %"
+ },
+ {
+  "check": "S30_F05 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F05 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "79 nodos"
+ },
+ {
+  "check": "S30_F05 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F05 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1169.602 vs 1169.602"
+ },
+ {
+  "check": "S30_F05 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1169.6417 vs 1169.6417"
+ },
+ {
+  "check": "S30_F05 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F05 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1169.6 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F05 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F05 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5752 vs 0.5752"
+ },
+ {
+  "check": "S30_F05 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F05 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F05 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11694 vs 17812 m2; solape eliminado 34.3 %"
+ },
+ {
+  "check": "S30_F06 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F06 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "79 nodos"
+ },
+ {
+  "check": "S30_F06 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F06 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1175.984 vs 1175.984"
+ },
+ {
+  "check": "S30_F06 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1176.0237 vs 1176.0237"
+ },
+ {
+  "check": "S30_F06 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F06 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1176.0 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F06 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F06 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5762 vs 0.5762"
+ },
+ {
+  "check": "S30_F06 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F06 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F06 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11758 vs 17876 m2; solape eliminado 34.2 %"
+ },
+ {
+  "check": "S30_F07 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F07 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "81 nodos"
+ },
+ {
+  "check": "S30_F07 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F07 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1185.284 vs 1185.284"
+ },
+ {
+  "check": "S30_F07 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1185.3239 vs 1185.3239"
+ },
+ {
+  "check": "S30_F07 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F07 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1185.3 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F07 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F07 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5770 vs 0.5770"
+ },
+ {
+  "check": "S30_F07 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F07 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F07 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11841 vs 18126 m2; solape eliminado 34.7 %"
+ },
+ {
+  "check": "S30_F08 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F08 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "81 nodos"
+ },
+ {
+  "check": "S30_F08 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F08 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1191.666 vs 1191.666"
+ },
+ {
+  "check": "S30_F08 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1191.7059 vs 1191.7059"
+ },
+ {
+  "check": "S30_F08 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F08 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1191.7 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F08 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F08 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5783 vs 0.5783"
+ },
+ {
+  "check": "S30_F08 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F08 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F08 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "11915 vs 18190 m2; solape eliminado 34.5 %"
+ },
+ {
+  "check": "S30_F09 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F09 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "81 nodos"
+ },
+ {
+  "check": "S30_F09 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F09 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1208.797 vs 1208.797"
+ },
+ {
+  "check": "S30_F09 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1208.8372 vs 1208.8372"
+ },
+ {
+  "check": "S30_F09 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F09 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1208.8 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F09 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F09 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5786 vs 0.5786"
+ },
+ {
+  "check": "S30_F09 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F09 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F09 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12067 vs 18361 m2; solape eliminado 34.3 %"
+ },
+ {
+  "check": "S30_F10 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F10 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "81 nodos"
+ },
+ {
+  "check": "S30_F10 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F10 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1215.179 vs 1215.179"
+ },
+ {
+  "check": "S30_F10 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1215.2192 vs 1215.2192"
+ },
+ {
+  "check": "S30_F10 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F10 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1215.2 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F10 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F10 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5796 vs 0.5795"
+ },
+ {
+  "check": "S30_F10 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F10 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F10 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12131 vs 18425 m2; solape eliminado 34.2 %"
+ },
+ {
+  "check": "S30_F11 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F11 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "80 nodos"
+ },
+ {
+  "check": "S30_F11 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F11 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1217.541 vs 1217.541"
+ },
+ {
+  "check": "S30_F11 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1217.5815 vs 1217.5815"
+ },
+ {
+  "check": "S30_F11 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F11 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1217.6 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F11 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F11 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5820 vs 0.5820"
+ },
+ {
+  "check": "S30_F11 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F11 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F11 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12160 vs 18370 m2; solape eliminado 33.8 %"
+ },
+ {
+  "check": "S30_F12 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F12 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "80 nodos"
+ },
+ {
+  "check": "S30_F12 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F12 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1223.923 vs 1223.923"
+ },
+ {
+  "check": "S30_F12 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1223.9635 vs 1223.9635"
+ },
+ {
+  "check": "S30_F12 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F12 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1224.0 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F12 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F12 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5829 vs 0.5829"
+ },
+ {
+  "check": "S30_F12 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F12 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F12 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12224 vs 18434 m2; solape eliminado 33.7 %"
+ },
+ {
+  "check": "S30_F13 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F13 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "82 nodos"
+ },
+ {
+  "check": "S30_F13 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F13 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1233.223 vs 1233.223"
+ },
+ {
+  "check": "S30_F13 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1233.2637 vs 1233.2637"
+ },
+ {
+  "check": "S30_F13 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F13 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1233.3 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F13 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F13 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5833 vs 0.5833"
+ },
+ {
+  "check": "S30_F13 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F13 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F13 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12297 vs 18684 m2; solape eliminado 34.2 %"
+ },
+ {
+  "check": "S30_F14 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F14 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "82 nodos"
+ },
+ {
+  "check": "S30_F14 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F14 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1239.605 vs 1239.605"
+ },
+ {
+  "check": "S30_F14 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1239.6457 vs 1239.6457"
+ },
+ {
+  "check": "S30_F14 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F14 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1239.6 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F14 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F14 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5845 vs 0.5845"
+ },
+ {
+  "check": "S30_F14 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F14 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F14 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12370 vs 18748 m2; solape eliminado 34.0 %"
+ },
+ {
+  "check": "S30_F15 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F15 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "87 nodos"
+ },
+ {
+  "check": "S30_F15 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F15 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1287.125 vs 1287.125"
+ },
+ {
+  "check": "S30_F15 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1287.1657 vs 1287.1657"
+ },
+ {
+  "check": "S30_F15 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F15 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1287.2 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F15 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F15 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5915 vs 0.5914"
+ },
+ {
+  "check": "S30_F15 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F15 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F15 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12821 vs 19615 m2; solape eliminado 34.6 %"
+ },
+ {
+  "check": "S30_F16 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F16 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "87 nodos"
+ },
+ {
+  "check": "S30_F16 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F16 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1293.508 vs 1293.508"
+ },
+ {
+  "check": "S30_F16 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1293.5477 vs 1293.5477"
+ },
+ {
+  "check": "S30_F16 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F16 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1293.5 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F16 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F16 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5923 vs 0.5923"
+ },
+ {
+  "check": "S30_F16 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F16 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F16 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12884 vs 19679 m2; solape eliminado 34.5 %"
+ },
+ {
+  "check": "S30_F17 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F17 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "89 nodos"
+ },
+ {
+  "check": "S30_F17 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F17 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1302.808 vs 1302.808"
+ },
+ {
+  "check": "S30_F17 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1302.8478 vs 1302.8478"
+ },
+ {
+  "check": "S30_F17 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F17 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1302.8 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F17 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F17 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5929 vs 0.5929"
+ },
+ {
+  "check": "S30_F17 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F17 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F17 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "12968 vs 19928 m2; solape eliminado 34.9 %"
+ },
+ {
+  "check": "S30_F18 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F18 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "89 nodos"
+ },
+ {
+  "check": "S30_F18 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F18 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1309.190 vs 1309.190"
+ },
+ {
+  "check": "S30_F18 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1309.2299 vs 1309.2299"
+ },
+ {
+  "check": "S30_F18 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F18 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1309.2 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F18 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F18 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5940 vs 0.5940"
+ },
+ {
+  "check": "S30_F18 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F18 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F18 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "13041 vs 19992 m2; solape eliminado 34.8 %"
+ },
+ {
+  "check": "S30_F19 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F19 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "88 nodos"
+ },
+ {
+  "check": "S30_F19 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F19 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1335.065 vs 1335.065"
+ },
+ {
+  "check": "S30_F19 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1335.1055 vs 1335.1055"
+ },
+ {
+  "check": "S30_F19 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F19 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1335.1 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F19 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F19 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5971 vs 0.5971"
+ },
+ {
+  "check": "S30_F19 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F19 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F19 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "13287 vs 20173 m2; solape eliminado 34.1 %"
+ },
+ {
+  "check": "S30_F20 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F20 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "88 nodos"
+ },
+ {
+  "check": "S30_F20 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F20 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1341.447 vs 1341.447"
+ },
+ {
+  "check": "S30_F20 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1341.4875 vs 1341.4875"
+ },
+ {
+  "check": "S30_F20 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F20 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1341.5 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F20 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F20 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5979 vs 0.5978"
+ },
+ {
+  "check": "S30_F20 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F20 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F20 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "13350 vs 20236 m2; solape eliminado 34.0 %"
+ },
+ {
+  "check": "S30_F21 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F21 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "90 nodos"
+ },
+ {
+  "check": "S30_F21 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F21 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1350.747 vs 1350.747"
+ },
+ {
+  "check": "S30_F21 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1350.7876 vs 1350.7876"
+ },
+ {
+  "check": "S30_F21 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F21 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1350.8 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F21 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F21 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5981 vs 0.5981"
+ },
+ {
+  "check": "S30_F21 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F21 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F21 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "13423 vs 20486 m2; solape eliminado 34.5 %"
+ },
+ {
+  "check": "S30_F22 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F22 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "90 nodos"
+ },
+ {
+  "check": "S30_F22 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F22 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1357.129 vs 1357.129"
+ },
+ {
+  "check": "S30_F22 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1357.1697 vs 1357.1697"
+ },
+ {
+  "check": "S30_F22 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F22 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1357.2 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F22 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F22 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5992 vs 0.5992"
+ },
+ {
+  "check": "S30_F22 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F22 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F22 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "13496 vs 20550 m2; solape eliminado 34.3 %"
+ },
+ {
+  "check": "S30_F23 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F23 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "90 nodos"
+ },
+ {
+  "check": "S30_F23 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F23 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1383.509 vs 1383.509"
+ },
+ {
+  "check": "S30_F23 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1383.5495 vs 1383.5495"
+ },
+ {
+  "check": "S30_F23 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F23 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1383.5 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F23 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F23 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.5993 vs 0.5992"
+ },
+ {
+  "check": "S30_F23 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F23 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F23 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "13741 vs 20814 m2; solape eliminado 34.0 %"
+ },
+ {
+  "check": "S30_F24 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F24 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "90 nodos"
+ },
+ {
+  "check": "S30_F24 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F24 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1389.891 vs 1389.891"
+ },
+ {
+  "check": "S30_F24 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1389.9315 vs 1389.9315"
+ },
+ {
+  "check": "S30_F24 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F24 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1389.9 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F24 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F24 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.6000 vs 0.6000"
+ },
+ {
+  "check": "S30_F24 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F24 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F24 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "13805 vs 20878 m2; solape eliminado 33.9 %"
+ },
+ {
+  "check": "S30_F25 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F25 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "92 nodos"
+ },
+ {
+  "check": "S30_F25 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F25 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1399.191 vs 1399.191"
+ },
+ {
+  "check": "S30_F25 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1399.2317 vs 1399.2317"
+ },
+ {
+  "check": "S30_F25 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F25 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1399.2 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F25 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F25 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.6006 vs 0.6005"
+ },
+ {
+  "check": "S30_F25 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F25 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F25 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "13888 vs 21128 m2; solape eliminado 34.3 %"
+ },
+ {
+  "check": "S30_F26 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F26 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "92 nodos"
+ },
+ {
+  "check": "S30_F26 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F26 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1405.574 vs 1405.574"
+ },
+ {
+  "check": "S30_F26 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1405.6137 vs 1405.6137"
+ },
+ {
+  "check": "S30_F26 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F26 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1405.6 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F26 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F26 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.6016 vs 0.6015"
+ },
+ {
+  "check": "S30_F26 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F26 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F26 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "13962 vs 21191 m2; solape eliminado 34.1 %"
+ },
+ {
+  "check": "S30_F27 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F27 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "91 nodos"
+ },
+ {
+  "check": "S30_F27 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F27 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1431.449 vs 1431.449"
+ },
+ {
+  "check": "S30_F27 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1431.4893 vs 1431.4893"
+ },
+ {
+  "check": "S30_F27 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F27 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1431.5 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F27 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F27 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.6043 vs 0.6043"
+ },
+ {
+  "check": "S30_F27 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F27 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F27 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "14207 vs 21372 m2; solape eliminado 33.5 %"
+ },
+ {
+  "check": "S30_F28 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F28 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "91 nodos"
+ },
+ {
+  "check": "S30_F28 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F28 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1437.831 vs 1437.831"
+ },
+ {
+  "check": "S30_F28 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1437.8713 vs 1437.8713"
+ },
+ {
+  "check": "S30_F28 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F28 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1437.9 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F28 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F28 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.6050 vs 0.6049"
+ },
+ {
+  "check": "S30_F28 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F28 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F28 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "14271 vs 21436 m2; solape eliminado 33.4 %"
+ },
+ {
+  "check": "S30_F29 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F29 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "112 nodos"
+ },
+ {
+  "check": "S30_F29 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F29 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1440.536 vs 1440.536"
+ },
+ {
+  "check": "S30_F29 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1440.5761 vs 1440.5761"
+ },
+ {
+  "check": "S30_F29 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F29 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1440.6 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F29 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F29 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.6062 vs 0.6062"
+ },
+ {
+  "check": "S30_F29 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F29 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F29 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "14348 vs 23109 m2; solape eliminado 37.9 %"
+ },
+ {
+  "check": "S30_F30 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F30 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "112 nodos"
+ },
+ {
+  "check": "S30_F30 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F30 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1446.918 vs 1446.918"
+ },
+ {
+  "check": "S30_F30 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1446.9581 vs 1446.9581"
+ },
+ {
+  "check": "S30_F30 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F30 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1447.0 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F30 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F30 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.6069 vs 0.6069"
+ },
+ {
+  "check": "S30_F30 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F30 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F30 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "14412 vs 23173 m2; solape eliminado 37.8 %"
+ },
+ {
+  "check": "S30_F31 continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F31 sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "114 nodos"
+ },
+ {
+  "check": "S30_F31 geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F31 longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1456.218 vs 1456.218"
+ },
+ {
+  "check": "S30_F31 longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1456.2583 vs 1456.2583"
+ },
+ {
+  "check": "S30_F31 origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F31 dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1456.3 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F31 trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F31 cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.6073 vs 0.6074"
+ },
+ {
+  "check": "S30_F31 corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F31 categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F31 corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "14495 vs 23423 m2; solape eliminado 38.1 %"
+ },
+ {
+  "check": "S30_F32_MEJOR continuidad aristas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F32_MEJOR sin bucles (nodos \u00fanicos)",
+  "ok": true,
+  "detalle": "114 nodos"
+ },
+ {
+  "check": "S30_F32_MEJOR geometr\u00eda LineString simple",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F32_MEJOR longitud traza = geometr\u00eda",
+  "ok": true,
+  "detalle": "1462.600 vs 1462.600"
+ },
+ {
+  "check": "S30_F32_MEJOR longitud + enlaces = dist_m",
+  "ok": true,
+  "detalle": "1462.6403 vs 1462.6403"
+ },
+ {
+  "check": "S30_F32_MEJOR origen/destino conservados (<0.05 m)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F32_MEJOR dentro del presupuesto +30 %",
+  "ok": true,
+  "detalle": "1462.6 \u2264 1475.0"
+ },
+ {
+  "check": "S30_F32_MEJOR trazabilidad OSM (id existe y geometr\u00eda sobre el tramo fuente)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F32_MEJOR cobertura recalculada (rejilla 0,125 m) \u2248 guardada",
+  "ok": true,
+  "detalle": "0.6083 vs 0.6083"
+ },
+ {
+  "check": "S30_F32_MEJOR corredor 5 m \u00edntegramente en \u00e1rea procesada",
+  "ok": true,
+  "detalle": "celdas no procesadas 0.0000"
+ },
+ {
+  "check": "S30_F32_MEJOR categor\u00edas suman \u00e1rea del corredor",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "check": "S30_F32_MEJOR corredor disuelto (pol\u00edgono) <= suma de buffers redondos de aristas",
+  "ok": true,
+  "detalle": "14569 vs 23487 m2; solape eliminado 38.0 %"
+ }
+]

@@ -1,0 +1,9 @@
+{
+ "sellado_utc": "2026-12-20T15:59:57Z",
+ "sha256": {
+  "celdas_anadidas_por_cierre.tif": "98bb2b9ff4511f1edaf6babb096a26d1b6ee0ede58e9e5a2722c7f8b82bfc40a",
+  "mascara_vegetacion_alta_cerrada3x3_LiDAR2024.tif": "573f46fdd8b70ee27fa743d3292a3b49e5fba15a8baad280aaf2d69b569f6f24",
+  "mascara_vegetacion_alta_original_LiDAR2024.tif": "155f1821440173ac45b5094caa8c624798e39ad20c20e12de7f92c12db3843d4",
+  "soporte_observacion_puntos_por_celda.tif": "c88371f1bcb071c73c2cd57b38ec3087bc26afb5ebecce5618e4a6c475cd549d"
+ }
+}
