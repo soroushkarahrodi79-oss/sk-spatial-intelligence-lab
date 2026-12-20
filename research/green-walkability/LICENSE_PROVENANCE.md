@@ -4,7 +4,7 @@
 
 - **Producto:** nube de puntos LiDAR, 3ª cobertura. Identificador `LiDAR-PNOA-cob3`, fecha de producto `2022-2025`, según la tabla de productos oficial en [scne.es](http://www.scne.es/tablaProductos.php).
 - **Teselas usadas:** 440-4475, 441-4474 y 441-4475, hoja H30, EPSG:25830. SHA-256 en [`references/lineage.json`](references/lineage.json).
-- **Captura efectiva en el área piloto:** 17 de marzo de 2024. La fecha `2022-2025` es la del producto en la tabla oficial, no la del vuelo; ambas se declaran por separado en la lámina y en el linaje.
+- **Captura efectiva en el área piloto:** 17 y 18 de marzo de 2024, en dos pasadas. La contribucion de cada fecha a la mascara no se ha cuantificado: el registro por bloque no cruza fecha y clase. La fecha `2022-2025` es la del producto en la tabla oficial, no la del vuelo; ambas se declaran por separado en la lámina y en el linaje.
 - **Marco legal:** el uso de los productos de información geográfica del IGN definidos en el ámbito de la Orden FOM/2807/2015 conlleva la aceptación de una licencia CC-BY 4.0. El documento de condiciones del IGN fija, para obra derivada, la expresión «Obra derivada de \<identificador del producto\> \<fecha\> CC-BY 4.0 \<atribución de productores\>», y admite la dirección web como atribución de productores.
 
 **Atribución obligatoria utilizada, en la lámina y en este paquete:**

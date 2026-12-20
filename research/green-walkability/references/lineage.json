@@ -20,7 +20,7 @@
       "atribucionObligatoria": "Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es",
       "baseLegal": "Orden FOM/2807/2015; licencia del IGN compatible con CC-BY 4.0",
       "formato": "LAZ 1.4, formato de punto 8 (RGB+NIR), teselas de 1x1 km, EPSG:25830, alturas ortometricas",
-      "capturaEfectiva": "2024-03-17",
+      "capturaEfectiva": "2024-03-17 y 2024-03-18 (dos pasadas)",
       "notaFechas": "En las ventanas de 150 m de los 40 bloques de Gate 3A hay 6 942 976 puntos del 2024-03-17 y 305 869 del 2024-03-18. La clase 12 (solape) suma 295 376. En 4 bloques el conteo del 18 de marzo supera al de la clase 12 en 10 493 puntos, de modo que al menos esos no son de solape. El registro por bloque no cruza fecha y clase y no permite saber cuantos puntos de clase 5 proceden de cada dia.",
       "clasesUsadas": {
         "2": "suelo, para el MDT por TIN",
@@ -222,12 +222,12 @@
   },
   "archivosDelPaquete": {
     "DECISIONS.md": "260803ed2ea6aa1baaddd5c485f688b131ecef4a03a69bf79bbe3f3852bb071c",
-    "LICENSE_PROVENANCE.md": "6332b6f4aa1c9e1d4f364f05e36f0c8048690258b932fc9241adff83bba47eb8",
-    "METHOD.md": "47e13d9f393253f7d4db5f13aec040cf4084ac7ab623318240b34d02d7badc30",
-    "README.md": "f87827cc68ef7956fe70d178dd73d6e2680b421c4f9dd40bd0cd64b8fa6994aa",
+    "LICENSE_PROVENANCE.md": "f568cbfc95dfdca4ab1a98786e398945b7e39ae84600dc94e96d559d02afed2d",
+    "METHOD.md": "d57cc23c44bd5c397403b4f2a55920e4c1b6713866ca4cc1ecddcaee801a0e34",
+    "README.md": "3aabaf78299f380725cdf5450b5ddfe9ac72c8690bff635f0084fc467a935695",
     "SCIENTIFIC_LIMITATIONS.md": "2ba159ec895e707968e2947ff75f4950d19241098f019fdbc1e9ee7817dc47b3",
-    "figures/gate4_madrid_green_walkability.pdf": "c4e5b99e322cab8adc9dc7613c02ce5fc3846efeedeaf872b194fcb376043895",
-    "figures/gate4_madrid_green_walkability.png": "b305180e47749548b75f69123e1a2b6c45d31df9fa1661bdc91d1a644b3ef7ed",
+    "figures/gate4_madrid_green_walkability.pdf": "716cc88924dd96cf11546071bd37fdd45ef8b0744e608c358d8abc4792a324d6",
+    "figures/gate4_madrid_green_walkability.png": "8c6815cff2b1c558f32fef62e8f05521709e9d7f284a7200114e75e9c52132eb",
     "results/gate2c1_metricas.json": "e9cd1acd9ce7e452b42db5ccb0b452207055ae152651e686c496b98b632cae87",
     "results/gate2c1_sello_mascaras.json": "c8c19145ad8054291baf4d1c95d331ab9d8184493ccd760eba6b66c020899289",
     "results/gate2d2_metricas.json": "a7416f7ea5a949d4fabb3ca55a41c637a50879e065c6116954ef0c0e6b2e872f",
@@ -261,7 +261,7 @@
     "src/gate3b/08_verify.py": "cb488b910fd55a4fcb952aefcd6e8ed29c1e1b6a49531bd40e5d3f440c4e4300",
     "src/gate3b/09_lambda_table.py": "b906e6f7c83c0ccfec778ce20022329598d4ec0ebc370a1a32f23480c71bbc6e",
     "src/gate3b/common.py": "c1f9286ccbdffc0365cddd0b23c07b4780d013b2d5554e57aecbee3086cb2296",
-    "src/gate4/composicion_gate4.py": "9f1646c39c268355d3cbf403e0e181dc2d2cf148d5ffb106ab86e9d37c653b03",
+    "src/gate4/composicion_gate4.py": "b357c063c4bb32daca9aaac6a92c9a9525a53828522060187ca9ffba9a94f18b",
     "src/gate4/verificar_gate4.py": "6c3dd71a7a3e2a15ecbdf9a955b8b29c55251309297a3254e2923020ffce3816",
     "src/verify_integrity.py": "895bc58117dbbb1174fb043f2e09782758f11df43f79527c8b3d5f114e932cb1"
   }

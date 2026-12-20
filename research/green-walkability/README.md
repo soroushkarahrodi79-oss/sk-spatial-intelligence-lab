@@ -1,6 +1,6 @@
 # Madrid Green Walkability — caso de estudio experimental V1
 
-**Estado:** escenario exploratorio, versión 0.1.0, registrado el 20 de diciembre de 2026. **No es un índice validado de caminabilidad.** El paquete compara itinerarios peatonales por la cobertura de vegetación alta derivada de LiDAR, en un corredor piloto. No mide sombra, microclima ni condiciones de marcha, no evalúa accesibilidad y no es un producto de navegación para usuarios finales.
+**Estado:** escenario exploratorio, versión 0.1.0, registrado el 20 de diciembre de 2026. **No es un índice validado de caminabilidad.** El paquete compara itinerarios peatonales por la cobertura de vegetación alta derivada de LiDAR (captura de los días 17 y 18 de marzo de 2024), en un corredor piloto. No mide sombra, microclima ni condiciones de marcha, no evalúa accesibilidad y no es un producto de navegación para usuarios finales.
 
 **Nomenclatura:** en este paquete, «Gate 2C», «Gate 2D», «Gate 3A», «Gate 3B» y «Gate 4» son las puertas de decisión de este estudio. No son los gates `MCP-P0`–`MCP-P4` de la [issue #27](https://github.com/soroushkarahrodi79-oss/sk-spatial-intelligence-lab/issues/27) ni las fases `VI-P1`/`VI-P2` de [`research/visual-intelligence/`](../visual-intelligence/README.md). Son secuencias distintas.
 

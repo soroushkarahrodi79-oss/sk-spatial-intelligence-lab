@@ -4,7 +4,7 @@ El método quedó fijado en Gate 2D.1, se validó en Gate 2D.2 y **no se modific
 
 ## 1. De la nube de puntos a la vegetación alta
 
-Entrada: tres teselas de PNOA-LiDAR 3ª cobertura, LAZ 1.4 formato de punto 8, 1×1 km, EPSG:25830, alturas ortométricas, ≥ 5 puntos/m². Las clases relevantes son 2 (suelo), 5 (vegetación alta, ≥ 3 m) y 12 (solape).
+Entrada: tres teselas de PNOA-LiDAR 3ª cobertura, LAZ 1.4 formato de punto 8, 1×1 km, EPSG:25830, alturas ortométricas, ≥ 5 puntos/m². La captura efectiva en el área piloto es de los días **17 y 18 de marzo de 2024**, en dos pasadas. La contribucion de cada fecha a la mascara no se ha cuantificado: el registro por bloque no cruza fecha y clase. Las clases relevantes son 2 (suelo), 5 (vegetación alta, ≥ 3 m) y 12 (solape).
 
 1. **Unidad de trabajo.** Un bloque de 100 × 100 m del que el proceso es responsable, más 25 m de contexto en cada lado: una ventana de 150 × 150 m. El contexto evita que el modelo del terreno y el cierre morfológico se deformen en el borde del bloque.
 2. **Modelo digital del terreno.** Las teselas traen altura ortométrica y no un MDT propio, así que se construye uno: triangulación de los puntos de clase 2 con `scipy.interpolate.LinearNDInterpolator`, evaluada en la rejilla de 1 m.

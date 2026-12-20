@@ -75,7 +75,7 @@ nx_, ny_ = sx + 50, y0 + .345 * dy_; nl = dy_ * .030
 ax.add_patch(MPoly([[nx_, ny_ + nl], [nx_ - nl * .30, ny_], [nx_, ny_ + nl * .25], [nx_ + nl * .30, ny_]], closed=True, fc=INK, ec=INK, lw=.5, zorder=9))
 ax.text(nx_, ny_ + nl * 1.12, 'N', fontsize=8.5, weight='bold', ha='center', va='bottom', color=INK, zorder=9)
 ax.text(nx_, ny_ - nl * .22, 'grid north', fontsize=5.8, ha='center', va='top', color=SOFT, zorder=9)
-fig.text(L, FOOT + .036, 'Figure 1.  Compared itineraries over the high vegetation surface derived from LiDAR, March 2024.', fontsize=7.0, color=MUT, va='center', ha='left')
+fig.text(L, FOOT + .036, 'Figure 1.  Compared itineraries over the high vegetation surface derived from LiDAR, 17–18 March 2024.', fontsize=7.0, color=MUT, va='center', ha='left')
 fig.text(L, FOOT + .022, 'ETRS89 / UTM zone 30N (EPSG:25830); coordinates in metres.', fontsize=7.0, color=MUT, va='center', ha='left')
 fig.text(L, FOOT + .007, 'Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es   \u00b7   \u00a9 OpenStreetMap contributors, ODbL 1.0', fontsize=7.0, color=INK, va='center', ha='left')
 
@@ -92,7 +92,7 @@ for k, lab, c in THREE:
     fig.text(CX + .045, y, lab, fontsize=8.1, color=INK, va='top')
     fig.text(CX + .250, y, f'{r.n_osm_ids} OSM ways  \u00b7  {int(r.n_aristas)} graph edges', fontsize=7.0, color=MUT, va='top'); y -= .0215
 y -= .004
-fig.text(CX, y, 'Cell surface  \u00b7  high vegetation \u2265 3 m, LiDAR PNOA, 17 March 2024', fontsize=7.5, weight='bold', color=INK, va='top'); y -= .0195
+fig.text(CX, y, 'Cell surface  \u00b7  high vegetation \u2265 3 m, LiDAR PNOA, 17–18 March 2024', fontsize=7.5, weight='bold', color=INK, va='top'); y -= .0195
 for col, lab in ((VEG_A, 'High vegetation, directly observed'), (VEG_C, 'Added by the 3\u00d73 morphological closing, cell observed'),
                  (OBS_B, 'Observed, no high vegetation'), (NOOBS, 'No LiDAR observation \u2014 not read as absence of vegetation'),
                  (OUTSIDE, 'Outside the processed block mosaic')):
@@ -158,12 +158,12 @@ print('right column ends at', round(y, 3), '(floor', FOOT + .020, ')')
 # ---------------------------------------------------------------- footer band: sources and limits
 fig.add_artist(Line2D([L, Rr], [FOOT - .006, FOOT - .006], color=INK, lw=.9, transform=fig.transFigure))
 fig.text(L, FOOT - .018, 'SOURCES, DATES AND METHODOLOGICAL LIMITS', fontsize=8.6, weight='bold', color=INK, va='top')
-COLS = [[('High vegetation surface', 'LiDAR PNOA, 3rd coverage, tiles 440-4475, 441-4474 and 441-4475; effective capture 17 March 2024 in a single pass, \u2265 5 pts/m\u00b2. Cells of 1 m holding at least one class-5 return 3 m above a TIN ground model, followed by a 3\u00d73 morphological closing. Required attribution for derived products: \u00abObra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es\u00bb (CNIG, Orden FOM/2807/2015).'),
+COLS = [[('High vegetation surface', 'LiDAR PNOA, 3rd coverage, tiles 440-4475, 441-4474 and 441-4475; effective capture 17–18 March 2024 over two passes, \u2265 5 pts/m\u00b2. The share of each date in the mask is not quantified: the per-block record does not cross date with class. Cells of 1 m holding at least one class-5 return 3 m above a TIN ground model, followed by a 3\u00d73 morphological closing. Required attribution for derived products: \u00abObra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es\u00bb (CNIG, Orden FOM/2807/2015).'),
          ('Pedestrian network', 'Explicit pedestrian trajectories from OpenStreetMap, local extraction of 20 December 2026, frozen at Gate 2A.1 (1 012 ways). \u00a9 OpenStreetMap contributors, ODbL 1.0.')],
         [('Routing', 'Minimum route of 1 134.5929 m between A and B on the frozen network. All 73 942 simple paths within the +30 % budget were enumerated, so the maximum-coverage itinerary is exact for this network, this metric and these budgets, and for nothing beyond them.'),
          ('Agreement check', 'At Gate 2D.2 the LiDAR 2024 high vegetation surface was compared with labels photo-interpreted on the 2025 orthophoto at 142 points across three parcels: sensitivity 0.88, precision 0.88, balanced agreement 0.89. This is agreement between two sources of different dates, not ground truth.'),
          ('Observation', 'Cells added by the closing without LiDAR observation receive no coverage credit and are not read as absence of vegetation; they amount to 0 m\u00b2 in the three corridors shown.')],
-        [('Temporal mismatch', 'About 33 months separate the LiDAR capture of March 2024 from the OpenStreetMap extraction of December 2026, and a March flight may under-represent deciduous foliage. Change on the ground between the two dates cannot be separated from method error.'),
+        [('Temporal mismatch', 'About 33 months separate the LiDAR capture of 17–18 March 2024 from the OpenStreetMap extraction of December 2026, and a March flight may under-represent deciduous foliage. Change on the ground between the two dates cannot be separated from method error.'),
         ('Scope of the mapped variable', 'The variable is high vegetation \u2265 3 m derived from LiDAR 2024, measured inside a geometric corridor that excludes neither carriageway nor buildings. It describes the presence of vegetation along each itinerary and nothing else: no microclimatic magnitude is measured and no walking condition is assessed. The itineraries are an exploratory comparison, not a product for end users. All three include the two stair sections of Gate 2A.1 (OSM 158854578 and 1259314909, 22.5 m), so all of them include steps.')]]
 cw = (Rr - L) / 3
 for ci, blocks in enumerate(COLS):

@@ -17,22 +17,22 @@
       "ambito": "paquete",
       "elemento": "LICENSE_PROVENANCE.md",
       "estado": "OK",
-      "esperado": "6332b6f4aa1c9e1d4f364f05e36f0c8048690258b932fc9241adff83bba47eb8",
-      "obtenido": "6332b6f4aa1c9e1d4f364f05e36f0c8048690258b932fc9241adff83bba47eb8"
+      "esperado": "f568cbfc95dfdca4ab1a98786e398945b7e39ae84600dc94e96d559d02afed2d",
+      "obtenido": "f568cbfc95dfdca4ab1a98786e398945b7e39ae84600dc94e96d559d02afed2d"
     },
     {
       "ambito": "paquete",
       "elemento": "METHOD.md",
       "estado": "OK",
-      "esperado": "47e13d9f393253f7d4db5f13aec040cf4084ac7ab623318240b34d02d7badc30",
-      "obtenido": "47e13d9f393253f7d4db5f13aec040cf4084ac7ab623318240b34d02d7badc30"
+      "esperado": "d57cc23c44bd5c397403b4f2a55920e4c1b6713866ca4cc1ecddcaee801a0e34",
+      "obtenido": "d57cc23c44bd5c397403b4f2a55920e4c1b6713866ca4cc1ecddcaee801a0e34"
     },
     {
       "ambito": "paquete",
       "elemento": "README.md",
       "estado": "OK",
-      "esperado": "f87827cc68ef7956fe70d178dd73d6e2680b421c4f9dd40bd0cd64b8fa6994aa",
-      "obtenido": "f87827cc68ef7956fe70d178dd73d6e2680b421c4f9dd40bd0cd64b8fa6994aa"
+      "esperado": "3aabaf78299f380725cdf5450b5ddfe9ac72c8690bff635f0084fc467a935695",
+      "obtenido": "3aabaf78299f380725cdf5450b5ddfe9ac72c8690bff635f0084fc467a935695"
     },
     {
       "ambito": "paquete",
@@ -45,15 +45,15 @@
       "ambito": "paquete",
       "elemento": "figures/gate4_madrid_green_walkability.pdf",
       "estado": "OK",
-      "esperado": "c4e5b99e322cab8adc9dc7613c02ce5fc3846efeedeaf872b194fcb376043895",
-      "obtenido": "c4e5b99e322cab8adc9dc7613c02ce5fc3846efeedeaf872b194fcb376043895"
+      "esperado": "716cc88924dd96cf11546071bd37fdd45ef8b0744e608c358d8abc4792a324d6",
+      "obtenido": "716cc88924dd96cf11546071bd37fdd45ef8b0744e608c358d8abc4792a324d6"
     },
     {
       "ambito": "paquete",
       "elemento": "figures/gate4_madrid_green_walkability.png",
       "estado": "OK",
-      "esperado": "b305180e47749548b75f69123e1a2b6c45d31df9fa1661bdc91d1a644b3ef7ed",
-      "obtenido": "b305180e47749548b75f69123e1a2b6c45d31df9fa1661bdc91d1a644b3ef7ed"
+      "esperado": "8c6815cff2b1c558f32fef62e8f05521709e9d7f284a7200114e75e9c52132eb",
+      "obtenido": "8c6815cff2b1c558f32fef62e8f05521709e9d7f284a7200114e75e9c52132eb"
     },
     {
       "ambito": "paquete",
@@ -290,8 +290,8 @@
       "ambito": "paquete",
       "elemento": "src/gate4/composicion_gate4.py",
       "estado": "OK",
-      "esperado": "9f1646c39c268355d3cbf403e0e181dc2d2cf148d5ffb106ab86e9d37c653b03",
-      "obtenido": "9f1646c39c268355d3cbf403e0e181dc2d2cf148d5ffb106ab86e9d37c653b03"
+      "esperado": "b357c063c4bb32daca9aaac6a92c9a9525a53828522060187ca9ffba9a94f18b",
+      "obtenido": "b357c063c4bb32daca9aaac6a92c9a9525a53828522060187ca9ffba9a94f18b"
     },
     {
       "ambito": "paquete",

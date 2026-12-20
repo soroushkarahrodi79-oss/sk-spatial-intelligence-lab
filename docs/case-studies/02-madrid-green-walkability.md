@@ -62,7 +62,7 @@ La leyenda de la lámina mantiene las cinco categorías separadas, en lugar de c
 
 ## 7. Procedencia y versiones
 
-- **LiDAR:** `LiDAR-PNOA-cob3`, fecha de producto 2022-2025, teselas 440-4475, 441-4474 y 441-4475. Captura efectiva en el área: 17 de marzo de 2024. Atribución obligatoria: «Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es».
+- **LiDAR:** `LiDAR-PNOA-cob3`, fecha de producto 2022-2025, teselas 440-4475, 441-4474 y 441-4475. Captura efectiva en el área: 17 y 18 de marzo de 2024, en dos pasadas; la contribución de cada fecha a la máscara no se ha cuantificado. Atribución obligatoria: «Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es».
 - **Red peatonal:** OpenStreetMap, extracción local del 20 de diciembre de 2026, congelada en Gate 2A.1. © OpenStreetMap contributors, ODbL 1.0.
 - **Referencia:** 150 puntos fotointerpretados sobre ortofotografía de 2025, 142 inequívocos. Congelados; nunca usados para ajustar parámetros.
 - **SK Lab:** rama de trabajo `claude/green-walkability-v1` sobre `main` en `5f5f2b4`.
@@ -74,7 +74,7 @@ El detalle está en [`SCIENTIFIC_LIMITATIONS.md`](../../research/green-walkabili
 
 1. **No es caminabilidad.** La variable es presencia de vegetación alta ≥ 3 m en una banda geométrica. No es sombra, microclima, confort ni accesibilidad. Los tres itinerarios incluyen 22,5 m de escaleras.
 2. **El corredor no es la acera.** No excluye calzada ni edificios. Que una arista tenga cobertura no dice que esa vegetación esté sobre el espacio por el que se camina.
-3. **33 meses de desfase** entre el LiDAR y la extracción de la red, y un vuelo de marzo que puede infrarrepresentar la fronda caducifolia. Ninguno de los dos efectos se ha medido.
+3. **33 meses de desfase** entre el LiDAR (17 y 18 de marzo de 2024) y la extracción de la red, y un vuelo de marzo que puede infrarrepresentar la fronda caducifolia. Ninguno de los dos efectos se ha medido.
 4. **Concordancia, no exactitud.** El 0,887 compara dos productos de teledetección de fechas distintas. Un error compartido pasaría como acierto.
 5. **Sin revisión independiente.** Una sola persona fotointerpretó las referencias. No hay segundo anotador, acuerdo entre anotadores, preregistro ni validación de campo de la red.
 
