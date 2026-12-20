@@ -2,7 +2,7 @@
 
 ## Qué se puede afirmar
 
-- Sobre **esta** red, **esta** métrica y **estos** presupuestos, el itinerario de máxima cobertura es exacto, no una heurística: se enumeraron los 73 942 caminos simples dentro del +30 % y se calculó la cobertura exacta del corredor disuelto para todos.
+- Sobre **este** grafo congelado, **estos** presupuestos y **la métrica de enumeración**, el itinerario de máxima cobertura está determinado por una enumeración completa de los 73 942 caminos simples dentro del +30 %, no por una heurística. La cobertura con la que se ordenan se evaluó sobre una discretización de 0,25 m de la unión de búferes por arista; las cifras publicadas por itinerario proceden de un recálculo posterior sobre el corredor disuelto de la geometría fusionada. Los dos cálculos coinciden hasta ~5 × 10⁻⁶, pero son distintos, y la garantía de optimalidad es sobre el primero. Véase [`METHOD.md`](METHOD.md), sección 5.
 - En los 142 puntos de las tres parcelas, la superficie de vegetación alta derivada del LiDAR de 2024 concuerda con las etiquetas fotointerpretadas sobre ortofotografía de 2025 con sensibilidad 0,877, precisión 0,877 y exactitud equilibrada 0,887.
 - Las máscaras de U01 y B01 recalculadas dentro del mosaico de Gate 3A son idénticas bit a bit a las de Gate 2D.2: el método es estable frente al cambio de unidad de trabajo.
 - Las cifras impresas en la lámina coinciden con los resultados almacenados (25 comprobaciones) y los productos intermedios son internamente consistentes (828 comprobaciones).

@@ -10,29 +10,29 @@
       "ambito": "paquete",
       "elemento": "DECISIONS.md",
       "estado": "OK",
-      "esperado": "260803ed2ea6aa1baaddd5c485f688b131ecef4a03a69bf79bbe3f3852bb071c",
-      "obtenido": "260803ed2ea6aa1baaddd5c485f688b131ecef4a03a69bf79bbe3f3852bb071c"
+      "esperado": "d39b1787d3f706651287a1b4a86ba451497538460c8063c5ed190b23cf39b4f1",
+      "obtenido": "d39b1787d3f706651287a1b4a86ba451497538460c8063c5ed190b23cf39b4f1"
     },
     {
       "ambito": "paquete",
       "elemento": "LICENSE_PROVENANCE.md",
       "estado": "OK",
-      "esperado": "9d049694c2e251a46e54356454f7d232cf0562b1acd96fccb51515f5215a52f6",
-      "obtenido": "9d049694c2e251a46e54356454f7d232cf0562b1acd96fccb51515f5215a52f6"
+      "esperado": "fad1c87011d64efd5e2a38a158e3de1ddb39fb2ad17495a157f3d88a8d9ac7e5",
+      "obtenido": "fad1c87011d64efd5e2a38a158e3de1ddb39fb2ad17495a157f3d88a8d9ac7e5"
     },
     {
       "ambito": "paquete",
       "elemento": "METHOD.md",
       "estado": "OK",
-      "esperado": "d57cc23c44bd5c397403b4f2a55920e4c1b6713866ca4cc1ecddcaee801a0e34",
-      "obtenido": "d57cc23c44bd5c397403b4f2a55920e4c1b6713866ca4cc1ecddcaee801a0e34"
+      "esperado": "045857d32b0925b27f6313ad69917287f4059b3daf20b477556f914ef00992d5",
+      "obtenido": "045857d32b0925b27f6313ad69917287f4059b3daf20b477556f914ef00992d5"
     },
     {
       "ambito": "paquete",
       "elemento": "README.md",
       "estado": "OK",
-      "esperado": "ea726d577fda516565454102a74b6da4a279de41188891adb6a4bd36ab16d74c",
-      "obtenido": "ea726d577fda516565454102a74b6da4a279de41188891adb6a4bd36ab16d74c"
+      "esperado": "87698063615339348a69ebc6e36ba28b876eeb761d784c8e6b4c87d15ea3620d",
+      "obtenido": "87698063615339348a69ebc6e36ba28b876eeb761d784c8e6b4c87d15ea3620d"
     },
     {
       "ambito": "paquete",
@@ -45,22 +45,22 @@
       "ambito": "paquete",
       "elemento": "SCIENTIFIC_LIMITATIONS.md",
       "estado": "OK",
-      "esperado": "2ba159ec895e707968e2947ff75f4950d19241098f019fdbc1e9ee7817dc47b3",
-      "obtenido": "2ba159ec895e707968e2947ff75f4950d19241098f019fdbc1e9ee7817dc47b3"
+      "esperado": "c9dcf87076b0d937a79a42acc0e7a7b76f0ed09edae9e57e4146f3d58cb6f1f9",
+      "obtenido": "c9dcf87076b0d937a79a42acc0e7a7b76f0ed09edae9e57e4146f3d58cb6f1f9"
     },
     {
       "ambito": "paquete",
       "elemento": "figures/gate4_madrid_green_walkability.pdf",
       "estado": "OK",
-      "esperado": "716cc88924dd96cf11546071bd37fdd45ef8b0744e608c358d8abc4792a324d6",
-      "obtenido": "716cc88924dd96cf11546071bd37fdd45ef8b0744e608c358d8abc4792a324d6"
+      "esperado": "97b896b750663f6cfe5dec59681f5c10cee9052f30d13b77428fb2feee06d5c9",
+      "obtenido": "97b896b750663f6cfe5dec59681f5c10cee9052f30d13b77428fb2feee06d5c9"
     },
     {
       "ambito": "paquete",
       "elemento": "figures/gate4_madrid_green_walkability.png",
       "estado": "OK",
-      "esperado": "8c6815cff2b1c558f32fef62e8f05521709e9d7f284a7200114e75e9c52132eb",
-      "obtenido": "8c6815cff2b1c558f32fef62e8f05521709e9d7f284a7200114e75e9c52132eb"
+      "esperado": "eb45cf3c108b7bccdc5f676cdf27bcad81c8f72e9df46f1a8552129cf6528dd2",
+      "obtenido": "eb45cf3c108b7bccdc5f676cdf27bcad81c8f72e9df46f1a8552129cf6528dd2"
     },
     {
       "ambito": "paquete",
@@ -297,8 +297,8 @@
       "ambito": "paquete",
       "elemento": "src/gate4/composicion_gate4.py",
       "estado": "OK",
-      "esperado": "b357c063c4bb32daca9aaac6a92c9a9525a53828522060187ca9ffba9a94f18b",
-      "obtenido": "b357c063c4bb32daca9aaac6a92c9a9525a53828522060187ca9ffba9a94f18b"
+      "esperado": "eafdc3806cdd1678aa4d7798336c1503a6f60927de1c3c11afb07a41c6fa9bba",
+      "obtenido": "eafdc3806cdd1678aa4d7798336c1503a6f60927de1c3c11afb07a41c6fa9bba"
     },
     {
       "ambito": "paquete",

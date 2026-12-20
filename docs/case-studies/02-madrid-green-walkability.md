@@ -24,7 +24,7 @@ Tres garantías sostienen el resultado y conviene no confundirlas con una valida
 
 1. **Sello previo.** Las máscaras de 2C.1 y 2D.2 se sellaron con SHA-256 **antes** de abrir la referencia manual. La máscara cerrada se designó resultado principal también antes de evaluar. Ninguna de las dos elecciones pudo hacerse a la vista de los resultados.
 2. **Método congelado.** Fijado en Gate 2D.1 y aplicado sin cambios en 2D.2, 3A y 3B. La regresión lo confirma: las máscaras de U01 y B01 recalculadas dentro del mosaico son idénticas bit a bit a las de 2D.2.
-3. **Enumeración completa.** 73 942 caminos simples dentro del +30 %, con cobertura exacta para todos. El óptimo es exacto dentro de ese alcance; la heurística por sí sola no lo encontró en +30 %.
+3. **Enumeración completa.** 73 942 caminos simples dentro del +30 %, evaluados con una discretización de 0,25 m. El óptimo es exacto respecto de esa métrica y dentro de ese alcance; la heurística por sí sola no lo encontró en +30 %.
 
 Nada de esto acredita que la vegetación cartografiada esté donde el mapa dice, ni que los itinerarios sean transitables.
 
@@ -32,15 +32,18 @@ Nada de esto acredita que la vegetación cartografiada esté donde el mapa dice,
 
 | Método | Sensibilidad | Precisión | Exactitud equilibrada | Decisión |
 |---|---|---|---|---|
+| Segmentación automática TerraLab sobre ortofotografía | — | — | — | **NO-GO** en la configuración ensayada |
 | DeepForest + SAM 3 sobre ortofotografía | 0,508 | 0,971 | 0,747 | **NO-GO** |
 | LiDAR, máscara cerrada 3 × 3 | 0,877 | 0,877 | 0,887 | **GO** condicionado |
 | LiDAR, máscara original | 0,846 | 0,902 | 0,884 | sensibilidad |
 
-Los tres se evaluaron contra los mismos 142 puntos inequívocos de las mismas tres parcelas. DeepForest + SAM 3 casi no produce falsos positivos pero no ve la mitad del arbolado: con sensibilidad 0,508 frente a un umbral de 0,75, la línea se cerró. El resultado se informó **sin optimizar sobre la referencia**, que es la parte del protocolo que hace creíble el NO-GO.
+El primer intento fue la segmentación automática de TerraLab sobre la ortofotografía de Madrid 2025, en las mismas tres parcelas. Devolvió **cero copas aceptadas**: U01 y B01 no guardaron ninguna candidata ni bajando el umbral a 0,10, y las tres de P01 puntuaron 0,1336, 0,1125 y 0,1023, por debajo del umbral de 0,20. Sus áreas superaban el mínimo de 3 m², de modo que las excluyó la confianza y no el filtro de área. Apareció además una discrepancia espacial: el 72,98 % del área candidata caía fuera de la parcela, pese a que el servicio declaró 0 objetos descartados fuera de zona. Un recorte RGB independiente confirmó que la ortofotografía muestra copas, sombras y superficies abiertas, así que la causa no es una imagen vacía. La línea se cerró **antes de llegar a la evaluación**, por lo que no tiene métricas, y el motor no reveló identificador ni versión del modelo: es un `NO-GO` de esa configuración, no del motor.
+
+Los otros tres se evaluaron contra los mismos 142 puntos inequívocos de las mismas tres parcelas. DeepForest + SAM 3 casi no produce falsos positivos pero no ve la mitad del arbolado: con sensibilidad 0,508 frente a un umbral de 0,75, la línea se cerró. El resultado se informó **sin optimizar sobre la referencia**, que es la parte del protocolo que hace creíble el NO-GO.
 
 ## 5. Resultados
 
-| Itinerario | Distancia | Desvío | Cobertura | Ganancia | Metros por punto |
+| Itinerario | Distancia | Desvío | Cobertura | Ganancia | Metros por punto (acumulado) |
 |---|---|---|---|---|---|
 | Ruta mínima | 1 134,6 m | — | 49,5 % | — | — |
 | Alternativa de compromiso | 1 160,9 m | +2,3 % | 57,2 % | +7,7 pp | 3,4 |
@@ -48,9 +51,20 @@ Los tres se evaluaron contra los mismos 142 puntos inequívocos de las mismas tr
 | Mejor dentro del +20 % | 1 357,2 m | +19,6 % | 59,9 % | +10,4 pp | 21,4 |
 | Mejor dentro del +30 % | 1 462,6 m | +28,9 % | 60,8 % | +11,3 pp | 28,9 |
 
-**El hallazgo principal está en la segunda fila.** 26,3 m adicionales, un 2,3 % de desvío, compran 7,7 puntos porcentuales de cobertura. A partir de ahí el rendimiento cae con fuerza: el siguiente punto porcentual cuesta tres veces más, y el último de la tabla casi nueve veces más. La curva de la lámina muestra esa saturación mejor que la tabla.
+**El hallazgo principal está en la segunda fila.** 26,3 m adicionales, un 2,3 % de desvío, compran 7,7 puntos porcentuales de cobertura.
 
-La alternativa de compromiso es además el único itinerario que las seis penalizaciones de Dijkstra (λ ∈ {0,5; 1; 2; 4; 8}) devuelven de forma unánime.
+La última columna de la tabla es un **ratio acumulado**: metros adicionales sobre la ruta mínima divididos entre los puntos ganados sobre la ruta mínima. Sirve para comparar cada itinerario con el de partida, pero no dice lo que cuesta pasar de un itinerario al siguiente. Ese **coste marginal**, calculado entre filas consecutivas, es mucho más duro:
+
+| Paso | Metros | Puntos | Coste marginal |
+|---|---:|---:|---:|
+| Mínima → compromiso | +26,3 m | +7,66 pp | 3,4 m/pp |
+| Compromiso → mejor +10 % | +78,7 m | +1,29 pp | 61,1 m/pp |
+| Mejor +10 % → mejor +20 % | +117,5 m | +1,46 pp | 80,2 m/pp |
+| Mejor +20 % → mejor +30 % | +105,5 m | +0,91 pp | 115,3 m/pp |
+
+El primer tramo es casi dieciocho veces más barato que el segundo, y unas treinta y cuatro veces más barato que el último. Los ratios acumulados (3,4; 11,7; 21,4; 28,9 m/pp) suavizan esa caída porque siguen dividiendo entre la ganancia grande del primer tramo. La curva de la lámina muestra la saturación mejor que cualquiera de las dos columnas.
+
+La alternativa de compromiso es además el único itinerario que las **cinco** penalizaciones positivas de Dijkstra (λ ∈ {0,5; 1; 2; 4; 8}) devuelven de forma unánime. Con λ = 0 el coste penalizado se reduce a la distancia y el algoritmo devuelve, como es de esperar, la ruta mínima; los seis valores ensayados son por tanto cinco penalizaciones más el caso de control.
 
 ## 6. Observación frente a ausencia
 

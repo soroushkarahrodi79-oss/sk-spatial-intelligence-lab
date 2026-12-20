@@ -53,9 +53,18 @@ El corredor es puramente geométrico: no excluye la calzada ni los edificios. Es
 Dos vías, con el mismo criterio de evaluación:
 
 1. **Dijkstra con coste penalizado.** `coste_arista = longitud_m × (1 + λ × (1 − cobertura_arista))`, con λ ∈ {0; 0,5; 1; 2; 4; 8}. Todos los valores de λ distintos de cero devuelven **el mismo camino**: 1 160,8974 m y 57,16 %. Esa es la alternativa de compromiso.
-2. **Enumeración exhaustiva.** Búsqueda en profundidad de todos los caminos simples dentro del presupuesto +30 %: **73 942 caminos, enumeración completa** (el tope de 3 000 000 no se alcanzó). Para cada uno se calculó la cobertura exacta del corredor disuelto, en 486 s.
+2. **Enumeración exhaustiva.** Búsqueda en profundidad de todos los caminos simples dentro del presupuesto +30 %: **73 942 caminos, enumeración completa** (el tope de 3 000 000 no se alcanzó). Para cada uno se evaluó la cobertura en 486 s.
 
-La enumeración completa permite una afirmación fuerte y acotada: dentro de esta red, esta métrica y estos presupuestos, el itinerario de máxima cobertura es **exacto**, no una heurística. Fuera de ese alcance no demuestra nada.
+### Qué evalúa la enumeración, y qué no
+
+La enumeración recorre **todos** los caminos simples del grafo congelado dentro del presupuesto, de modo que no deja ninguno sin examinar. Pero la cobertura con la que los ordena no es la cifra que después se publica, y conviene separar los dos cálculos.
+
+- **Durante la enumeración** (`fast_cov` en `src/gate3b/06_routes.py`): discretización de 0,25 m. Se rasterizan los búferes de 5 m de cada arista, se unen por identificador de subcelda para no contar dos veces el solape, y cada subcelda hereda la clase de su celda de 1 m de la máscara. La cobertura es la **proporción de subceldas únicas** cuya celda madre es vegetación alta.
+- **En las cifras publicadas por itinerario** (`cat_counts` en `src/gate3b/common.py`): la misma discretización de 0,25 m, pero sobre el corredor disuelto de la geometría **fusionada** del itinerario, que es un polígono ligeramente distinto de la unión de búferes por arista, y acumulando **áreas por categoría** en vez de recuento de subceldas.
+
+Los dos cálculos coinciden hasta unos 5 × 10⁻⁶ en los tres presupuestos: 0,5845046 frente a 0,5845028 en el +10 %, 0,5991526 frente a 0,5991480 en el +20 % y 0,6082973 frente a 0,6082920 en el +30 %. Son del orden de cinco diezmilésimas de punto porcentual, muy por debajo de cualquier diferencia con significado físico, pero **no son el mismo cálculo**.
+
+Por tanto, la afirmación exacta es esta: dentro de este grafo, estos presupuestos y **la métrica de enumeración**, el itinerario de máxima cobertura está determinado por una enumeración completa y no por una heurística. No se afirma que sea el máximo de la cifra de corredor disuelto que aparece en la tabla, ni que lo sea fuera de este alcance.
 
 La heurística por sí sola encontró el óptimo en +10 % y en +20 %, pero **no en +30 %** (59,92 % frente a 60,83 %). Queda registrado porque es el tipo de resultado que invita a no fiarse de la heurística sin la enumeración.
 

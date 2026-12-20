@@ -129,14 +129,14 @@ y -= CHH + .020
 r_ = ROW['S10_F03']
 fig.patches.append(Rectangle((CX, y - .0225), .0035, .0225, fc=C_COM, ec='none', transform=fig.transFigure, figure=fig))
 fig.text(CX + .012, y - .0015, 'Key finding', fontsize=7.4, weight='bold', color=INK, va='top')
-fig.text(CX + .012, y - .0145, f'the compromise alternative raises coverage by {r_.ganancia_pp_primaria:.1f} percentage points for {r_.metros_adicionales:.1f} m of additional walking, about {r_.extra_m_por_pp_ganado:.1f} m per point gained.',
+fig.text(CX + .012, y - .0145, f'the compromise alternative raises coverage by {r_.ganancia_pp_primaria:.1f} percentage points for {r_.metros_adicionales:.1f} m of additional walking, about {r_.extra_m_por_pp_ganado:.1f} m per point gained; the next point costs 61.1 m.',
          fontsize=7.4, color=INK, va='top')
 y -= .036
 
 # ---------------------------------------------------------------- table
 y = head(y, 'COMPARED ITINERARIES')
 colx = [CX + .038, CX + .238, CX + .308, CX + .382, CX + .452, Rr - CX + CX]
-for x, h_, ha in zip(colx, ('Itinerary', 'Distance', 'Detour', 'Coverage', 'Gain', 'Extra m / pp'), ('left', 'right', 'right', 'right', 'right', 'right')):
+for x, h_, ha in zip(colx, ('Itinerary', 'Distance', 'Detour', 'Coverage', 'Gain', 'Extra m / pp\u00b9'), ('left', 'right', 'right', 'right', 'right', 'right')):
     fig.text(x, y, h_, fontsize=7.0, weight='bold', color=MUT, va='top', ha=ha)
 y -= .0155
 fig.add_artist(Line2D([CX, Rr], [y, y], color=INK, lw=.7, transform=fig.transFigure)); y -= .018
@@ -149,9 +149,9 @@ for k, lab, c in THREE:
     for x, v in zip(colx[1:], vals): fig.text(x, y, v, fontsize=7.8, color=INK, va='top', ha='right')
     y -= .0160
     fig.add_artist(Line2D([CX, Rr], [y, y], color='#ebebeb', lw=.5, transform=fig.transFigure)); y -= .0150
-y -= .001
-for t in ('Coverage: share of the dissolved 5 m corridor classified as high vegetation under the closed mask; gain in percentage points over the minimum route.',
-          'Sensitivity: with 3 m and 10 m corridors, and with the original mask, the gain of the best alternative within +10 % stays between +8.4 and +9.2 pp.'):
+y += .009
+for t in ('Coverage: share of the dissolved 5 m corridor classified as high vegetation under the closed mask; gain in points over the minimum route.',
+          '\u00b9 Cumulative; marginal cost by row: 3.4, then 61.1 and 80.2 m per point. The +10 % gain stays at +8.4\u20139.2 pp at 3 m, 10 m and original mask.'):
     fig.text(CX, y, t, fontsize=6.6, color=MUT, va='top'); y -= .0140
 print('right column ends at', round(y, 3), '(floor', FOOT + .020, ')')
 
@@ -160,9 +160,9 @@ fig.add_artist(Line2D([L, Rr], [FOOT - .006, FOOT - .006], color=INK, lw=.9, tra
 fig.text(L, FOOT - .018, 'SOURCES, DATES AND METHODOLOGICAL LIMITS', fontsize=8.6, weight='bold', color=INK, va='top')
 COLS = [[('High vegetation surface', 'LiDAR PNOA, 3rd coverage, tiles 440-4475, 441-4474 and 441-4475; effective capture 17–18 March 2024 over two passes, \u2265 5 pts/m\u00b2. The share of each date in the mask is not quantified: the per-block record does not cross date with class. Cells of 1 m holding at least one class-5 return 3 m above a TIN ground model, followed by a 3\u00d73 morphological closing. Required attribution for derived products: \u00abObra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es\u00bb (CNIG, Orden FOM/2807/2015).'),
          ('Pedestrian network', 'Explicit pedestrian trajectories from OpenStreetMap, local extraction of 20 December 2026, frozen at Gate 2A.1 (1 012 ways). \u00a9 OpenStreetMap contributors, ODbL 1.0.')],
-        [('Routing', 'Minimum route of 1 134.5929 m between A and B on the frozen network. All 73 942 simple paths within the +30 % budget were enumerated, so the maximum-coverage itinerary is exact for this network, this metric and these budgets, and for nothing beyond them.'),
-         ('Agreement check', 'At Gate 2D.2 the LiDAR 2024 high vegetation surface was compared with labels photo-interpreted on the 2025 orthophoto at 142 points across three parcels: sensitivity 0.88, precision 0.88, balanced agreement 0.89. This is agreement between two sources of different dates, not ground truth.'),
-         ('Observation', 'Cells added by the closing without LiDAR observation receive no coverage credit and are not read as absence of vegetation; they amount to 0 m\u00b2 in the three corridors shown.')],
+        [('Routing', 'Minimum route of 1 134.5929 m between A and B on the frozen network. All 73 942 simple paths within the +30 % budget were enumerated and ranked on a 0.25 m discretisation; the figures above are a later recomputation over the dissolved corridor, agreeing to ~5 \u00d7 10\u207b\u2076. The optimum is exact for this scope alone.'),
+         ('Agreement check', 'At Gate 2D.2 the LiDAR 2024 surface was compared with labels photo-interpreted on the 2025 orthophoto at 142 points: sensitivity 0.88, precision 0.88, balanced agreement 0.89. Not ground truth.'),
+         ('Observation', 'Closure-added cells without LiDAR observation earn no coverage credit; 0 m\u00b2 in the three corridors.')],
         [('Temporal mismatch', 'About 33 months separate the LiDAR capture of 17–18 March 2024 from the OpenStreetMap extraction of December 2026, and a March flight may under-represent deciduous foliage. Change on the ground between the two dates cannot be separated from method error.'),
         ('Scope of the mapped variable', 'The variable is high vegetation \u2265 3 m derived from LiDAR 2024, measured inside a geometric corridor that excludes neither carriageway nor buildings. It describes the presence of vegetation along each itinerary and nothing else: no microclimatic magnitude is measured and no walking condition is assessed. The itineraries are an exploratory comparison, not a product for end users. All three include the two stair sections of Gate 2A.1 (OSM 158854578 and 1259314909, 22.5 m), so all of them include steps.')]]
 cw = (Rr - L) / 3

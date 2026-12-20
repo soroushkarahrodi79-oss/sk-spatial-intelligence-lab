@@ -24,7 +24,7 @@ El hallazgo que el estudio destaca es el primero: **26,3 m adicionales de recorr
 
 - [`METHOD.md`](METHOD.md): el método congelado, de la nube de puntos a la comparación de itinerarios.
 - [`REPRODUCTION.md`](REPRODUCTION.md): guía mínima de reproducción externa: entorno, rutas locales, artefactos de entrada, orden de ejecución, resultados esperados y límites.
-- [`DECISIONS.md`](DECISIONS.md): el registro GO/NO-GO de las ocho puertas, incluido el NO-GO del método DeepForest + SAM 3.
+- [`DECISIONS.md`](DECISIONS.md): el registro GO/NO-GO de las nueve puertas, incluidos los dos métodos descartados: la segmentación automática de TerraLab en Gate 2B.1 y DeepForest + SAM 3 en Gate 2C.1.
 - [`SCIENTIFIC_LIMITATIONS.md`](SCIENTIFIC_LIMITATIONS.md): qué se puede y qué no se puede afirmar.
 - [`LICENSE_PROVENANCE.md`](LICENSE_PROVENANCE.md): procedencia, licencias y fórmulas de atribución obligatorias.
 - [`references/lineage.json`](references/lineage.json): fuentes, hashes SHA-256 de todo lo incluido y de todo lo excluido, y el commit base del laboratorio.

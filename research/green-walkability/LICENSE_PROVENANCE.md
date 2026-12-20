@@ -31,6 +31,10 @@ La geometría de la red **no se incorpora al repositorio**: se registra su SHA-2
 
 La interpretación es trabajo propio y queda bajo la licencia de este repositorio. La ortofotografía subyacente conserva los términos de su fuente, que el registro de este estudio no documenta con precisión: esa laguna se declara y no se rellena por conjetura.
 
+## Método descartado en Gate 2B.1 (TerraLab)
+
+La segmentación automática de TerraLab se ejecutó sobre la ortofotografía de Madrid 2025 (capa WMS `ORTO_2025_10_20` del Ayuntamiento de Madrid). El campo de metadatos de esa capa indica «Fuente no verificada» y **no se verificó licencia ni condición de reutilización**, de modo que no se redistribuye ningún recorte ni derivado de esa imagen. El motor es un servicio de terceros con modelos propios cuyo identificador y versión no se revelan; no hay pesos que incorporar ni que excluir. Su salida (`canopy_terralab_2b.gpkg`) queda fuera del paquete. La decisión está en [`DECISIONS.md`](DECISIONS.md).
+
 ## Modelos descartados en Gate 2C.1
 
 DeepForest y SAM 3 se evaluaron y la línea se cerró con NO-GO. **Los pesos de ambos modelos no se incorporan.** El código de la evaluación sí, en [`src/gate2c1/`](src/gate2c1/), como registro del método descartado. Las condiciones de uso de los pesos de SAM 3 se verificaron antes de ejecutar la evaluación, como exigía el enunciado de la puerta; sus términos son los de su proveedor y no los de este repositorio.
